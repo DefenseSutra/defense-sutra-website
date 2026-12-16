@@ -1,0 +1,73 @@
+---
+import { articles, categories } from "../../data/articles.js";
+const featured = articles.find((article) => article.featured) ?? articles[0];
+const latest = articles.filter((article) => article.slug !== featured.slug);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Explore Defense Sutra explainers and articles on Indian defence, military technology, aerospace and preparedness." />
+  <meta name="theme-color" content="#10233d" />
+  <title>Insights & Explainers | Defense Sutra</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#142238;background:#fff;--navy:#10233d;--blue:#245b9b;--muted:#66758a;--line:#e3e9f0;--pale:#f3f6fa;--gold:#b18a43}
+    *{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+    header{border-bottom:1px solid var(--line);background:#fff}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:13px;font-weight:850;letter-spacing:.12em}.brand span{color:var(--blue)}.navlinks{display:flex;gap:24px;color:#536278;font-size:13px}.navlinks a:hover,.back:hover{color:var(--blue)}
+    .hero{padding:68px 0 58px;background:linear-gradient(120deg,#f4f7fb,#fff 70%);border-bottom:1px solid var(--line)}.eyebrow{color:var(--gold);font-size:10px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}h1{max-width:760px;margin:15px 0 12px;color:var(--navy);font-size:clamp(38px,6vw,58px);line-height:1.04;letter-spacing:-.05em}.hero p{max-width:660px;margin:0;color:var(--muted);font-size:15px;line-height:1.8}
+    main{padding:48px 0 90px}.filters{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 32px}.filter{border:1px solid var(--line);background:#fff;color:#536278;padding:9px 13px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer}.filter[aria-pressed=true],.filter:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+    .searchrow{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.searchrow h2{margin:0;color:var(--navy);font-size:23px;letter-spacing:-.03em}.search{width:min(330px,100%);padding:12px 14px;border:1px solid #d5dee8;border-radius:5px;font:inherit;font-size:13px;outline:none}.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #245b9b16}
+    .featured{display:grid;grid-template-columns:1.05fr .95fr;min-height:280px;margin-bottom:44px;border:1px solid var(--line);border-radius:8px;overflow:hidden}.featured-visual{display:flex;align-items:end;padding:28px;background:linear-gradient(145deg,#10233d,#2b5b83);color:#fff;position:relative;overflow:hidden}.featured-visual:before{content:"DS";position:absolute;right:20px;top:0;color:#ffffff13;font-size:150px;font-weight:900;letter-spacing:-.1em}.featured-visual small{position:relative;color:#e6c477;font-size:10px;font-weight:800;letter-spacing:.16em}.featured-copy{padding:30px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.meta{color:#8a6c35;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.featured-copy h2{margin:12px 0;color:var(--navy);font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.04em}.featured-copy p{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.8}.read{color:var(--blue);font-size:11px;font-weight:850;letter-spacing:.08em}.read:hover{text-decoration:underline}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{display:flex;flex-direction:column;min-height:255px;padding:23px;border:1px solid var(--line);border-radius:7px;background:#fff;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px #18385810;border-color:#b8c9dc}.card .meta{margin-bottom:18px}.card h3{margin:0 0 10px;color:var(--navy);font-size:20px;line-height:1.2;letter-spacing:-.03em}.card p{margin:0 0 20px;color:var(--muted);font-size:12px;line-height:1.75}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;color:#7b8797;font-size:10px}.empty{display:none;padding:30px;text-align:center;color:var(--muted);border:1px dashed #cbd5e1;border-radius:7px}.footer{padding:25px 0;background:#0b1728;color:#b8c5d4;font-size:11px}.footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer strong{color:#fff;letter-spacing:.1em}
+    @media(max-width:760px){.featured{grid-template-columns:1fr}.featured-visual{min-height:150px}.grid{grid-template-columns:1fr 1fr}.navlinks{gap:13px}.searchrow{align-items:flex-start;flex-direction:column}.search{width:100%}}
+    @media(max-width:520px){.wrap{width:calc(100% - 32px)}.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:14px 0}.navlinks{width:100%;justify-content:space-between;font-size:12px}.grid{grid-template-columns:1fr}.hero{padding:50px 0}.featured-copy{padding:23px}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap nav"><a class="brand" href="/">DEFENSE <span>SUTRA</span></a><nav class="navlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/insights/">Insights</a><a href="/#videos">Videos</a><a href="/#store">Store</a></nav></div></header>
+  <section class="hero"><div class="wrap"><div class="eyebrow">DEFENSE SUTRA · KNOWLEDGE DESK</div><h1>Insights that build understanding.</h1><p>Clear explainers and useful context on India's defence ecosystem, emerging technologies, aerospace and everyday preparedness.</p></div></section>
+  <main class="wrap">
+    <div class="filters" role="group" aria-label="Filter articles by category">
+      {categories.map((category) => <button class="filter" type="button" data-category={category} aria-pressed={category === "All" ? "true" : "false"}>{category}</button>)}
+    </div>
+    <div class="searchrow"><h2>Featured insight</h2><input class="search" id="article-search" type="search" placeholder="Search articles..." aria-label="Search articles" /></div>
+    <article class="featured article-item" data-category={featured.category} data-search={(featured.title + " " + featured.excerpt + " " + featured.category).toLowerCase()}>
+      <a class="featured-visual" href={"/insights/" + featured.slug + "/"} aria-label={"Read " + featured.title}><small>FEATURED EXPLAINER</small></a>
+      <div class="featured-copy"><div class="meta">{featured.category} · {featured.readTime}</div><h2>{featured.title}</h2><p>{featured.excerpt}</p><a class="read" href={"/insights/" + featured.slug + "/"}>READ THE EXPLAINER ↗</a></div>
+    </article>
+    <div class="searchrow"><h2>Latest articles</h2><span style="color:#7b8797;font-size:11px">{latest.length} articles</span></div>
+    <div class="grid" id="article-grid">
+      {latest.map((article) => <article class="card article-item" data-category={article.category} data-search={(article.title + " " + article.excerpt + " " + article.category).toLowerCase()}>
+        <div class="meta">{article.category} · {article.type}</div><h3>{article.title}</h3><p>{article.excerpt}</p><div class="card-foot"><span>{article.readTime}</span><a class="read" href={"/insights/" + article.slug + "/"}>READ ↗</a></div>
+      </article>)}
+    </div>
+    <div class="empty" id="empty-state">No articles match your search. Try another keyword or category.</div>
+  </main>
+  <footer class="footer"><div class="wrap"><strong>DEFENSE SUTRA</strong><span>Inform · Educate · Equip</span><span>© {new Date().getFullYear()} Defense Sutra</span></div></footer>
+  <script>
+    const filters = [...document.querySelectorAll(".filter")];
+    const cards = [...document.querySelectorAll(".article-item")];
+    const search = document.querySelector("#article-search");
+    const empty = document.querySelector("#empty-state");
+    let activeCategory = new URLSearchParams(location.search).get("category") || "All";
+    function applyFilters() {
+      const term = (search?.value || "").trim().toLowerCase();
+      let visible = 0;
+      cards.forEach((card) => {
+        const categoryMatch = activeCategory === "All" || card.dataset.category === activeCategory;
+        const searchMatch = (card.dataset.search || "").includes(term);
+        const show = categoryMatch && searchMatch;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.category === activeCategory)));
+      if (empty) empty.style.display = visible ? "none" : "block";
+    }
+    filters.forEach((button) => button.addEventListener("click", () => { activeCategory = button.dataset.category || "All"; applyFilters(); }));
+    search?.addEventListener("input", applyFilters);
+    if (!categories.includes(activeCategory)) activeCategory = "All";
+    applyFilters();
+  </script>
+</body>
+</html>
