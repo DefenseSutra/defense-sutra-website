@@ -1,6 +1,6 @@
 ---
 const topics = [
-  { number: "01", title: "Defence & Security", description: "Understand India's defence ecosystem through accessible news, explainers and context.", label: "DEFENCE INSIGHTS", href: "#insights" },
+  { number: "01", title: "Defence & Security", description: "Understand India's defence ecosystem through accessible news, explainers and context.", label: "DEFENCE INSIGHTS", href: "/insights/" },
   { number: "02", title: "Technology", description: "Explore aerospace, missiles, radar, AI, space and emerging defence systems.", label: "EMERGING TECHNOLOGY", href: "#insights" },
   { number: "03", title: "Safety & Preparedness", description: "Practical information on personal safety, emergency readiness and outdoor essentials.", label: "EVERYDAY READINESS", href: "#store" }
 ];
@@ -121,7 +121,7 @@ const topics = [
   <header>
     <div class="container nav">
       <a class="brand" href="/" aria-label="Defense Sutra home"><img class="brand-logo" src="/logo.svg" alt="Defense Sutra tricolour emblem" /><span>DEFENSE SUTRA</span></a>
-      <nav aria-label="Main navigation"><a href="#insights">Insights</a><a href="#videos">Videos</a><a href="#store">Store</a><a href="#about">About</a></nav>
+      <nav aria-label="Main navigation"><a href="/insights/">Insights</a><a href="#videos">Videos</a><a href="#store">Store</a><a href="#about">About</a></nav>
       <div class="nav-actions"><a class="button button-outline" href="#store">Explore Store <span aria-hidden="true">↗</span></a></div>
     </div>
   </header>
@@ -132,7 +132,7 @@ const topics = [
           <div class="eyebrow">DEFENCE &nbsp;·&nbsp; TECHNOLOGY &nbsp;·&nbsp; SAFETY</div>
           <h1>Understand today.<br /><span>Prepare for</span><br />tomorrow.</h1>
           <p class="hero-copy">Explore India's defence ecosystem, understand emerging technologies and discover practical resources for everyday safety and preparedness.</p>
-          <div class="hero-actions"><a class="button" href="#insights">Explore Insights <span aria-hidden="true">→</span></a><a class="button button-outline" href="#videos">Watch Videos</a></div>
+          <div class="hero-actions"><a class="button" href="/insights/">Explore Insights <span aria-hidden="true">→</span></a><a class="button button-outline" href="#videos">Watch Videos</a></div>
           <div class="trust-row"><span>Clear explainers</span><span>Technology insights</span><span>Practical preparedness</span></div>
         </div>
         <div class="visual-panel" role="img" aria-label="Abstract Defense Sutra technology-inspired visual">
@@ -143,7 +143,7 @@ const topics = [
     </section>
     <section class="section" id="insights">
       <div class="container">
-        <div class="section-head"><div><div class="section-label">Explore the platform</div><h2>Insights that build understanding.</h2></div><p class="section-intro">Accessible coverage and explainers across defence developments, emerging technology and practical preparedness.</p></div>
+        <div class="section-head"><div><div class="section-label">Explore the platform</div><h2>Insights that build understanding.</h2></div><div><p class="section-intro">Accessible coverage and explainers across defence developments, emerging technology and practical preparedness.</p><a class="text-link" href="/insights/" style="display:inline-block;margin-top:12px;color:#245b9b;font-size:11px;font-weight:800">EXPLORE ALL INSIGHTS ↗</a></div></div>
         <div class="topic-grid">{topics.map((topic) => <a class="topic-card" href={topic.href}><span class="topic-number">{topic.number}</span><h3>{topic.title}</h3><p>{topic.description}</p><span class="card-link">{topic.label} &nbsp; ↗</span></a>)}</div>
       </div>
     </section>
