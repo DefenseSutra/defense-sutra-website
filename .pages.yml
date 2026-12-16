@@ -1,0 +1,103 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: insights
+    label: Insights & Articles
+    type: collection
+    path: src/content/insights
+    filename: "{slug}.md"
+    view:
+      primary: title
+      fields: [title, category, status, published, featured]
+      sort: [published]
+      default:
+        sort: published
+        order: desc
+    fields:
+      - name: title
+        label: Article title
+        type: string
+        required: true
+      - name: slug
+        label: URL slug
+        type: string
+        required: true
+        description: "Use lowercase words separated by hyphens. Keep existing slugs unchanged when editing published articles."
+      - name: excerpt
+        label: Short description
+        type: text
+        required: true
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - Indian Defence
+            - Missiles & Weapons
+            - DRDO & Research
+            - Aerospace & Aviation
+            - Military Technology
+            - International Defence
+            - Safety & Preparedness
+      - name: type
+        label: Article format
+        type: select
+        options:
+          values:
+            - Foundational explainer
+            - Technology explainer
+            - News analysis
+            - Defence update
+            - Practical guide
+            - Opinion
+      - name: status
+        label: Publishing status
+        type: select
+        required: true
+        default: Draft
+        options:
+          values: [Draft, Review, Published]
+      - name: published
+        label: Publication date
+        type: date
+        required: true
+      - name: readTime
+        label: Reading time
+        type: string
+        default: 5 min read
+      - name: featured
+        label: Feature on Insights page
+        type: boolean
+        default: false
+      - name: cover
+        label: Cover image
+        type: image
+      - name: intro
+        label: Opening paragraph
+        type: text
+        required: true
+      - name: sources
+        label: Sources & verification
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Source name
+            type: string
+            required: true
+          - name: url
+            label: Source URL
+            type: string
+            required: true
+      - name: body
+        label: Article body
+        type: rich-text
+        required: true
+        description: "Write with headings, paragraphs, lists, quotations and images. Add a Sources & Verification list above with primary references."
+
+settings:
+  content:
+    merge: true
