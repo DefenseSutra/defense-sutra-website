@@ -3,7 +3,8 @@ import { getCollection } from "astro:content";
 import { categories } from "../../data/categories.js";
 const articles = (await getCollection("insights"))
   .filter(({ data }) => data.status === "Published")
-  .map(({ data }) => ({ ...data, slug: data.slug }));
+  .map(({ data }) => ({ ...data, slug: data.slug }))
+  .sort((a, b) => b.published.getTime() - a.published.getTime());
 const featured = articles.find((article) => article.featured) ?? articles[0];
 const latest = articles.filter((article) => article.slug !== featured.slug);
 ---
