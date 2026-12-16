@@ -30,7 +30,7 @@ const topics = [
     header { background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); }
     .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
     .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 850; letter-spacing: .11em; font-size: 14px; white-space: nowrap; }
-    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1.5px solid var(--accent); border-radius: 50%; color: var(--navy); font-size: 14px; letter-spacing: -.08em; font-weight: 900; }
+    .brand-logo { width: 52px; height: 52px; display: block; object-fit: contain; border-radius: 50%; background: #000; }
     nav { display: flex; align-items: center; gap: 30px; color: #4f5f73; font-size: 13px; font-weight: 600; }
     nav a:hover, .text-link:hover { color: var(--blue); }
     .nav-actions { display: flex; align-items: center; gap: 12px; }
@@ -101,7 +101,7 @@ const topics = [
       nav { order: 3; width: 100%; justify-content: space-between; gap: 12px; overflow-x: auto; padding: 5px 0 2px; font-size: 12px; }
       .nav-actions .button { padding: 10px 12px; font-size: 10px; }
       .brand { font-size: 12px; }
-      .brand-mark { width: 36px; height: 36px; }
+      .brand-logo { width: 42px; height: 42px; }
       h1 { font-size: clamp(42px, 13vw, 58px); }
       .hero-copy { font-size: 14px; }
       .topic-grid, .video-grid { grid-template-columns: 1fr; }
@@ -116,7 +116,7 @@ const topics = [
   <div class="topline"><div class="container topline-inner"><span><strong>DEFENSE SUTRA</strong> &nbsp; Independent defence, technology and safety platform</span><span>INFORM &nbsp;·&nbsp; EDUCATE &nbsp;·&nbsp; EQUIP</span></div></div>
   <header>
     <div class="container nav">
-      <a class="brand" href="/" aria-label="Defense Sutra home"><span class="brand-mark">DS</span><span>DEFENSE SUTRA</span></a>
+      <a class="brand" href="/" aria-label="Defense Sutra home"><img class="brand-logo" src="/logo.svg" alt="Defense Sutra tricolour emblem" /><span>DEFENSE SUTRA</span></a>
       <nav aria-label="Main navigation"><a href="#insights">Insights</a><a href="#videos">Videos</a><a href="#store">Store</a><a href="#about">About</a></nav>
       <div class="nav-actions"><a class="button button-outline" href="#store">Explore Store <span aria-hidden="true">↗</span></a></div>
     </div>
