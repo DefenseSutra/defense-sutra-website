@@ -1,0 +1,96 @@
+---
+const topics = [
+  { no: "01", title: "Defence & Security", description: "News, explainers and analysis from India's defence ecosystem.", tag: "DEFENCE INSIGHTS" },
+  { no: "02", title: "Technology", description: "Explore aerospace, missiles, radar, AI, space and emerging systems.", tag: "EMERGING TECHNOLOGY" },
+  { no: "03", title: "Safety & Preparedness", description: "Practical guidance for personal safety, emergency readiness and outdoor essentials.", tag: "EVERYDAY READINESS" }
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101b2a" />
+  <meta name="description" content="Defense Sutra — defence news, technology explainers, videos and everyday safety essentials." />
+  <title>Defense Sutra — Defence, Technology & Safety</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172334;background:#f5f7fa;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}
+    .shell{width:min(1160px,calc(100% - 48px));margin:auto}
+    header{background:#101b2a;color:#fff;border-bottom:1px solid #29384a}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.12em;font-size:16px}
+    .mark{width:38px;height:38px;border:1px solid #d8b765;border-radius:50%;display:grid;place-items:center;color:#edca78;font-size:18px}
+    nav{display:flex;gap:27px;font-size:13px;color:#d6dfeb}nav a:hover{color:#f0ca77}
+    .nav-cta{border:1px solid #cba653;padding:11px 15px;border-radius:3px;color:#f4d58c;font-size:12px}
+    .hero{background:linear-gradient(110deg,#0c1928,#142c43 75%,#1d3c55);color:#fff}
+    .hero-inner{min-height:500px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:48px;padding-top:60px;padding-bottom:60px}
+    .eyebrow,.kicker{font-size:10px;letter-spacing:.2em;font-weight:850;color:#dcb96b}
+    h1{font-size:clamp(44px,6vw,72px);line-height:1.02;letter-spacing:-.05em;margin:20px 0}
+    h1 span{color:#e6c477}.lead{max-width:570px;color:#c4d0dc;font-size:16px;line-height:1.8}
+    .actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+    .button{display:inline-flex;padding:14px 18px;border-radius:3px;font-size:12px;font-weight:800;background:#e1bd6e;color:#152234}
+    .button.secondary{background:transparent;color:#fff;border:1px solid #617286}
+    .hero-art{min-height:320px;border:1px solid #506276;background:radial-gradient(circle at 70% 30%,#45627a 0,#203c55 35%,#102337 72%);position:relative;display:flex;align-items:end;padding:25px;overflow:hidden}
+    .hero-art:before{content:"";position:absolute;width:280px;height:280px;border:1px solid #c9a85f88;border-radius:50%;right:-20px;top:20px;box-shadow:0 0 0 35px #dcb96b0b,0 0 0 75px #dcb96b09}
+    .hero-art:after{content:"DS";position:absolute;right:38px;top:55px;font-size:130px;font-weight:900;color:#ffffff12;letter-spacing:-.1em}
+    .art-caption{position:relative;border-left:2px solid #e1bd6e;padding-left:14px}.art-caption strong{display:block;font-size:16px}.art-caption small{display:block;color:#b9c7d5;margin-top:6px;font-size:9px;letter-spacing:.15em}
+    .section{padding:78px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}
+    .kicker{color:#987332}h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.04em;margin:10px 0 0;color:#142337}
+    .intro{max-width:430px;color:#687789;line-height:1.7;font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .tile{background:#fff;border:1px solid #e1e6ec;padding:26px;min-height:218px;transition:.2s}
+    .tile:hover{transform:translateY(-4px);border-color:#c5a65e}.num{font-size:11px;color:#a17e39;font-weight:850}
+    .tile h3{font-size:20px;margin:25px 0 10px}.tile p{font-size:13px;line-height:1.75;color:#687789}
+    .tag{font-size:9px;letter-spacing:.14em;color:#8a6b32;font-weight:850}
+    .muted{background:#e9edf2}.video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+    .video{background:#14263a;color:#fff;padding:25px;min-height:185px;display:flex;flex-direction:column;justify-content:space-between}
+    .play{width:40px;height:40px;border:1px solid #d9b866;border-radius:50%;display:grid;place-items:center;color:#e7c879}
+    .video small{font-size:9px;letter-spacing:.15em;color:#e4c274}.video h3{font-size:19px;margin:10px 0 5px}.video p{font-size:12px;color:#b7c4d1}
+    .store{background:#101b2a;color:#fff;padding:58px 0}.store-inner{display:flex;justify-content:space-between;align-items:center;gap:28px}
+    .store h2{color:#fff}.store p{color:#b9c7d5;line-height:1.7;font-size:14px;max-width:640px}
+    footer{background:#0b1420;color:#aebdca;padding:27px 0;font-size:11px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    @media(max-width:760px){.shell{width:calc(100% - 32px)}.nav{height:auto;min-height:72px;flex-wrap:wrap;padding:14px 0}nav{width:100%;gap:18px;overflow:auto;padding-bottom:5px}.nav-cta{display:none}.hero-inner{grid-template-columns:1fr;gap:28px;padding:48px 0}.hero-art{min-height:220px}.section{padding:55px 0}.section-head,.store-inner{display:block}.intro{margin-top:14px}.grid,.video-grid{grid-template-columns:1fr}.store .button{margin-top:12px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <a class="brand" href="/"><span class="mark">D</span><span>DEFENSE SUTRA</span></a>
+      <nav aria-label="Main navigation"><a href="#insights">Insights</a><a href="#videos">Videos</a><a href="#store">Store</a><a href="#about">About</a></nav>
+      <a class="nav-cta" href="#store">EXPLORE STORE ↗</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="shell hero-inner">
+        <div>
+          <div class="eyebrow">DEFENCE · TECHNOLOGY · SAFETY</div>
+          <h1>Knowledge.<br><span>Technology.</span><br>Preparedness.</h1>
+          <p class="lead">A platform to understand India's defence ecosystem, explore emerging technologies and discover practical safety essentials.</p>
+          <div class="actions"><a class="button" href="#insights">EXPLORE INSIGHTS</a><a class="button secondary" href="#videos">WATCH VIDEOS</a></div>
+        </div>
+        <div class="hero-art" role="img" aria-label="Abstract Defense Sutra brand artwork"><div class="art-caption"><strong>Understand the systems shaping tomorrow.</strong><small>INFORM · EDUCATE · EQUIP</small></div></div>
+      </div>
+    </section>
+    <section class="section" id="insights">
+      <div class="shell">
+        <div class="section-head"><div><div class="kicker">EXPLORE THE PLATFORM</div><h2>Insights that build understanding.</h2></div><p class="intro">Clear and accessible information across defence developments, emerging technology and practical preparedness.</p></div>
+        <div class="grid">{topics.map((item)=><article class="tile"><div class="num">{item.no}</div><h3>{item.title}</h3><p>{item.description}</p><span class="tag">{item.tag}</span></article>)}</div>
+      </div>
+    </section>
+    <section class="section muted" id="videos">
+      <div class="shell">
+        <div class="section-head"><div><div class="kicker">DEFENSE SUTRA ON YOUTUBE</div><h2>Watch. Learn. Stay informed.</h2></div><p class="intro">Video explainers and updates from the Defense Sutra channel. Your YouTube videos can be embedded here.</p></div>
+        <div class="video-grid">
+          <article class="video"><div class="play">▶</div><div><small>FEATURED VIDEO</small><h3>Defence technology explained</h3><p>Add your latest YouTube video link in the next content setup step.</p></div></article>
+          <article class="video"><div class="play">▶</div><div><small>FROM THE CHANNEL</small><h3>Explore the Defense Sutra library</h3><p>Connect playlists and organise videos by topic.</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="store" id="store"><div class="shell store-inner"><div><div class="kicker">DEFENSE SUTRA STORE</div><h2>Everyday safety. Practical gear.</h2><p>Discover thoughtfully selected personal safety, outdoor and preparedness essentials. The product catalogue and shopping experience are coming next.</p></div><a class="button" href="mailto:hello@defencesutra.com">STORE COMING SOON</a></div></section>
+    <section class="section" id="about"><div class="shell"><div class="kicker">ABOUT DEFENSE SUTRA</div><h2>Inform. Educate. Equip.</h2><p class="intro">Defence knowledge, technology coverage and practical safety resources in one place.</p></div></section>
+  </main>
+  <footer><div class="shell foot"><span>© {new Date().getFullYear()} Defense Sutra. All rights reserved.</span><span>Defence · Technology · Safety</span></div></footer>
+</body>
+</html>
