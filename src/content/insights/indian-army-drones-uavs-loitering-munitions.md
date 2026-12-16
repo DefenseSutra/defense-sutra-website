@@ -8,7 +8,6 @@ status: Draft
 published: "2026-12-16"
 readTime: 12 min read
 featured: false
-cover: ""
 intro: "Drones have become an essential part of modern land warfare. The Indian Army uses a layered mix of long-endurance surveillance aircraft, compact tactical UAVs and loitering munitions. This guide separates confirmed in-service systems from newer contracts and public demonstrations, and explains what is—and is not—known about their costs."
 sources:
   - label: "Indian Army / Ministry of Defence — Annual Report 2025–26"
@@ -76,7 +75,7 @@ The Army profile lists a 16.6-metre wingspan, maximum take-off weight of 1,350 k
 
 ## 2. IAI Searcher Mk II — tactical reconnaissance
 
-![IAI Searcher Mk II unmanned aerial vehicle](https://upload.wikimedia.org/wikipedia/commons/8/8c/IAI_Searcher_II.jpg)
+![IAI Searcher Mk II at the 2007 Republic Day parade](https://upload.wikimedia.org/wikipedia/commons/d/db/The_Searcher_MK-II_%28Unmanned_Aerial_Vehicle%29_passes_through_the_58th_Republic_Day_Parade_-_2007%2C_in_New_Delhi_on_January_26%2C_2007.jpg)\n\n*Image: Ministry of Defence / Press Information Bureau, via Wikimedia Commons (Government Open Data Licence – India).*
 
 **Manufacturer:** Israel Aerospace Industries (IAI), Israel  
 **Origin:** Imported  
