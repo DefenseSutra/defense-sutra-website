@@ -1,37 +1,46 @@
 ---
-title: "Indian Army Drones: Indigenous UAVs, Loitering Munitions and the Future of Battlefield Surveillance"
+title: >-
+  Indian Army Drones: Indigenous UAVs, Loitering Munitions and the Future of
+  Battlefield Surveillance
 slug: indian-army-drones-uavs-loitering-munitions
-excerpt: "A detailed guide to the drones used and procured by the Indian Army, from Heron Mk II and ideaForge SWITCH to Nagastra-1R and Tata ALS-50—with roles, strengths, limitations and publicly reported costs."
+excerpt: >-
+  A detailed guide to the drones used and procured by the Indian Army, from
+  Heron Mk II and ideaForge SWITCH to Nagastra-1R and Tata ALS-50—with roles,
+  strengths, limitations and publicly reported costs.
 category: Military Technology
 type: Technology explainer
-status: Draft
-published: "2026-12-16"
+status: Published
+published: 2026-12-16
 readTime: 12 min read
 featured: false
-intro: "Drones have become an essential part of modern land warfare. The Indian Army uses a layered mix of long-endurance surveillance aircraft, compact tactical UAVs and loitering munitions. This guide separates confirmed in-service systems from newer contracts and public demonstrations, and explains what is—and is not—known about their costs."
+intro: >-
+  Drones have become an essential part of modern land warfare. The Indian Army
+  uses a layered mix of long-endurance surveillance aircraft, compact tactical
+  UAVs and loitering munitions. This guide separates confirmed in-service
+  systems from newer contracts and public demonstrations, and explains what
+  is—and is not—known about their costs.
 sources:
-  - label: "Indian Army / Ministry of Defence — Annual Report 2025–26"
-    url: "https://www.dodmod.gov.in/static/uploads/2026/09/a7246d934eda1e2d031293822d4a323f.pdf"
-  - label: "Indian Army magazine — Heron Mk II profile, April 2025"
-    url: "https://web.hamraazmp8.gov.in/batcheet-e042025.pdf"
-  - label: "Press Information Bureau — Loitering munition contracts, 14 August 2026"
-    url: "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2299561&lang=1&reg=48"
-  - label: "Press Information Bureau — Emergency procurement, 24 June 2025"
-    url: "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2139102&lang=2&reg=48"
-  - label: "ideaForge — SWITCH UAV contract announcement"
-    url: "https://ideaforgetech.com/blogs/indian-army-signs-a-20-million-contract-with-ideaforge-to-procure-switch-uav"
-  - label: "Janes — Indian Army ZOLT and SWITCH V2 contracts"
-    url: "https://www.janes.com/defence-intelligence-insights/defence-news/defence/indian-army-to-procure-domestically-manufactured-uavs-for-isr"
-  - label: "Janes — ZOLT technical details and variants"
-    url: "https://www.janes.com/defence-intelligence-insights/defence-news/air/ideaforge-launches-hybrid-and-ucav-variants-of-zolt-uav"
-  - label: "Department of Defence Production — ALS 50 product profile"
-    url: "https://www.ddpmod.gov.in/en/resources/products/loitering-munition-system-als-50-and-als-50-mk-ii"
-  - label: "DRDO — Nagastra-1 reporting and specifications"
-    url: "https://www.drdo.gov.in/drdo/sites/default/files/drdo-news-documents/NPC01to03Feb2025_0.pdf"
-  - label: "Press Information Bureau — Army drone manufacturing and modernisation"
-    url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2210154&lang=13&reg=22"
+  - label: Indian Army / Ministry of Defence — Annual Report 2025–26
+    url: https://www.dodmod.gov.in/static/uploads/2026/09/a7246d934eda1e2d031293822d4a323f.pdf
+  - label: Indian Army magazine — Heron Mk II profile, April 2025
+    url: https://web.hamraazmp8.gov.in/batcheet-e042025.pdf
+  - label: Press Information Bureau — Loitering munition contracts, 14 August 2026
+    url: https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2299561&lang=1&reg=48
+  - label: Press Information Bureau — Emergency procurement, 24 June 2025
+    url: https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2139102&lang=2&reg=48
+  - label: ideaForge — SWITCH UAV contract announcement
+    url: https://ideaforgetech.com/blogs/indian-army-signs-a-20-million-contract-with-ideaforge-to-procure-switch-uav
+  - label: Janes — Indian Army ZOLT and SWITCH V2 contracts
+    url: https://www.janes.com/defence-intelligence-insights/defence-news/defence/indian-army-to-procure-domestically-manufactured-uavs-for-isr
+  - label: Janes — ZOLT technical details and variants
+    url: https://www.janes.com/defence-intelligence-insights/defence-news/air/ideaforge-launches-hybrid-and-ucav-variants-of-zolt-uav
+  - label: Department of Defence Production — ALS 50 product profile
+    url: https://www.ddpmod.gov.in/en/resources/products/loitering-munition-system-als-50-and-als-50-mk-ii
+  - label: DRDO — Nagastra-1 reporting and specifications
+    url: https://www.drdo.gov.in/drdo/sites/default/files/drdo-news-documents/NPC01to03Feb2025_0.pdf
+  - label: Press Information Bureau — Army drone manufacturing and modernisation
+    url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2210154&lang=13&reg=22
 ---
-
 ## Why drones matter to the Indian Army
 
 A modern army needs to understand what is happening beyond the immediate line of sight of its soldiers. Unmanned aerial vehicles (UAVs) help commanders build that picture without exposing a patrol or reconnaissance team to every risk involved in approaching an uncertain area.
