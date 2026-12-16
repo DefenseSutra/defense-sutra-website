@@ -66,7 +66,7 @@ const latest = articles.filter((article) => article.slug !== featured.slug);
     }
     filters.forEach((button) => button.addEventListener("click", () => { activeCategory = button.dataset.category || "All"; applyFilters(); }));
     search?.addEventListener("input", applyFilters);
-    if (!categories.includes(activeCategory)) activeCategory = "All";
+    if (!filters.some((button) => button.dataset.category === activeCategory)) activeCategory = "All";
     applyFilters();
   </script>
 </body>
