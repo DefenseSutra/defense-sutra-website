@@ -30,10 +30,11 @@ const topics = [
     .topline { background: var(--navy); color: #dbe5f0; font-size: 11px; letter-spacing: .08em; }
     .topline-inner { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .topline strong { color: #fff; font-weight: 650; }
-    header { background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); }
+    header { background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); }
     .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 850; letter-spacing: .11em; font-size: 14px; white-space: nowrap; }
-    .brand-logo { display: block; flex: 0 0 48px; width: 48px; height: 48px; aspect-ratio: 1; object-fit: contain; object-position: center; border-radius: 50%; background: #000; }
+    .brand { display: inline-flex; align-items: center; justify-content: flex-start; gap: 12px; flex: 0 0 auto; min-width: 0; font-weight: 850; letter-spacing: .12em; font-size: 13px; line-height: 1; white-space: nowrap; }
+    .brand span { display: block; line-height: 1.15; }
+    .brand-logo { display: block; flex: 0 0 46px; width: 46px; height: 46px; aspect-ratio: 1; object-fit: contain; object-position: center; border-radius: 0; background: transparent; }
     nav { display: flex; align-items: center; gap: 30px; color: #4f5f73; font-size: 13px; font-weight: 600; }
     nav a:hover, .text-link:hover { color: var(--blue); }
     .nav-actions { display: flex; align-items: center; gap: 12px; }
