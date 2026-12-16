@@ -10,9 +10,11 @@ content:
     filename: "{slug}.md"
     view:
       primary: title
-      sort: published
-      order: desc
       fields: [title, category, status, published, featured]
+      sort: [published]
+      default:
+        sort: published
+        order: desc
     fields:
       - name: title
         label: Article title
@@ -95,3 +97,7 @@ content:
         type: rich-text
         required: true
         description: "Write with headings, paragraphs, lists, quotations and images. Add a Sources & Verification list above with primary references."
+
+settings:
+  content:
+    merge: true
