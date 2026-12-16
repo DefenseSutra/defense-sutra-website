@@ -5,13 +5,10 @@ const topics = [
   { number: "03", title: "Safety & Preparedness", description: "Practical information on personal safety, emergency readiness and outdoor essentials.", label: "EVERYDAY READINESS", href: "/insights/?category=Safety%20%26%20Preparedness" }
 ];
 const popularVideos = [
-  { title: "Indian Army JUGAD: Top 5 Frugal Innovations", duration: "5:11", views: "15K views", category: "INDIAN ARMY", tag: "FIELD INNOVATION", tone: "army", search: "Indian Army JUGAD Top 5 Frugal Innovations by Indian Army 2025 Defense Sutra" },
-  { title: "First Microwave Weapon of India: DRDO's Hypersonic Tests", duration: "5:45", views: "5.6K views", category: "DEFENCE TECHNOLOGY", tag: "DIRECTED ENERGY", tone: "tech", search: "First Microwave Weapon of India DRDO 1000 Hypersonic tests Defense Sutra" },
-  { title: "ISRO SpaDEX Success and India's Defence Updates", duration: "5:27", views: "3.7K views", category: "SPACE & STRATEGY", tag: "SPACE DOCKING", tone: "space", search: "ISRO SpaDEX Success Bangladesh Buys Missiles India vs 5th Gen Fighters Defense Sutra" },
-  { title: "AMCA Revealed: India's 5.5 Generation Fighter", duration: "5:15", views: "3.1K views", category: "AEROSPACE", tag: "NEXT-GEN AIR POWER", tone: "air", search: "AMCA Revealed India's 5.5 Gen Fighter Jet Secrets Defense Sutra" },
-  { title: "Operation Sindoor: What Do We Know?", duration: "6:17", views: "2.7K views", category: "STRATEGIC ANALYSIS", tag: "OPERATION SINDOOR", tone: "strategy", search: "Operation Sindoor Pakistan Ne Gawaye 5 Ya 21 Fighter Jets Sach Kya Hai Defense Sutra" },
-  { title: "India's First Loyal Wingman: HAL CATS", duration: "3:38", views: "2.4K views", category: "UNMANNED SYSTEMS", tag: "LOYAL WINGMAN", tone: "drone", search: "India's First Loyal Wingman HAL CATS Defense Sutra" }
-].map((video) => ({ ...video, href: `https://www.youtube.com/results?search_query=${encodeURIComponent(video.search)}` }));
+  { title: "Indian Army JUGAD | Top 5 Frugal Innovations by Indian Army 2025", duration: "5:11", views: "15K views", index: 1 },
+  { title: "First Microwave Weapon of India | DRDO Hypersonic Tests", duration: "5:45", views: "5.6K views", index: 2 },
+  { title: "ISRO's SpaDEX Success | India's Space Docking Mission", duration: "5:27", views: "3.7K views", index: 3 }
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -80,8 +77,11 @@ const popularVideos = [
     .topic-card .card-link { margin-top: auto; color: var(--blue); font-size: 10px; font-weight: 850; letter-spacing: .13em; }
     .soft-section { background: var(--pale); }
     .video-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .75fr); gap: 22px; align-items: stretch; }
-    .youtube-player { overflow: hidden; min-height: 340px; border-radius: 8px; background: #0b1728; box-shadow: 0 16px 38px #18385818; }
-    .youtube-player iframe { display: block; width: 100%; height: 340px; min-height: 340px; border: 0; }
+    .youtube-player { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 0; height: auto; overflow: hidden; border-radius: 8px; background: #0b1728; box-shadow: 0 16px 38px #18385818; }
+    .youtube-player iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-height: 0; border: 0; }
+    .video-grid { align-items: stretch; }
+    .youtube-thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0b1728; }
+    .youtube-thumb iframe { display: block; width: 100%; height: 100%; border: 0; }
     .popular-video-section { margin-top: 34px; }
     .popular-video-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 16px; }
     .popular-video-head h3 { margin: 0; font-size: 21px; letter-spacing: -.035em; }
@@ -123,7 +123,7 @@ const popularVideos = [
     .youtube-channel-card .playlist-link { color: #fff; font-size: 11px; font-weight: 800; margin-top: 1px; }
     @media (max-width: 820px) { .video-grid { grid-template-columns: 1fr; } }
     @media (max-width: 820px) { .popular-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 600px) { .youtube-player, .youtube-player iframe { height: 230px; min-height: 230px; } .popular-video-grid { grid-template-columns: 1fr; gap: 14px; } .video-art { min-height: 185px; } .popular-video-head { align-items: flex-start; flex-direction: column; } }
+    @media (max-width: 600px) { .popular-video-grid { grid-template-columns: 1fr; gap: 14px; } .popular-video-head { align-items: flex-start; flex-direction: column; } }
     .store-panel { padding: 62px 0; background: var(--navy); color: #fff; }
     .store-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
     .store-panel h2 { color: #fff; }
@@ -215,10 +215,19 @@ const popularVideos = [
         <div class="popular-video-section">
           <div class="popular-video-head"><div><h3>Popular videos from the channel</h3><p>Viewer favourites across defence, aerospace and emerging technology.</p></div><span class="section-label">LONG-FORM PICKS</span></div>
           <div class="popular-video-grid">
-            {popularVideos.map((video) => <a class="popular-video-card" href={video.href} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${video.title} on YouTube`}>
-              <div class={`video-art ${video.tone}`}><div class="video-art-copy"><span class="video-art-kicker">{video.category}</span><span class="video-art-title">{video.tag}</span></div><span class="video-play" aria-hidden="true">▶</span><span class="video-duration">{video.duration}</span></div>
-              <div class="popular-video-info"><span class="popular-video-category">{video.category}</span><h4>{video.title}</h4><div class="popular-video-meta"><span>◉ {video.views}</span><span>▶ {video.duration}</span></div></div>
-            </a>)}
+            {popularVideos.map((video) => <article class="popular-video-card">
+              <div class="youtube-thumb">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/videoseries?list=UULPWkbT4jGM2cvgMOUdQH5Nsg&index=${video.index}&controls=1&rel=0`}
+                  title={`Defense Sutra: ${video.title}`}
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <div class="popular-video-info"><span class="popular-video-category">DEFENSE SUTRA • FULL-LENGTH</span><h4>{video.title}</h4><div class="popular-video-meta"><span>◉ {video.views}</span><span>▶ {video.duration}</span></div></div>
+            </article>)}
           </div>
           <div class="video-section-footer"><a class="button button-outline" href="https://www.youtube.com/@DefenseSutra/videos" target="_blank" rel="noopener noreferrer">Explore all Defense Sutra videos ↗</a></div>
         </div>
