@@ -263,3 +263,23 @@ Validation limits:
 - Runtime concurrency tests, D1 migration/integration tests, payment-success commit, payment-failure release, order-cancellation release and operational reconciliation are still required.
 - A process interruption between an inventory counter update and persistence of its reservation/order record can require reconciliation; production checkout must remain disabled until failure-injection tests and recovery handling are complete.
 - The 15-minute expiry currently occurs when a subsequent order request runs the expiry cleanup; a scheduled cleanup job is still needed for timely release during quiet periods.
+
+
+## 15. Public-repository and current implementation status — 17 December 2026
+
+The repository visibility is now public by owner decision. Treat all committed source, configuration templates, branches and Git history as publicly readable. Never commit credentials, access tokens, private customer data, production exports or private digital assets. Before enabling live payments, audit the complete Git history and rotate any credential that may have been committed. A clean current working tree does not prove that historical commits contain no secrets.
+
+Current implementation state on `feature/store-foundation-current`:
+- Store landing page, product detail page, browser cart, guest pending-order request, Worker catalogue/admin API, D1 schema and same-origin Pages Function proxy are present.
+- Initial physical inventory holds and expiry-on-next-order cleanup are present, but they are not certified for production use. Scheduled expiry cleanup, failure recovery, payment commit/release and concurrency testing remain open.
+- Guest order requests remain unpaid. Razorpay checkout, webhook verification, order confirmation, customer accounts, digital fulfilment and shipping fulfilment are not enabled.
+- Cloudflare D1/R2/Access resources and production API bindings have not been provisioned or runtime-verified.
+- The email-format validation was corrected and the CI push trigger now targets the active feature branch. A successful run for these latest commits has not yet been observed.
+
+The earlier progress snapshots in Sections 11–14 are historical notes and may contain statements that were true at the time but have since been superseded. This Section 15 and the current source code are the latest progress reference.
+
+Public-repository security gate:
+- Verify the full Git history for exposed secrets before adding payment credentials or connecting production resources.
+- Use provider-side secret storage only; rotate credentials immediately if exposure is suspected.
+- Keep private R2 assets and customer/order data outside Git.
+- Keep production deployment gated to reviewed changes and explicit owner approval.
