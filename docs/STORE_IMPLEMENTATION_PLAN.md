@@ -107,8 +107,8 @@ The owner must be able to operate the store from a browser without editing code 
 
 ### Phase 1 — Catalogue and storefront
 - [ ] Add D1 migrations for categories, products, media, variants and inventory.
-- [ ] Add typed catalogue API and validation.
-- [ ] Build store landing, category, product detail and search/filter views.
+- [x] Add typed catalogue API endpoints and product input validation (runtime tests pending).
+- [x] Build store landing page and published-product search/category filtering; [ ] complete dedicated product detail pages.
 - [ ] Build cart and server-side price calculation.
 - [ ] Add product type and brand-owner metadata for own-brand and selected third-party products.
 - [ ] Add seed/demo data only in non-production environments.
@@ -131,7 +131,7 @@ The owner must be able to operate the store from a browser without editing code 
 
 ### Phase 4 — Store admin
 - [ ] Add protected admin access and roles.
-- [ ] Add product/category/variant management.
+- [x] Add initial browser-based product/category/variant management (image and asset uploads remain pending).
 - [ ] Add digital uploads and asset replacement.
 - [ ] Add order/payment/refund management.
 - [ ] Add coupon management, reporting and audit logs.
@@ -195,3 +195,22 @@ Not yet complete:
 - No production release or public checkout has been enabled.
 
 The draft pull request is for review and preview only. Do not merge it until build and security checks are completed.
+
+
+## 12. Product catalogue milestone — initiated
+
+Committed to `feature/store-foundation`:
+- Public catalogue API for active categories, published product listing, category/search filtering and product detail data.
+- Admin API for product list, create, read-for-edit and update.
+- Server-side input validation, paise-based pricing, unique slug/SKU constraints and product audit events.
+- Cloudflare Access JWT signature, issuer, audience, expiry and administrator-email allowlist checks on admin API routes.
+- Browser-based `/store/admin/` product dashboard with create/edit forms, category selection, INR price entry and draft/review/published/archived states.
+- Storefront product grid connected to the public catalogue API, with category and text filters.
+- Cloudflare Access, API origin and administrator configuration requirements documented.
+
+Validation and infrastructure still outstanding:
+- Configure the actual D1 UUID, R2 bucket, Cloudflare Access team domain, API audience and admin email allowlist.
+- Set the website build variable `PUBLIC_STORE_API_BASE` and deploy the Worker to a non-production API hostname.
+- Protect both `/store/admin/*` and the API hostname with Cloudflare Access policies.
+- Run Astro and Worker builds, apply D1 migrations locally, and test CRUD/API authorization against a non-production database.
+- Add dedicated product image and private digital asset upload workflows.
