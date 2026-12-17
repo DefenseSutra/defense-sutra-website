@@ -107,10 +107,17 @@ export async function handleBookCommerce(request: Request, db: D1Database, pathn
       if (body.languageCode !== "en" && body.languageCode !== "hi") return response({ error: "Choose English or Hindi for the bundle." }, 400);
       try {
         const bundle = await db.prepare(`
-          SELECT id, title, price_minor, currency, language_code
-          FROM store_bundles WHERE id = ? AND language_code = ? AND status = 'published'
+          SELECT b.id, b.title, b.price_minor, b.currency, b.language_code,
+            c.max_successful_orders, c.successful_orders, c.starts_at, c.ends_at, c.is_active
+          FROM store_bundles b
+          JOIN store_bundle_campaigns c ON c.id = b.campaign_id
+          WHERE b.id = ? AND b.language_code = ? AND b.status = 'published'
+            AND c.is_active = 1
+            AND (c.starts_at IS NULL OR c.starts_at <= CURRENT_TIMESTAMP)
+            AND (c.ends_at IS NULL OR c.ends_at >= CURRENT_TIMESTAMP)
+            AND c.successful_orders < c.max_successful_orders
         `).bind(body.bundleId, body.languageCode).first<Record<string, unknown>>();
-        if (!bundle) return response({ error: "This bundle is not available in the selected language." }, 404);
+        if (!bundle) return response({ error: "This bundle is not available in the selected language or the first-500 campaign has ended." }, 404);
         const count = await db.prepare(`
           SELECT COUNT(*) AS book_count FROM store_bundle_books bb
           JOIN store_books b ON b.id = bb.book_id AND b.status = 'published'
