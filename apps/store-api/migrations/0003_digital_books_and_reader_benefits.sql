@@ -45,31 +45,6 @@ CREATE TABLE IF NOT EXISTS store_book_previews (
   UNIQUE(book_edition_id, preview_order)
 );
 
-CREATE TABLE IF NOT EXISTS store_bundles (
-  id TEXT PRIMARY KEY,
-  slug TEXT NOT NULL UNIQUE,
-  title TEXT NOT NULL,
-  description TEXT NOT NULL DEFAULT '',
-  price_minor INTEGER NOT NULL DEFAULT 19900 CHECK (price_minor = 19900),
-  currency TEXT NOT NULL DEFAULT 'INR',
-  language_code TEXT NOT NULL CHECK (language_code IN ('en', 'hi')),
-  status TEXT NOT NULL DEFAULT 'draft'
-    CHECK (status IN ('draft', 'published', 'archived')),
-  campaign_id TEXT,
-  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS store_bundle_books (
-  bundle_id TEXT NOT NULL REFERENCES store_bundles(id) ON DELETE CASCADE,
-  book_id TEXT NOT NULL REFERENCES store_books(id),
-  sort_order INTEGER NOT NULL DEFAULT 0,
-  PRIMARY KEY(bundle_id, book_id)
-);
-
-CREATE INDEX IF NOT EXISTS idx_store_bundle_books_order
-  ON store_bundle_books(bundle_id, sort_order);
-
 CREATE TABLE IF NOT EXISTS store_bundle_campaigns (
   id TEXT PRIMARY KEY,
   campaign_code TEXT NOT NULL UNIQUE,
@@ -84,6 +59,31 @@ CREATE TABLE IF NOT EXISTS store_bundle_campaigns (
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS store_bundles (
+  id TEXT PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  price_minor INTEGER NOT NULL DEFAULT 19900 CHECK (price_minor = 19900),
+  currency TEXT NOT NULL DEFAULT 'INR',
+  language_code TEXT NOT NULL CHECK (language_code IN ('en', 'hi')),
+  status TEXT NOT NULL DEFAULT 'draft'
+    CHECK (status IN ('draft', 'published', 'archived')),
+  campaign_id TEXT REFERENCES store_bundle_campaigns(id),
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS store_bundle_books (
+  bundle_id TEXT NOT NULL REFERENCES store_bundles(id) ON DELETE CASCADE,
+  book_id TEXT NOT NULL REFERENCES store_books(id),
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY(bundle_id, book_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_store_bundle_books_order
+  ON store_bundle_books(bundle_id, sort_order);
 
 CREATE TABLE IF NOT EXISTS store_bundle_campaign_orders (
   id TEXT PRIMARY KEY,
@@ -111,6 +111,9 @@ CREATE TABLE IF NOT EXISTS store_reader_benefits (
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_store_reader_benefits_email_unique
+  ON store_reader_benefits(email_normalized);
 
 CREATE INDEX IF NOT EXISTS idx_store_reader_benefits_email_status
   ON store_reader_benefits(email_normalized, status, expires_at);
