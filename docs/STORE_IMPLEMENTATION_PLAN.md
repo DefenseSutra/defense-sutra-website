@@ -349,3 +349,20 @@ The initial commercial launch is **digital products only**, focused on students 
 - A follow-up SQLite constraint check passed for the campaign reference and unique reader-benefit email rule.
 - This is local schema validation only. Migration 0003 has **not** been applied to Cloudflare D1; no production or staging database has been changed.
 - GitHub Actions for the latest schema-refinement commit are still running. Do not treat the commit as CI-approved until the workflow completes successfully.
+
+
+## 18. Book catalogue and pricing quote API — 17 December 2026
+
+Implemented on the feature branch:
+- Added read-only public API routes for published books, individual book details, published language-specific bundles and server-calculated order quotes.
+- Catalogue responses expose only published books and editions whose linked product and active variant are also published/active.
+- Individual book quotes require a published digital edition configured at exactly INR 99 (9,900 paise). The Worker ignores client-submitted prices and resolves every edition from D1.
+- A valid campaign coupon must be active, in date, fixed-amount INR 88 (8,800 paise), marked with campaign label BOOK_11, and configured for one discounted unit per order. The quote discounts exactly one eligible book unit; additional copies/books remain at INR 99.
+- A quote cannot mix English and Hindi editions in one order. The bundle quote requires one selected language and refuses promo-code stacking.
+- Bundle quotes require an active, in-date first-500 campaign with remaining successful-order capacity. The quote is informational; it does not reserve a campaign slot or count an order as successful. Payment-time atomic campaign qualification remains to be implemented.
+- Quote responses indicate when a cart has at least two individual book units and is eligible for the bundle-upgrade prompt. The client must use the returned server total when calculating the difference.
+
+Validation boundary:
+- These are catalogue and quote APIs only. The existing pending-order endpoint is not yet book-aware and must not be treated as checkout-ready.
+- Promo redemption counters, bundle campaign counters, order-item book/language snapshots, payment verification, delivery and reader-benefit activation are not changed by a quote request and remain future implementation tasks.
+- CI is running for the latest Worker changes. No D1 migration or production resource has been changed.
