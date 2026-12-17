@@ -4,6 +4,7 @@ export interface Env {
   STOREFRONT_ORIGIN: string;
   ACCESS_TEAM_DOMAIN: string;
   ACCESS_AUD: string;
+  ADMIN_EMAILS: string;
 }
 
 type ProductInput = {
@@ -140,7 +141,10 @@ async function verifyAccessJwt(request: Request, env: Env): Promise<string | nul
 }
 
 async function requireAdmin(request: Request, env: Env): Promise<string | null> {
-  return verifyAccessJwt(request, env);
+  const email = await verifyAccessJwt(request, env);
+  if (!email) return null;
+  const allowed = env.ADMIN_EMAILS.split(",").map((value) => value.trim().toLowerCase()).filter(Boolean);
+  return allowed.includes(email) ? email : null;
 }
 
 async function writeAudit(env: Env, admin: string, action: string, resourceId: string) {
@@ -300,6 +304,25 @@ export default {
     }
 
     const adminProductMatch = url.pathname.match(/^\/api\/v1\/admin\/products\/([0-9a-f-]{36})$/i);
+    if (adminProductMatch && request.method === "GET") {
+      const admin = await requireAdmin(request, env);
+      if (!admin) return json({ error: "Administrator authentication required" }, 401, origin);
+      try {
+        const product = await env.DB.prepare(`
+          SELECT id, category_id, slug, title, short_description, description_markdown,
+            product_type, brand_owner, brand_name, status
+          FROM store_products WHERE id = ?
+        `).bind(adminProductMatch[1]).first();
+        if (!product) return json({ error: "Product not found" }, 404, origin);
+        const variant = await env.DB.prepare(
+          "SELECT sku, title, price_minor, compare_at_price_minor, weight_grams FROM store_product_variants WHERE product_id = ? ORDER BY created_at ASC LIMIT 1"
+        ).bind(adminProductMatch[1]).first();
+        return json({ data: { ...product, variant } }, 200, origin);
+      } catch {
+        return json({ error: "Unable to load product details" }, 503, origin);
+      }
+    }
+
     if (adminProductMatch && request.method === "PUT") {
       const admin = await requireAdmin(request, env);
       if (!admin) return json({ error: "Administrator authentication required" }, 401, origin);
