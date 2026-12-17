@@ -186,8 +186,7 @@ export default {
       }
     }
 
-    if (url.pathname === "/api/v1/store/products" && request.method === "GET") {
-      const rawLimit = Number(url.searchParams.get("limit") ?? 24);
+    if (url.pathname === "/api/v1/store/products" && request.method === "GET") {      const rawLimit = Number(url.searchParams.get("limit") ?? 24);
       const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(Math.floor(rawLimit), 1), 48) : 24;
       const category = url.searchParams.get("category");
       const search = url.searchParams.get("q")?.trim().slice(0, 100);
@@ -254,7 +253,7 @@ export default {
       }
       const email = cleanText(body.email, 254)?.toLowerCase();
       const name = cleanText(body.name, 120);
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !name) {
+      if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !name) {
         return json({ error: "A valid email address and customer name are required." }, 400, origin);
       }
       const requested = new Map<string, number>();
@@ -272,11 +271,33 @@ export default {
       const address = isRecord(body.shippingAddress) ? body.shippingAddress : null;
       const orderId = crypto.randomUUID();
       const orderNumber = "DS-" + new Date().toISOString().slice(0,10).replace(/-/g,"") + "-" + crypto.randomUUID().slice(0,8).toUpperCase();
+      const reserved: Array<{variantId:string;quantity:number}> = [];
       try {
+        // Expired holds are released before checking availability. The inventory
+        // counter and reservation state are updated together in one D1 batch.
+        await env.DB.batch([
+          env.DB.prepare(`
+            UPDATE store_inventory
+            SET quantity_reserved = MAX(0, quantity_reserved - COALESCE((
+              SELECT SUM(r.quantity) FROM store_inventory_reservations r
+              WHERE r.variant_id = store_inventory.variant_id
+                AND r.status = 'reserved' AND r.expires_at <= CURRENT_TIMESTAMP
+            ), 0)), updated_at = CURRENT_TIMESTAMP
+            WHERE variant_id IN (
+              SELECT variant_id FROM store_inventory_reservations
+              WHERE status = 'reserved' AND expires_at <= CURRENT_TIMESTAMP
+            )
+          `),
+          env.DB.prepare(`
+            UPDATE store_inventory_reservations SET status = 'expired'
+            WHERE status = 'reserved' AND expires_at <= CURRENT_TIMESTAMP
+          `)
+        ]);
+
         const lines: Array<{productId:string;variantId:string;title:string;variantTitle:string;sku:string;productType:"digital"|"physical";brandOwner:string;unitPrice:number;quantity:number;lineTotal:number}> = [];
         let subtotal = 0;
         let containsPhysical = false;
-        for (const [variantId, quantity] of requested) {
+        for (const [variantId, quantity] of [...requested.entries()].sort(([a],[b]) => a.localeCompare(b))) {
           const row = await env.DB.prepare(`
             SELECT v.id AS variant_id, v.product_id, v.sku, v.title AS variant_title, v.price_minor,
               p.title AS product_title, p.product_type, p.brand_owner
@@ -288,13 +309,7 @@ export default {
             product_title:string;product_type:"digital"|"physical";brand_owner:string
           }>();
           if (!row) return json({ error: "One or more cart items are no longer available. Refresh your cart." }, 409, origin);
-          if (row.product_type === "physical") {
-            containsPhysical = true;
-            const stock = await env.DB.prepare("SELECT quantity_available, quantity_reserved FROM store_inventory WHERE variant_id = ?").bind(variantId).first<{quantity_available:number;quantity_reserved:number}>();
-            if (!stock || stock.quantity_available - stock.quantity_reserved < quantity) {
-              return json({ error: "One or more physical products do not have sufficient available stock." }, 409, origin);
-            }
-          }
+          if (row.product_type === "physical") containsPhysical = true;
           const lineTotal = Number(row.price_minor) * quantity;
           if (!Number.isSafeInteger(lineTotal) || !Number.isSafeInteger(subtotal + lineTotal)) {
             return json({ error: "Cart total is outside the supported range." }, 400, origin);
@@ -308,6 +323,29 @@ export default {
             return json({ error: "A complete shipping address is required for physical products." }, 400, origin);
           }
         }
+
+        // A conditional UPDATE is the stock gate: SQLite serializes the write,
+        // so concurrent requests cannot reserve more than available quantity.
+        // Holds expire after 15 minutes unless payment flow commits/releases them.
+        const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString();
+        for (const line of lines.filter(item => item.productType === "physical")) {
+          const result = await env.DB.prepare(`
+            UPDATE store_inventory
+            SET quantity_reserved = quantity_reserved + ?, updated_at = CURRENT_TIMESTAMP
+            WHERE variant_id = ? AND quantity_available - quantity_reserved >= ?
+          `).bind(line.quantity, line.variantId, line.quantity).run();
+          if ((result.meta?.changes ?? 0) !== 1) {
+            for (const hold of reserved) {
+              await env.DB.prepare(`
+                UPDATE store_inventory SET quantity_reserved = MAX(0, quantity_reserved - ?), updated_at = CURRENT_TIMESTAMP
+                WHERE variant_id = ?
+              `).bind(hold.quantity, hold.variantId).run();
+            }
+            return json({ error: "Stock changed while placing your order. Refresh your cart and try again." }, 409, origin);
+          }
+          reserved.push({variantId:line.variantId,quantity:line.quantity});
+        }
+
         const total = subtotal;
         const statements = [
           env.DB.prepare(`INSERT INTO store_orders
@@ -318,7 +356,11 @@ export default {
             (id, order_id, product_id, variant_id, product_title_snapshot, variant_title_snapshot, sku_snapshot, product_type_snapshot, brand_owner_snapshot, unit_price_minor, quantity, line_total_minor)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
               crypto.randomUUID(),orderId,line.productId,line.variantId,line.title,line.variantTitle,line.sku,line.productType,line.brandOwner,line.unitPrice,line.quantity,line.lineTotal
-            ))
+            )),
+          ...reserved.map(hold => env.DB.prepare(`
+            INSERT INTO store_inventory_reservations (id, order_id, variant_id, quantity, status, expires_at)
+            VALUES (?, ?, ?, ?, 'reserved', ?)
+          `).bind(crypto.randomUUID(),orderId,hold.variantId,hold.quantity,expiresAt))
         ];
         if (containsPhysical && address) {
           statements.push(env.DB.prepare(`INSERT INTO store_order_addresses
@@ -331,8 +373,17 @@ export default {
             ));
         }
         await env.DB.batch(statements);
-        return json({ data: { orderId, orderNumber, currency: "INR", subtotalMinor: subtotal, totalMinor: total, paymentStatus: "pending", orderStatus: "pending_payment", itemCount: lines.length, checkoutEnabled: false } }, 201, origin);
+        return json({ data: { orderId, orderNumber, currency: "INR", subtotalMinor: subtotal, totalMinor: total, paymentStatus: "pending", orderStatus: "pending_payment", itemCount: lines.length, inventoryReserved: reserved.length > 0, reservationExpiresAt: reserved.length > 0 ? expiresAt : null, checkoutEnabled: false } }, 201, origin);
       } catch {
+        // Compensate inventory counters if order persistence fails after a hold.
+        for (const hold of reserved) {
+          try {
+            await env.DB.prepare(`
+              UPDATE store_inventory SET quantity_reserved = MAX(0, quantity_reserved - ?), updated_at = CURRENT_TIMESTAMP
+              WHERE variant_id = ?
+            `).bind(hold.quantity, hold.variantId).run();
+          } catch { /* Keep the original request failure; reconcile inventory operationally. */ }
+        }
         return json({ error: "Unable to create the order. Please retry." }, 503, origin);
       }
     }
@@ -386,8 +437,7 @@ export default {
               input.pricePaise, input.compareAtPricePaise ?? null,
               input.productType === "physical" ? input.weightGrams ?? null : null
             ),
-          ...(input.productType === "physical" ? [
-            env.DB.prepare("INSERT INTO store_inventory (variant_id, quantity_available) VALUES (?, 0)").bind(variantId)
+          ...(input.productType === "physical" ? [            env.DB.prepare("INSERT INTO store_inventory (variant_id, quantity_available) VALUES (?, 0)").bind(variantId)
           ] : []),
         ]);
         await writeAudit(env, admin, "product.created", productId);
