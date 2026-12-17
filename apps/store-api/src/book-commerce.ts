@@ -83,11 +83,23 @@ export async function handleBookCommerce(request: Request, db: D1Database, pathn
     try {
       const bundles = await db.prepare(`
         SELECT b.id, b.slug, b.title, b.description, b.price_minor, b.currency,
-          b.language_code, COUNT(bb.book_id) AS book_count
+          b.language_code, COUNT(DISTINCT bb.book_id) AS book_count
         FROM store_bundles b
-        LEFT JOIN store_bundle_books bb ON bb.bundle_id = b.id
-        WHERE b.status = 'published'
+        JOIN store_bundle_campaigns c ON c.id = b.campaign_id
+        JOIN store_bundle_books bb ON bb.bundle_id = b.id
+        JOIN store_books book ON book.id = bb.book_id AND book.status = 'published'
+        JOIN store_book_editions e ON e.book_id = book.id
+          AND e.language_code = b.language_code AND e.status = 'published'
+        JOIN store_products p ON p.id = e.product_id AND p.status = 'published'
+          AND p.product_type = 'digital'
+        JOIN store_product_variants v ON v.product_id = p.id AND v.is_active = 1
+        WHERE b.status = 'published' AND b.currency = 'INR'
+          AND c.is_active = 1
+          AND (c.starts_at IS NULL OR c.starts_at <= CURRENT_TIMESTAMP)
+          AND (c.ends_at IS NULL OR c.ends_at >= CURRENT_TIMESTAMP)
+          AND c.successful_orders < c.max_successful_orders
         GROUP BY b.id
+        HAVING COUNT(DISTINCT bb.book_id) > 0
         ORDER BY b.language_code
       `).all();
       return response({ data: bundles.results ?? [] });
