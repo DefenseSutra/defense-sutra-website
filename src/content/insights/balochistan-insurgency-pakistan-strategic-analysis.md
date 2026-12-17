@@ -25,7 +25,7 @@ sources:
   - label: "Reuters — December 16 reporting on the Pasni attack and Reko Diq"
     url: "https://www.reuters.com/world/asia-pacific/militants-kill-10-civilians-soldier-pakistan-after-barrick-mine-attack-this-2026-12-16/"
   - label: "Associated Press — Pasni coastal highway attack"
-    url: "https://apnews.com/article/73760c003f55aed2f4c22c0d48f7a90c
+    url: "https://apnews.com/article/73760c003f55aed2f4c22c0d48f7a90c"
   - label: "Al Jazeera — Balochistan attack and competing accounts"
     url: "https://www.aljazeera.com/news/2026/12/16/separatists-attack-highway-in-pakistans-balochistan-killing-10-civilians"
   - label: "Human Rights Commission of Pakistan — Balochistan fact-finding mission"
