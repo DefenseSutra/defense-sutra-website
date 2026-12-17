@@ -404,3 +404,22 @@ Important boundaries:
 - Add automated tests for duplicate idempotency keys, stale catalogue changes, promo allocation, bundle content snapshots, partial D1 failures and concurrent order creation.
 - Checkout and production deployment remain disabled pending explicit owner approval.
 
+## 13. Private digital PDF asset workflow — implementation started (17 December 2026)
+
+Implemented on `feature/store-foundation-current`:
+- Added an administrator-authenticated API route to upload PDF assets against digital products.
+- Uploads are stored in the private Cloudflare R2 bucket using opaque object keys; no public file URL is created or returned.
+- Enforced PDF content type, PDF signature, safe filename handling and a 50 MB size limit.
+- Uploading a replacement deactivates the previous asset metadata while retaining the old object for rollback/audit.
+- Book editions linked to the product are updated to point at the newly active digital asset.
+- Added audit events for asset uploads.
+- Added an admin UI section on the product edit view to upload PDFs and inspect active/archived asset versions.
+
+Not yet implemented or verified:
+- Customer download authorization, entitlement checks, expiring download links and download event logging.
+- R2 upload integration test against a provisioned bucket.
+- Cloudflare D1/R2 deployment and Cloudflare Access configuration.
+- End-to-end testing through the deployed staging API.
+- Payment verification and Razorpay fulfilment remain separate launch gates.
+
+The upload endpoint does not make a PDF available to customers. A secure download route must be completed before any digital product is sold or delivered.
