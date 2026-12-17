@@ -283,3 +283,60 @@ Public-repository security gate:
 - Use provider-side secret storage only; rotate credentials immediately if exposure is suspected.
 - Keep private R2 assets and customer/order data outside Git.
 - Keep production deployment gated to reviewed changes and explicit owner approval.
+
+
+## 16. Digital-first launch and approved book-commerce rules — 17 December 2026
+
+The initial commercial launch is **digital products only**, focused on students preparing for NDA, CDS, AFCAT and other defence-related examinations. Physical products, inventory and shipping are deferred to a later phase.
+
+### Book language and publication standard
+- Every book is published as two separate, complete editions: English and Hindi. Do not mix both languages on the same book pages.
+- The customer selects one language for an individual book. For a bundle, the customer selects one language for the entire bundle.
+- Future language options may be added, but the initial supported languages are English and Hindi only.
+- Books must be detailed, accurate, easy to understand and designed to reduce cognitive load through strong hierarchy, concise sections, comparison tables, flowcharts and useful illustrations.
+- Illustrations should use a natural human-made technical-sketch aesthetic: high-resolution pencil/ink linework, visible but controlled hand-drawn character, pastel colour, simple natural shading and clear labels. Diagrams must remain technically accurate; decorative imagery must not replace explanation.
+- Every book includes clickable table of contents/navigation, a short summary and preview pages, references, version/publication date, and a clickable "Explore more from Defense Sutra" catalogue section linking to other published books.
+- Hindi is a complete separately edited edition, not a mixed-language companion column. Both language editions must be reviewed before publication.
+
+### Approved prices and promotion logic
+- Standard individual book price: INR 99 (9,900 paise).
+- A valid campaign promotional code discounts **one eligible book per order** by INR 88, making that one book INR 11. Every additional individual book in the same order remains INR 99.
+- Promo code validity, campaign dates, redemption cap and eligibility are server-side configurable. The code is entered optionally at checkout. Client-side totals are display-only; the Worker recalculates and validates all prices.
+- The complete current catalogue bundle price: INR 199 (19,900 paise).
+- Promo codes do not stack with the bundle price. Bundle checkout replaces individual line items with one bundle purchase.
+- If a customer has two or more individual books in the cart, show a bundle upgrade prompt. Calculate the incremental amount as INR 199 minus the server-calculated individual cart total. Example: two books with one promotional book cost INR 110, so the upgrade amount is INR 89.
+- Bundle value/savings must be calculated from the actual published catalogue and displayed transparently.
+
+### First 500 bundle campaign
+- The first 500 qualifying bundle purchases receive the complete catalogue available at the time of purchase for INR 199.
+- Campaign redemption count must be reserved/confirmed safely against successful paid orders, not simply cart visits or pending orders.
+- The bundle contents are snapshotted at purchase time. New publications are handled through the one-year reader benefit below.
+
+### One-year new-publication reader benefit
+- Every customer who successfully purchases at least one book (individual or bundle) is eligible for access to new Defense Sutra book publications for one year, regardless of order size or use of a valid promotional code.
+- Registration is optional at checkout. A guest purchaser keeps access to the products already purchased.
+- To activate new-publication access, the customer may later create an account and verify the same email address used for the qualifying purchase. Link verified guest purchases to the account without creating duplicate entitlements.
+- The one-year period begins at the first successful qualifying payment timestamp, not at account registration. A further qualifying purchase during an active benefit period extends the entitlement by one year from that subsequent qualifying purchase timestamp.
+- During the active period, newly published eligible books in the selected language are included. The customer must not be forced to create an account to complete a purchase.
+- On expiry, access to previously purchased books remains; access to newly released books under the benefit ends. Customers may purchase new publications separately.
+- Define eligible publication/version rules clearly. Recommended default: the new-publication benefit grants access to the first published edition of eligible new book titles released during the active period; material revised editions and unrelated digital products require explicit product policy.
+- Refunds/chargebacks must revoke entitlements attributable to the refunded order and recalculate the benefit period if necessary.
+
+### Storefront and checkout behaviour
+- Product detail pages provide a book summary, table of contents, 2–3 selected preview pages, language selector, standard price and purchase action.
+- Checkout includes an optional promo-code field and shows original price crossed out, discount amount and final price when a valid code is applied.
+- Bundle page lists all included current books, previews and the selected language, with an explicit one-time INR 199 price.
+- Cart upsell appears for two or more individual books and offers the complete current catalogue bundle for the dynamically calculated difference.
+- Payment success must be verified server-side before email delivery or entitlement activation.
+- Send purchase email with receipt and secure download access. Never expose public R2 URLs for paid book files.
+- Customer account area shows purchased books, language, download access, benefit activation/expiry and eligible new publications.
+
+### Implementation order
+1. Update this plan and data model to reflect digital-only initial launch and these commercial rules.
+2. Add catalogue fields/records for language editions, previews, digital assets, bundle membership and publication eligibility.
+3. Implement server-authoritative campaign promo validation and one-unit discount calculation.
+4. Implement bundle product/checkout, first-500 successful-purchase cap, cart upgrade calculation and savings display.
+5. Implement guest purchase entitlements, optional account registration, verified-email purchase linking and one-year publication benefit.
+6. Implement private R2 asset delivery and transactional email after verified payment.
+7. Build product preview and store UI, then run automated unit/API/integration/end-to-end tests.
+8. Keep all work on the feature branch and draft PR. Do not merge, deploy production, or enable public payment checkout without explicit owner approval and completed launch certification.
