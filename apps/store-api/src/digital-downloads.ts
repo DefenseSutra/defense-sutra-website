@@ -48,8 +48,13 @@ async function resolveAccess(request: Request, env: DownloadEnv): Promise<Access
   return null;
 }
 
-function canAccess(context: AccessContext, row: { customer_id: string | null; order_id: string }): boolean {
-  if (context.customerId && row.customer_id === context.customerId) return true;
+function canAccess(context: AccessContext, row: {
+  entitlement_customer_id: string | null;
+  order_customer_id: string | null;
+  order_id: string;
+}): boolean {
+  if (context.customerId && row.order_customer_id === context.customerId &&
+      (row.entitlement_customer_id === null || row.entitlement_customer_id === context.customerId)) return true;
   return Boolean(context.guestOrderId && context.guestOrderId === row.order_id);
 }
 
@@ -117,7 +122,7 @@ export async function handleDigitalDownloads(
     r2_object_key: string; file_name: string; content_type: string;
   }>();
 
-  if (!entitlement || !canAccess(context, { customer_id: entitlement.customer_id ?? entitlement.order_customer_id, order_id: entitlement.order_id }) ||
+  if (!entitlement || !canAccess(context, { entitlement_customer_id: entitlement.customer_id, order_customer_id: entitlement.order_customer_id, order_id: entitlement.order_id }) ||
       entitlement.status !== "active" || entitlement.payment_status !== "paid" ||
       entitlement.order_status === "cancelled" ||
       (entitlement.expires_at !== null && entitlement.expires_at <= new Date().toISOString())) {
