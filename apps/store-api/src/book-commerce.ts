@@ -59,7 +59,7 @@ export async function handleBookCommerce(request: Request, db: D1Database, pathn
       if (!book) return response({ error: "Book not found." }, 404);
       const editions = await db.prepare(`
         SELECT e.id AS edition_id, e.language_code, e.edition_version,
-          v.price_minor, v.currency, e.digital_asset_id
+          v.price_minor, v.currency
         FROM store_book_editions e
         JOIN store_products p ON p.id = e.product_id
         JOIN store_product_variants v ON v.product_id = p.id AND v.is_active = 1
