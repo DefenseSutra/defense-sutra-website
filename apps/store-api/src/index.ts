@@ -418,7 +418,7 @@ export default {
       }
     }
 
-    const assetRoute = url.pathname.match(/^\\/api\\/v1\\/admin\\/products\\/([0-9a-f-]{36})\\/assets$/i);
+    const assetRoute = url.pathname.match(new RegExp("^/api/v1/admin/products/([0-9a-f-]{36})/assets$", "i"));
     if (assetRoute && (request.method === "GET" || request.method === "POST")) {
       const admin = await requireAdmin(request, env);
       if (!admin) return json({ error: "Administrator authentication required" }, 401, origin);
