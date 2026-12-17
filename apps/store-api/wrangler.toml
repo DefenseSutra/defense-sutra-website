@@ -1,0 +1,19 @@
+name = "defense-sutra-store-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-17"
+workers_dev = true
+
+# Provision the D1 database and R2 bucket before deploying this Worker.
+# Replace the D1 database_id with the ID created in the Defense Sutra Cloudflare account.
+[[d1_databases]]
+binding = "DB"
+database_name = "defense-sutra-store"
+database_id = "REPLACE_AFTER_D1_PROVISIONING"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "PRIVATE_ASSETS"
+bucket_name = "defense-sutra-store-private"
+
+[vars]
+STOREFRONT_ORIGIN = "https://defencesutra.com"
