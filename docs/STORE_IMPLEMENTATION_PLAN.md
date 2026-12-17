@@ -423,3 +423,18 @@ Not yet implemented or verified:
 - Payment verification and Razorpay fulfilment remain separate launch gates.
 
 The upload endpoint does not make a PDF available to customers. A secure download route must be completed before any digital product is sold or delivered.
+
+## 21. Entitlement-checked private download delivery — implementation added (17 December 2026)
+
+Implemented on the feature branch:
+- Added customer download-list and file-stream routes. Both require a bearer token that resolves to either a live customer session or an unexpired guest-order access token.
+- Download listing is restricted to the authenticated customer's own paid order, or the exact paid guest order represented by the guest token.
+- File delivery resolves the private R2 object only through an active entitlement joined to its order item and paid, non-cancelled order. The client never supplies an R2 key or receives a public asset URL.
+- Entitlement expiry and optional maximum-download limits are checked server-side. The download counter is incremented conditionally before the PDF stream is returned, and a download event is recorded.
+- Responses use attachment disposition, PDF content type, private/no-store caching and nosniff headers.
+
+Important integration boundaries:
+- This is the protected delivery layer only. No customer login-token issuance/email flow, session creation, guest-token issuance, Razorpay order creation, payment signature verification, webhook fulfilment or entitlement creation is enabled yet.
+- Until a verified payment workflow issues a customer session or guest-order token and creates entitlements, these routes intentionally return an authorization error or no purchased downloads. This prevents unpaid orders from receiving files.
+- The current book-order endpoint creates purchase snapshots but does not issue a guest access token. Do not enable public checkout or upload the commercial book until payment fulfilment, account/guest access issuance and end-to-end tests are complete.
+- No production deployment, Cloudflare migration, R2 binding change or payment credential was made.
