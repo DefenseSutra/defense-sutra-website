@@ -9,7 +9,7 @@ excerpt: >-
   interests of India, China and the United States.
 category: International Defence
 type: News analysis
-status: Draft
+status: Published
 published: 2026-12-17
 readTime: 14 min read
 featured: true
