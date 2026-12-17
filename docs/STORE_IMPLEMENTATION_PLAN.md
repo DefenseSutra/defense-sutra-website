@@ -1,0 +1,216 @@
+# Defense Sutra Store — Implementation Plan
+
+**Status:** Approved architecture; implementation in progress  
+**Working branch:** `feature/store-foundation`  
+**Production policy:** Do not merge store work to `main` or enable public checkout until all launch gates in this document pass.
+
+## 1. Confirmed business decisions
+
+- Physical commerce: Defense Sutra own-brand products plus selected third-party products.
+- Digital commerce: PDFs, e-books, templates, checklists, reports, downloadable bundles, and video/course access.
+- Initial market: India. International selling is a later phase.
+- Checkout: guest checkout plus optional customer accounts.
+- Existing platform: Astro, GitHub, Cloudflare, Cloudflare Workers, D1, R2 and Razorpay.
+- Development must be GitHub-managed; the site owner should not need to edit source code.
+- The existing public website and editorial publishing workflow must remain stable.
+- Public website/store launch remains blocked until store functionality, payment flows, legal/tax setup and end-to-end tests are complete.
+
+## 2. Existing repository baseline
+
+The current production site is an Astro static site. `astro.config.mjs` currently sets `output: "static"`, and `package.json` has only the Astro dependency and build/dev/preview scripts. The existing homepage, Insights collection and Pages CMS configuration must be preserved.
+
+The current repository does not yet contain a Wrangler configuration or a store API. Do not assume Cloudflare Workers, D1 or R2 are already provisioned.
+
+## 3. Target architecture
+
+Keep the existing Cloudflare Pages deployment for the Astro website and add a separately deployed Cloudflare Worker API in this repository.
+
+- **Astro / Cloudflare Pages:** Public storefront, product/category pages, cart and checkout UI, customer account screens, and protected admin UI shell.
+- **Cloudflare Worker API:** Server-side catalogue, cart/order creation, Razorpay order creation, signed webhook verification, payment state transitions, download authorization, customer account flows, admin operations and audit events.
+- **Cloudflare D1:** Relational source of truth for catalogue metadata, variants, inventory, customers, orders, line items, payments, entitlements, coupons, fulfilment, refunds and audit logs.
+- **Cloudflare R2:** Private digital product originals, downloadable assets, product media and generated files. Customer downloads must never use public bucket URLs.
+- **Razorpay:** India-first payment gateway. Use test mode until merchant onboarding, product-category approval and test transactions are complete.
+- **Email provider:** Transactional receipts, guest order access, account verification, download notifications and fulfilment updates. Provider selection and credentials are deployment configuration, not committed source.
+- **GitHub Actions / Cloudflare deploy:** Separate preview and production deployment paths. Production deployment is gated and must not be triggered by feature branch pushes.
+
+Initial Worker deployment should use a workers.dev URL or a non-production API hostname. Attach the production API hostname only after Cloudflare DNS, secrets, D1 and R2 bindings are verified.
+
+## 4. Core domain model
+
+Use explicit product and fulfilment types so the catalogue can grow without a schema rewrite.
+
+- **Product:** id, slug, title, description, product_type (digital/physical), brand_owner (Defense Sutra/third-party), status, category_id, tax_code, SEO fields, timestamps.
+- **ProductMedia:** product_id, R2 object key or safe public image URL, alt text, sort order.
+- **ProductVariant:** SKU, option values, price in integer paise, compare-at price, currency (INR initially), weight/dimensions, active state.
+- **Inventory:** variant_id, available/reserved quantity, low-stock threshold and stock location. Digital products do not require stock quantity.
+- **DigitalAsset:** product_id, private R2 key, file name, MIME type, file size, version and active state.
+- **Customer:** optional account identity, verified email and consent/preferences. Guest purchases must be supported without a permanent account.
+- **Order / OrderItem:** immutable purchase snapshot, amounts in paise, discounts, tax, shipping, buyer details and fulfilment type.
+- **Payment:** gateway, Razorpay order/payment IDs, amount, currency, status, signature/webhook verification metadata and idempotency key. Never store card or UPI credentials.
+- **Entitlement / DownloadEvent:** purchased digital access, download count, expiry/revocation and audit history.
+- **Shipment / Fulfilment:** physical order state, carrier, tracking number, dispatch and delivery events.
+- **Coupon / Refund / AuditLog:** controlled promotions, refund state and security-relevant admin activity.
+
+Use integer paise for INR monetary values. Preserve the amount, tax and product description as an order-time snapshot.
+
+## 5. Storefront and checkout scope
+
+1. Store landing page with category navigation and featured products.
+2. Search, category filtering, sorting and product detail pages.
+3. Product formats: one-time downloads, multi-file bundles, video/course access and future physical variants.
+4. Cart with quantity rules and persistent cart identifier.
+5. Guest checkout with email and billing details; optional account creation.
+6. India-first address, GST/tax and shipping fields where applicable.
+7. Server-created Razorpay orders. The browser must never decide that an order is paid.
+8. Order confirmation page that reflects server-verified order state.
+9. Customer account area with order history, profile and purchased downloads.
+10. Accessible, responsive mobile-first UI consistent with Defense Sutra branding.
+
+## 6. Payment and security requirements
+
+- Create Razorpay orders only from the Worker after validating cart contents and recalculating prices on the server.
+- Verify checkout signatures server-side.
+- Verify webhook signatures against the raw request body.
+- Handle duplicate and out-of-order webhook events idempotently.
+- Mark an order paid only after trusted verification of the payment.
+- Reconcile payment amount, currency, gateway order ID and internal order ID.
+- Keep Razorpay keys, webhook secrets, email credentials and Cloudflare tokens in Worker secrets / GitHub Actions secrets. Never commit secrets or place them in client-side code.
+- Do not expose R2 bucket objects. Issue short-lived, order-entitlement-checked download URLs or stream files through an authorized Worker endpoint.
+- Add rate limits, input validation, CSRF/origin controls where applicable, secure session cookies, admin authorization and audit logs.
+- Admin routes must be protected independently of the storefront. Evaluate Cloudflare Access for the owner/admin interface.
+- Do not store payment instrument data.
+
+## 7. Admin operations
+
+Build a dedicated store administration experience; do not use the editorial Pages CMS as the commerce back office.
+
+- Product/category/brand management and product publishing.
+- Variant/SKU and inventory management.
+- Secure digital asset upload, replacement and versioning.
+- Orders, payment status, refunds and fulfilment.
+- Coupons and controlled promotional campaigns.
+- Customer support lookup and download entitlement management.
+- Sales, tax, product and fulfilment reports.
+- Role-based access and an audit trail.
+
+The owner must be able to operate the store from a browser without editing code or GitHub files.
+
+## 8. Phased implementation backlog
+
+### Phase 0 — Foundation and safeguards
+- [x] Preserve main and create isolated feature branch.
+- [x] Document the architecture and release gates.
+- [ ] Inspect existing Astro routes, styles, build and Cloudflare deployment.
+- [x] Add store API workspace and Wrangler configuration without changing production routing.
+- [x] Add a local environment example and document secret-handling requirements.
+- [ ] Add CI build, type-check and test commands.
+
+### Phase 1 — Catalogue and storefront
+- [ ] Add D1 migrations for categories, products, media, variants and inventory.
+- [x] Add typed catalogue API endpoints and product input validation (runtime tests pending).
+- [x] Build store landing page and published-product search/category filtering; [ ] complete dedicated product detail pages.
+- [ ] Build cart and server-side price calculation.
+- [ ] Add product type and brand-owner metadata for own-brand and selected third-party products.
+- [ ] Add seed/demo data only in non-production environments.
+
+### Phase 2 — Orders and Razorpay test integration
+- [ ] Add customer/guest checkout and order creation.
+- [ ] Add Razorpay test-mode order creation.
+- [ ] Implement signature verification and signed webhook endpoint.
+- [ ] Add idempotent payment state machine and reconciliation.
+- [ ] Add failed, cancelled, pending and refunded states.
+- [ ] Add order confirmation and transactional email integration.
+
+### Phase 3 — Digital fulfilment
+- [ ] Add private R2 bucket binding and upload workflow.
+- [ ] Add digital asset metadata and versioning.
+- [ ] Add purchase entitlements and secure expiring download links.
+- [ ] Add download limits, revocation and audit events.
+- [ ] Add guest email-based order access and optional customer accounts.
+- [ ] Add My Downloads and course/video entitlement support.
+
+### Phase 4 — Store admin
+- [ ] Add protected admin access and roles.
+- [x] Add initial browser-based product/category/variant management (image and asset uploads remain pending).
+- [ ] Add digital uploads and asset replacement.
+- [ ] Add order/payment/refund management.
+- [ ] Add coupon management, reporting and audit logs.
+
+### Phase 5 — Physical commerce readiness
+- [ ] Add stock reservation and inventory adjustments.
+- [ ] Add shipping rates, shipment and tracking model.
+- [ ] Add supplier/brand-owner fields and supplier references.
+- [ ] Add returns, replacements and warranty workflows.
+- [ ] Evaluate courier integration after the shipping process is defined.
+- [ ] Validate product standards, supplier authenticity and category-specific legal restrictions before listing safety-critical products.
+
+### Phase 6 — Launch certification
+- [ ] Complete automated unit, API, integration and end-to-end tests.
+- [ ] Test Razorpay success, failure, cancellation, duplicate webhook, delayed webhook and refund scenarios.
+- [ ] Test download authorization, expiry, revocation and unauthorized access.
+- [ ] Test guest checkout, optional account creation and account recovery.
+- [ ] Test mobile/tablet/desktop layouts and accessibility.
+- [ ] Verify privacy, terms, refund, digital delivery, shipping and tax policies with qualified advisers.
+- [ ] Complete Razorpay merchant onboarding and live-mode approval.
+- [ ] Verify production secrets, backups, monitoring and incident procedures.
+- [ ] Obtain explicit owner approval before enabling production checkout or public store launch.
+
+## 9. Release gates
+
+- Feature branch previews may be used for review, but must not affect the production domain.
+- Do not merge unfinished commerce code into `main`.
+- Do not enable live Razorpay keys or production checkout before launch certification.
+- Do not publish products with unverified claims, prices, tax treatment, certifications or supplier details.
+- Do not announce a public launch until the owner has reviewed the complete end-to-end purchase and fulfilment journey.
+
+## 10. Definition of done
+
+The store is ready for launch only when a customer can discover a product, check out as a guest or account holder, pay successfully, receive a verified receipt, access the correct digital purchase or physical fulfilment workflow, and receive support/refund handling — while administrators can manage the complete lifecycle without code changes.
+
+The existing homepage, video section, Insights pages and editorial CMS must continue to build and function throughout the work.
+
+
+## 11. Current branch progress (17 December 2026)
+
+Working branch: `feature/store-foundation`  
+Draft review: [Pull request #7](https://github.com/DefenseSutra/defense-sutra-website/pull/7)  
+Tracking issue: [Issue #6](https://github.com/DefenseSutra/defense-sutra-website/issues/6)
+
+Completed in this first foundation pass:
+- Isolated the work from `main`.
+- Added this approved architecture and release plan.
+- Added the first responsive `/store/` page with digital-first messaging and the five planned departments.
+- Linked the homepage Store navigation and CTA to `/store/`.
+- Added the first read-only Worker API endpoints for health, categories and published product catalogue reads.
+- Added the initial D1 catalogue migration and Wrangler/R2 binding template.
+- Documented local configuration and the Cloudflare resources that still need provisioning.
+
+Not yet complete:
+- No Astro or Worker build/test run has been completed in this environment.
+- No Cloudflare D1 database or R2 bucket has been provisioned.
+- The Worker has not been deployed or connected to the production domain.
+- The storefront is not yet backed by live catalogue data.
+- Cart, orders, Razorpay, digital delivery, customer accounts and store administration are not implemented.
+- No production payment credentials have been added.
+- No production release or public checkout has been enabled.
+
+The draft pull request is for review and preview only. Do not merge it until build and security checks are completed.
+
+
+## 12. Product catalogue milestone — initiated
+
+Committed to `feature/store-foundation`:
+- Public catalogue API for active categories, published product listing, category/search filtering and product detail data.
+- Admin API for product list, create, read-for-edit and update.
+- Server-side input validation, paise-based pricing, unique slug/SKU constraints and product audit events.
+- Cloudflare Access JWT signature, issuer, audience, expiry and administrator-email allowlist checks on admin API routes.
+- Browser-based `/store/admin/` product dashboard with create/edit forms, category selection, INR price entry and draft/review/published/archived states.
+- Storefront product grid connected to the public catalogue API, with category and text filters.
+- Cloudflare Access, API origin and administrator configuration requirements documented.
+
+Validation and infrastructure still outstanding:
+- Configure the actual D1 UUID, R2 bucket, Cloudflare Access team domain, API audience and admin email allowlist.
+- Set the website build variable `PUBLIC_STORE_API_BASE` and deploy the Worker to a non-production API hostname.
+- Protect both `/store/admin/*` and the API hostname with Cloudflare Access policies.
+- Run Astro and Worker builds, apply D1 migrations locally, and test CRUD/API authorization against a non-production database.
+- Add dedicated product image and private digital asset upload workflows.
