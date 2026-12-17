@@ -384,3 +384,23 @@ Important limitations:
 - Checkout remains intentionally disabled. The cart is a pricing/selection experience only; it does not create orders, accept payment, reserve campaign capacity, deliver files or activate reader benefits.
 - The legacy generic physical-product cart/order endpoint is not used by this digital book cart.
 - The new pages have not been runtime-tested against a provisioned D1/Worker environment. CI build/bundle checks are the current automated validation.
+
+## 20. Book-aware pending order snapshots — 17 December 2026
+
+Implemented on the feature branch:
+- Added a dedicated `POST /api/v1/store/book-orders` endpoint for the digital-book cart. It is separate from the legacy generic product-order endpoint.
+- The endpoint requires a purchase email and client-generated idempotency key, then obtains a fresh server-side book quote before creating the order.
+- Individual orders snapshot the selected book, language edition, linked product, publication version, edition version, price, quantity and allocated one-book promotion discount.
+- Bundle orders snapshot the selected bundle identity/title/price and every published book edition included in that language-specific bundle at order creation time.
+- The parent order stores the server-calculated subtotal, discount and total. The order and all book snapshots are written in one D1 batch.
+- Repeated requests using the same idempotency key return the existing pending order rather than intentionally creating another order.
+- The response explicitly reports pending/unpaid status and `checkoutEnabled: false`.
+
+Important boundaries:
+- Creating a pending book order does not count toward the first-500 bundle campaign and does not redeem the promo code. Campaign qualification and coupon redemption must occur only after a verified successful payment, with atomic capacity/counter updates and webhook idempotency.
+- No Razorpay order, payment, email, entitlement, download link or reader-benefit activation is created by this endpoint.
+- The book cart UI is not yet connected to this endpoint; this is an API foundation only.
+- Migration 0004 must be executed and tested with migrations 0001–0003 against SQLite and a non-production D1 database before runtime use.
+- Add automated tests for duplicate idempotency keys, stale catalogue changes, promo allocation, bundle content snapshots, partial D1 failures and concurrent order creation.
+- Checkout and production deployment remain disabled pending explicit owner approval.
+
