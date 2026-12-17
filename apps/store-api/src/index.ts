@@ -1,3 +1,5 @@
+import { handleBookCommerce } from "./book-commerce";
+
 export interface Env {
   DB: D1Database;
   PRIVATE_ASSETS: R2Bucket;
@@ -173,6 +175,19 @@ export default {
 
     if (url.pathname === "/health" && request.method === "GET") {
       return json({ status: "ok", service: "defense-sutra-store-api" }, 200, origin);
+    }
+
+    const bookCommerceResponse = await handleBookCommerce(request, env.DB, url.pathname);
+    if (bookCommerceResponse) {
+      const headers = new Headers(bookCommerceResponse.headers);
+      if (origin) {
+        headers.set("access-control-allow-origin", origin);
+        headers.set("access-control-allow-methods", "GET, POST, PUT, OPTIONS");
+        headers.set("access-control-allow-headers", "content-type");
+        headers.set("access-control-allow-credentials", "true");
+        headers.set("vary", "Origin");
+      }
+      return new Response(bookCommerceResponse.body, { status: bookCommerceResponse.status, headers });
     }
 
     if (url.pathname === "/api/v1/store/categories" && request.method === "GET") {
