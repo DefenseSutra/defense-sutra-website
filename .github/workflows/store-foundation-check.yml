@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "src/**"
+      - "functions/**"
       - "apps/store-api/**"
       - "docs/STORE_IMPLEMENTATION_PLAN.md"
       - "package.json"
