@@ -71,8 +71,8 @@ async function refreshBundleQuote(){
  try{
   const q=await postQuote({bundleId:bundle.id,languageCode:lang});
   currentBundle={...q,bundleId:bundle.id};
-  const diff=Math.max(0,Number(q.totalMinor)-Number(quote?.totalMinor||0));
-  difference.textContent="Upgrade difference: "+fmt(diff);
+  const diff=Number(q.totalMinor)-Number(quote?.totalMinor||0);
+  difference.textContent=diff>0?"Upgrade difference: "+fmt(diff):diff<0?"Save "+fmt(Math.abs(diff))+" by switching to the bundle":"Switch to the bundle at no additional cost";
   status.textContent="Bundle: "+q.bookCount+" published books · "+(lang==="hi"?"हिन्दी":"English")+" · ₹199 total. This replaces the individual books.";
   button.textContent="Replace cart with ₹199 bundle";button.disabled=false;
  }catch(e){difference.textContent="Bundle unavailable";status.textContent=e.message;}
@@ -97,8 +97,12 @@ async function init(){
  await loadBundles();renderLines();
  const cart=readCart();
  if(cart.some(x=>x.type==="bundle")){
-  const bundle=cart[0];document.getElementById("subtotal").textContent=fmt(19900);document.getElementById("discount").textContent="—";document.getElementById("total").textContent=fmt(19900);
-  quoteStatus.textContent="Bundle selected: "+(bundle.languageCode==="hi"?"हिन्दी":"English")+". Reopen the bundle quote before continuing.";
+  const bundle=cart[0];
+  try{
+   const q=await postQuote({bundleId:bundle.bundleId,languageCode:bundle.languageCode});
+   document.getElementById("subtotal").textContent=fmt(q.subtotalMinor);document.getElementById("discount").textContent="—";document.getElementById("total").textContent=fmt(q.totalMinor);
+   quoteStatus.textContent="Bundle price revalidated by the Defense Sutra Store API.";
+  }catch(e){quoteStatus.textContent=e.message;["subtotal","discount","total"].forEach(id=>document.getElementById(id).textContent="—");}
  }else await refreshQuote();
 }
 init();
