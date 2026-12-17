@@ -2,7 +2,26 @@ export interface Env {
   DB: D1Database;
   PRIVATE_ASSETS: R2Bucket;
   STOREFRONT_ORIGIN: string;
+  ACCESS_TEAM_DOMAIN: string;
+  ACCESS_AUD: string;
 }
+
+type ProductInput = {
+  categoryId: string;
+  slug: string;
+  title: string;
+  shortDescription: string;
+  descriptionMarkdown: string;
+  productType: "digital" | "physical";
+  brandOwner: "defense_sutra" | "third_party";
+  brandName: string;
+  status: "draft" | "review" | "published" | "archived";
+  pricePaise: number;
+  compareAtPricePaise?: number | null;
+  sku: string;
+  variantTitle?: string;
+  weightGrams?: number | null;
+};
 
 const jsonHeaders = {
   "content-type": "application/json; charset=utf-8",
@@ -14,8 +33,9 @@ function json(data: unknown, status = 200, origin?: string) {
   const headers = new Headers(jsonHeaders);
   if (origin) {
     headers.set("access-control-allow-origin", origin);
-    headers.set("access-control-allow-methods", "GET, OPTIONS");
+    headers.set("access-control-allow-methods", "GET, POST, PUT, OPTIONS");
     headers.set("access-control-allow-headers", "content-type");
+    headers.set("access-control-allow-credentials", "true");
     headers.set("vary", "Origin");
   }
   return new Response(JSON.stringify(data), { status, headers });
@@ -24,6 +44,109 @@ function json(data: unknown, status = 200, origin?: string) {
 function allowedOrigin(request: Request, env: Env) {
   const origin = request.headers.get("Origin");
   return origin && origin === env.STOREFRONT_ORIGIN ? origin : undefined;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function cleanText(value: unknown, max: number): string | null {
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  return text.length > 0 && text.length <= max ? text : null;
+}
+
+function validSlug(value: string) {
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+}
+
+function parseProduct(value: unknown): ProductInput | null {
+  if (!isRecord(value)) return null;
+  const categoryId = cleanText(value.categoryId, 80);
+  const slug = cleanText(value.slug, 100);
+  const title = cleanText(value.title, 160);
+  const shortDescription = typeof value.shortDescription === "string" ? value.shortDescription.trim().slice(0, 320) : "";
+  const descriptionMarkdown = typeof value.descriptionMarkdown === "string" ? value.descriptionMarkdown.slice(0, 20000) : "";
+  const brandName = cleanText(value.brandName, 120);
+  const sku = cleanText(value.sku, 80);
+  const productType = value.productType;
+  const brandOwner = value.brandOwner;
+  const status = value.status;
+  const pricePaise = value.pricePaise;
+  const compareAtPricePaise = value.compareAtPricePaise;
+  const weightGrams = value.weightGrams;
+
+  if (!categoryId || !slug || !validSlug(slug) || !title || !brandName || !sku) return null;
+  if (productType !== "digital" && productType !== "physical") return null;
+  if (brandOwner !== "defense_sutra" && brandOwner !== "third_party") return null;
+  if (!["draft", "review", "published", "archived"].includes(String(status))) return null;
+  if (!Number.isSafeInteger(pricePaise) || Number(pricePaise) < 0 || Number(pricePaise) > 1000000000) return null;
+  if (compareAtPricePaise !== undefined && compareAtPricePaise !== null &&
+      (!Number.isSafeInteger(compareAtPricePaise) || Number(compareAtPricePaise) < 0 || Number(compareAtPricePaise) > 1000000000)) return null;
+  if (weightGrams !== undefined && weightGrams !== null &&
+      (!Number.isSafeInteger(weightGrams) || Number(weightGrams) < 0 || Number(weightGrams) > 1000000)) return null;
+
+  return {
+    categoryId, slug, title, shortDescription, descriptionMarkdown,
+    productType, brandOwner, brandName, status: status as ProductInput["status"],
+    pricePaise: Number(pricePaise),
+    compareAtPricePaise: compareAtPricePaise === undefined ? null : compareAtPricePaise as number | null,
+    sku,
+    variantTitle: cleanText(value.variantTitle, 100) ?? "Default",
+    weightGrams: weightGrams === undefined ? null : weightGrams as number | null,
+  };
+}
+
+function base64UrlToBytes(value: string): Uint8Array {
+  const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
+  const binary = atob(normalized.padEnd(Math.ceil(normalized.length / 4) * 4, "="));
+  return Uint8Array.from(binary, (character) => character.charCodeAt(0));
+}
+
+async function verifyAccessJwt(request: Request, env: Env): Promise<string | null> {
+  const token = request.headers.get("Cf-Access-Jwt-Assertion");
+  if (!token || !env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD) return null;
+
+  try {
+    const parts = token.split(".");
+    if (parts.length !== 3) return null;
+    const header = JSON.parse(new TextDecoder().decode(base64UrlToBytes(parts[0]))) as { kid?: string; alg?: string };
+    const claims = JSON.parse(new TextDecoder().decode(base64UrlToBytes(parts[1]))) as {
+      iss?: string; aud?: string | string[]; exp?: number; nbf?: number; email?: string; sub?: string;
+    };
+    const issuer = env.ACCESS_TEAM_DOMAIN.replace(/\/$/, "");
+    if (claims.iss !== issuer || !claims.email || !claims.sub) return null;
+    if (typeof claims.exp !== "number" || claims.exp <= Math.floor(Date.now() / 1000)) return null;
+    if (typeof claims.nbf === "number" && claims.nbf > Math.floor(Date.now() / 1000)) return null;
+    const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
+    if (!audiences.includes(env.ACCESS_AUD) || header.alg !== "RS256" || !header.kid) return null;
+
+    const jwksResponse = await fetch(`${issuer}/cdn-cgi/access/certs`);
+    if (!jwksResponse.ok) return null;
+    const jwks = await jwksResponse.json() as { keys?: JsonWebKey[] };
+    const jwk = jwks.keys?.find((key) => (key as JsonWebKey & { kid?: string }).kid === header.kid);
+    if (!jwk) return null;
+
+    const publicKey = await crypto.subtle.importKey(
+      "jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]
+    );
+    const signature = base64UrlToBytes(parts[2]);
+    const signedContent = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
+    const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", publicKey, signature, signedContent);
+    return valid ? claims.email.toLowerCase() : null;
+  } catch {
+    return null;
+  }
+}
+
+async function requireAdmin(request: Request, env: Env): Promise<string | null> {
+  return verifyAccessJwt(request, env);
+}
+
+async function writeAudit(env: Env, admin: string, action: string, resourceId: string) {
+  await env.DB.prepare(
+    "INSERT INTO store_admin_audit_logs (id, admin_subject, action, resource_type, resource_id) VALUES (?, ?, ?, 'product', ?)"
+  ).bind(crypto.randomUUID(), admin, action, resourceId).run();
 }
 
 export default {
@@ -35,23 +158,20 @@ export default {
       if (!origin) return json({ error: "Origin not allowed" }, 403);
       const headers = new Headers({
         "access-control-allow-origin": origin,
-        "access-control-allow-methods": "GET, OPTIONS",
+        "access-control-allow-methods": "GET, POST, PUT, OPTIONS",
         "access-control-allow-headers": "content-type",
+        "access-control-allow-credentials": "true",
         "access-control-max-age": "86400",
         vary: "Origin",
       });
       return new Response(null, { status: 204, headers });
     }
 
-    if (request.method !== "GET") {
-      return json({ error: "Method not allowed" }, 405, origin);
-    }
-
-    if (url.pathname === "/health") {
+    if (url.pathname === "/health" && request.method === "GET") {
       return json({ status: "ok", service: "defense-sutra-store-api" }, 200, origin);
     }
 
-    if (url.pathname === "/api/v1/store/categories") {
+    if (url.pathname === "/api/v1/store/categories" && request.method === "GET") {
       try {
         const result = await env.DB.prepare(
           "SELECT id, slug, name, description FROM store_categories WHERE is_active = 1 ORDER BY sort_order ASC, name ASC"
@@ -62,7 +182,7 @@ export default {
       }
     }
 
-    if (url.pathname === "/api/v1/store/products") {
+    if (url.pathname === "/api/v1/store/products" && request.method === "GET") {
       const rawLimit = Number(url.searchParams.get("limit") ?? 24);
       const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(Math.floor(rawLimit), 1), 48) : 24;
       const category = url.searchParams.get("category");
@@ -70,8 +190,7 @@ export default {
 
       try {
         let query = `
-          SELECT
-            p.id, p.slug, p.title, p.short_description, p.product_type,
+          SELECT p.id, p.slug, p.title, p.short_description, p.product_type,
             p.brand_owner, p.brand_name, p.currency, p.created_at,
             c.slug AS category_slug, c.name AS category_name,
             MIN(v.price_minor) AS starting_price_minor,
@@ -84,25 +203,133 @@ export default {
           WHERE p.status = 'published' AND c.is_active = 1
         `;
         const bindings: (string | number)[] = [];
-
-        if (category) {
-          query += " AND c.slug = ?";
-          bindings.push(category);
-        }
+        if (category) { query += " AND c.slug = ?"; bindings.push(category); }
         if (search) {
           query += " AND (p.title LIKE ? OR p.short_description LIKE ?)";
           const term = `%${search}%`;
           bindings.push(term, term);
         }
-
         query += " GROUP BY p.id ORDER BY p.created_at DESC LIMIT ?";
         bindings.push(limit);
-
-        const statement = env.DB.prepare(query).bind(...bindings);
-        const result = await statement.all();
+        const result = await env.DB.prepare(query).bind(...bindings).all();
         return json({ data: result.results ?? [], meta: { limit } }, 200, origin);
       } catch {
         return json({ error: "Store catalogue is not configured yet" }, 503, origin);
+      }
+    }
+
+    const productMatch = url.pathname.match(/^\/api\/v1\/store\/products\/([a-z0-9-]+)$/);
+    if (productMatch && request.method === "GET") {
+      try {
+        const product = await env.DB.prepare(`
+          SELECT p.id, p.slug, p.title, p.short_description, p.description_markdown,
+            p.product_type, p.brand_owner, p.brand_name, p.currency,
+            c.slug AS category_slug, c.name AS category_name
+          FROM store_products p JOIN store_categories c ON c.id = p.category_id
+          WHERE p.slug = ? AND p.status = 'published' AND c.is_active = 1
+        `).bind(productMatch[1]).first();
+        if (!product) return json({ error: "Product not found" }, 404, origin);
+        const variants = await env.DB.prepare(
+          "SELECT id, sku, title, price_minor, compare_at_price_minor, currency FROM store_product_variants WHERE product_id = ? AND is_active = 1 ORDER BY created_at ASC"
+        ).bind(product.id).all();
+        return json({ data: { ...product, variants: variants.results ?? [] } }, 200, origin);
+      } catch {
+        return json({ error: "Store catalogue is not configured yet" }, 503, origin);
+      }
+    }
+
+    if (url.pathname === "/api/v1/admin/products" && (request.method === "GET" || request.method === "POST")) {
+      const admin = await requireAdmin(request, env);
+      if (!admin) return json({ error: "Administrator authentication required" }, 401, origin);
+
+      if (request.method === "GET") {
+        try {
+          const result = await env.DB.prepare(`
+            SELECT p.id, p.slug, p.title, p.product_type, p.brand_owner, p.brand_name,
+              p.status, p.created_at, c.name AS category_name,
+              v.sku, v.price_minor
+            FROM store_products p
+            JOIN store_categories c ON c.id = p.category_id
+            LEFT JOIN store_product_variants v ON v.product_id = p.id AND v.is_active = 1
+            ORDER BY p.created_at DESC LIMIT 200
+          `).all();
+          return json({ data: result.results ?? [] }, 200, origin);
+        } catch {
+          return json({ error: "Unable to load product catalogue" }, 503, origin);
+        }
+      }
+
+      let input: ProductInput | null = null;
+      try {
+        const body = await request.json();
+        input = parseProduct(body);
+      } catch {
+        return json({ error: "Invalid JSON body" }, 400, origin);
+      }
+      if (!input) return json({ error: "Product fields are invalid. Check required fields, price and SKU." }, 400, origin);
+
+      const productId = crypto.randomUUID();
+      const variantId = crypto.randomUUID();
+      try {
+        const category = await env.DB.prepare("SELECT id FROM store_categories WHERE id = ? AND is_active = 1").bind(input.categoryId).first();
+        if (!category) return json({ error: "Select an active product category" }, 400, origin);
+        await env.DB.batch([
+          env.DB.prepare(`INSERT INTO store_products
+            (id, category_id, slug, title, short_description, description_markdown, product_type, brand_owner, brand_name, status, currency)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'INR')`).bind(
+              productId, input.categoryId, input.slug, input.title, input.shortDescription,
+              input.descriptionMarkdown, input.productType, input.brandOwner, input.brandName, input.status
+            ),
+          env.DB.prepare(`INSERT INTO store_product_variants
+            (id, product_id, sku, title, price_minor, compare_at_price_minor, currency, weight_grams)
+            VALUES (?, ?, ?, ?, ?, ?, 'INR', ?)`).bind(
+              variantId, productId, input.sku, input.variantTitle ?? "Default",
+              input.pricePaise, input.compareAtPricePaise ?? null,
+              input.productType === "physical" ? input.weightGrams ?? null : null
+            ),
+          ...(input.productType === "physical" ? [
+            env.DB.prepare("INSERT INTO store_inventory (variant_id, quantity_available) VALUES (?, 0)").bind(variantId)
+          ] : []),
+        ]);
+        await writeAudit(env, admin, "product.created", productId);
+        return json({ data: { id: productId, slug: input.slug, title: input.title, status: input.status } }, 201, origin);
+      } catch (error) {
+        const message = error instanceof Error && error.message.includes("UNIQUE") ? "A product with this slug or SKU already exists." : "Unable to create product.";
+        return json({ error: message }, 400, origin);
+      }
+    }
+
+    const adminProductMatch = url.pathname.match(/^\/api\/v1\/admin\/products\/([0-9a-f-]{36})$/i);
+    if (adminProductMatch && request.method === "PUT") {
+      const admin = await requireAdmin(request, env);
+      if (!admin) return json({ error: "Administrator authentication required" }, 401, origin);
+      let input: ProductInput | null = null;
+      try { input = parseProduct(await request.json()); } catch {
+        return json({ error: "Invalid JSON body" }, 400, origin);
+      }
+      if (!input) return json({ error: "Product fields are invalid." }, 400, origin);
+      const productId = adminProductMatch[1];
+      try {
+        const existing = await env.DB.prepare("SELECT id FROM store_products WHERE id = ?").bind(productId).first();
+        const category = await env.DB.prepare("SELECT id FROM store_categories WHERE id = ? AND is_active = 1").bind(input.categoryId).first();
+        if (!existing) return json({ error: "Product not found" }, 404, origin);
+        if (!category) return json({ error: "Select an active product category" }, 400, origin);
+        const variant = await env.DB.prepare("SELECT id FROM store_product_variants WHERE product_id = ? ORDER BY created_at ASC LIMIT 1").bind(productId).first<{id:string}>();
+        if (!variant) return json({ error: "Product variant is missing" }, 409, origin);
+        await env.DB.batch([
+          env.DB.prepare(`UPDATE store_products SET category_id=?, slug=?, title=?, short_description=?, description_markdown=?, product_type=?, brand_owner=?, brand_name=?, status=?, updated_at=CURRENT_TIMESTAMP WHERE id=?`).bind(
+            input.categoryId, input.slug, input.title, input.shortDescription, input.descriptionMarkdown,
+            input.productType, input.brandOwner, input.brandName, input.status, productId
+          ),
+          env.DB.prepare(`UPDATE store_product_variants SET sku=?, title=?, price_minor=?, compare_at_price_minor=?, weight_grams=?, updated_at=CURRENT_TIMESTAMP WHERE id=?`).bind(
+            input.sku, input.variantTitle ?? "Default", input.pricePaise, input.compareAtPricePaise ?? null,
+            input.productType === "physical" ? input.weightGrams ?? null : null, variant.id
+          ),
+        ]);
+        await writeAudit(env, admin, "product.updated", productId);
+        return json({ data: { id: productId, slug: input.slug, title: input.title, status: input.status } }, 200, origin);
+      } catch {
+        return json({ error: "Unable to update product. Check for duplicate slug or SKU." }, 400, origin);
       }
     }
 
