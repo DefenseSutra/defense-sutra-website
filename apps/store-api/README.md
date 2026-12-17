@@ -1,0 +1,50 @@
+# Defense Sutra Store API
+
+Cloudflare Worker API for the Defense Sutra commerce platform.
+
+## Current scope
+
+Public endpoints:
+- `GET /health` — service health check.
+- `GET /api/v1/store/categories` — active categories from D1.
+- `GET /api/v1/store/products` — published products, optional `category`, `q` and `limit` filters.
+- `GET /api/v1/store/products/:slug` — published product details and active variants.
+
+Cloudflare Access-protected admin endpoints:
+- `GET /api/v1/admin/products` — list products.
+- `POST /api/v1/admin/products` — create a product and its initial variant.
+- `GET /api/v1/admin/products/:id` — retrieve a product for editing.
+- `PUT /api/v1/admin/products/:id` — update a product and its first variant.
+
+The admin API validates the Cloudflare Access JWT signature against the team's JWKS, validates issuer/audience/expiry and checks the email against `ADMIN_EMAILS`. The Cloudflare Access application must also have an allow policy limited to the same administrator email(s). The admin API is not intended to be deployed until these controls are configured and tested.
+
+Not yet implemented: cart, order creation, Razorpay, signed payment webhooks, refunds, digital asset upload/download, customer accounts, shipping, and full operational reporting.
+
+## Local development
+
+1. Install Worker dependencies from this workspace.
+2. Create a local D1 database and apply migrations with `npm run db:migrate:local`.
+3. Configure a local R2 bucket binding for development.
+4. Run `npm run dev`.
+
+## Cloudflare provisioning before preview/deployment
+
+- Create the D1 database named `defense-sutra-store`.
+- Replace the placeholder D1 `database_id` in `wrangler.toml` with the actual Cloudflare D1 database UUID.
+- Create the private R2 bucket named `defense-sutra-store-private`.
+- Create a Cloudflare Access self-hosted application for the admin page and a separate Access application protecting the API hostname.
+- Configure the Access policy to allow only the store administrator account(s).
+- Set `ACCESS_TEAM_DOMAIN` to the exact team issuer, e.g. `https://your-team.cloudflareaccess.com`.
+- Set `ACCESS_AUD` to the application audience tag for the API Access application.
+- Set `ADMIN_EMAILS` to the comma-separated, lowercase allowlist of administrator email addresses.
+- Set the website build variable `PUBLIC_STORE_API_BASE` to the API origin, e.g. `https://store-api.defencesutra.com`.
+- Set `STOREFRONT_ORIGIN` to the exact browser origin allowed to call the API.
+- Keep the Cloudflare Access applications enabled for both the admin UI and API. Do not rely on the hidden/noindex page path as an access control.
+- Configure future Razorpay and email credentials as Worker secrets; never commit them.
+
+## Security notes
+
+- Admin API routes reject requests without a valid Cloudflare Access JWT and an allowlisted email.
+- The Access JWT is validated server-side using the Access issuer's public signing keys.
+- Digital assets must remain private in R2; no public bucket URLs for paid downloads.
+- Do not enable checkout or production payment credentials until payment and fulfilment workflows are implemented and tested.
