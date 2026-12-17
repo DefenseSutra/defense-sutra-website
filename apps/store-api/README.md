@@ -8,7 +8,7 @@ Public endpoints:
 - `GET /health` — service health check.
 - `GET /api/v1/store/categories` — active categories from D1.
 - `GET /api/v1/store/products` — published products, optional `category`, `q` and `limit` filters.
-- `GET /api/v1/store/products/:slug` — published product details and active variants.
+- `GET /api/v1/store/products/:slug` — published product details and active variants.\n- `POST /api/v1/store/orders` — validates a guest cart against current published catalogue prices and creates a pending, unpaid order snapshot. Physical items require a shipping address; stock is checked but not reserved.
 
 Cloudflare Access-protected admin endpoints:
 - `GET /api/v1/admin/products` — list products.
@@ -18,7 +18,7 @@ Cloudflare Access-protected admin endpoints:
 
 The admin API validates the Cloudflare Access JWT signature against the team's JWKS, validates issuer/audience/expiry and checks the email against `ADMIN_EMAILS`. The Cloudflare Access application must also have an allow policy limited to the same administrator email(s). The admin API is not intended to be deployed until these controls are configured and tested.
 
-Not yet implemented: cart, order creation, Razorpay, signed payment webhooks, refunds, digital asset upload/download, customer accounts, shipping, and full operational reporting.
+The storefront now includes a browser-local cart and a guest order-request page. Order creation is a non-payment foundation only: it recalculates prices on the server and stores a pending order snapshot. It does not reserve inventory, collect payment, confirm an order, send email or trigger fulfilment.\n\nNot yet implemented: Razorpay order creation, signed payment webhooks, refunds, atomic stock reservation, digital asset upload/download, customer accounts, shipping integration and full operational reporting.
 
 ## Local development
 
