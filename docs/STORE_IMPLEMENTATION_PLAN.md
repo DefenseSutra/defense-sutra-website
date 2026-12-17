@@ -98,11 +98,11 @@ The owner must be able to operate the store from a browser without editing code 
 ## 8. Phased implementation backlog
 
 ### Phase 0 — Foundation and safeguards
-- [ ] Preserve main and create isolated feature branch.
-- [ ] Document the architecture and release gates.
+- [x] Preserve main and create isolated feature branch.
+- [x] Document the architecture and release gates.
 - [ ] Inspect existing Astro routes, styles, build and Cloudflare deployment.
-- [ ] Add store API workspace and Wrangler configuration without changing production routing.
-- [ ] Establish local/test environment variables and secret handling.
+- [x] Add store API workspace and Wrangler configuration without changing production routing.
+- [x] Add a local environment example and document secret-handling requirements.
 - [ ] Add CI build, type-check and test commands.
 
 ### Phase 1 — Catalogue and storefront
@@ -168,3 +168,30 @@ The owner must be able to operate the store from a browser without editing code 
 The store is ready for launch only when a customer can discover a product, check out as a guest or account holder, pay successfully, receive a verified receipt, access the correct digital purchase or physical fulfilment workflow, and receive support/refund handling — while administrators can manage the complete lifecycle without code changes.
 
 The existing homepage, video section, Insights pages and editorial CMS must continue to build and function throughout the work.
+
+
+## 11. Current branch progress (17 December 2026)
+
+Working branch: `feature/store-foundation`  
+Draft review: [Pull request #7](https://github.com/DefenseSutra/defense-sutra-website/pull/7)  
+Tracking issue: [Issue #6](https://github.com/DefenseSutra/defense-sutra-website/issues/6)
+
+Completed in this first foundation pass:
+- Isolated the work from `main`.
+- Added this approved architecture and release plan.
+- Added the first responsive `/store/` page with digital-first messaging and the five planned departments.
+- Linked the homepage Store navigation and CTA to `/store/`.
+- Added the first read-only Worker API endpoints for health, categories and published product catalogue reads.
+- Added the initial D1 catalogue migration and Wrangler/R2 binding template.
+- Documented local configuration and the Cloudflare resources that still need provisioning.
+
+Not yet complete:
+- No Astro or Worker build/test run has been completed in this environment.
+- No Cloudflare D1 database or R2 bucket has been provisioned.
+- The Worker has not been deployed or connected to the production domain.
+- The storefront is not yet backed by live catalogue data.
+- Cart, orders, Razorpay, digital delivery, customer accounts and store administration are not implemented.
+- No production payment credentials have been added.
+- No production release or public checkout has been enabled.
+
+The draft pull request is for review and preview only. Do not merge it until build and security checks are completed.
