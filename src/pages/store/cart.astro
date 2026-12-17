@@ -31,6 +31,11 @@ const fmt=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maxi
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const linesEl=document.getElementById("cart-lines"),quoteStatus=document.getElementById("quote-status");
 let quote=null,bundles=[],currentBundle=null,orderIdempotencyKey=crypto.randomUUID();
+function resetOrderButton(){
+ const button=document.getElementById("create-order");
+ button.textContent="Create unpaid order";
+ button.disabled=!document.getElementById("purchase-email").value.trim();
+}
 function cartLanguage(cart){const set=new Set(cart.map(x=>x.languageCode));return set.size===1?[...set][0]:null;}
 function renderLines(){
  const cart=readCart();
@@ -82,13 +87,13 @@ linesEl.addEventListener("click",e=>{
  if(b.dataset.remove!==undefined)cart.splice(Number(b.dataset.remove),1);
  if(b.dataset.plus!==undefined){const i=Number(b.dataset.plus);cart[i].quantity=Math.min(10,cart[i].quantity+1);}
  if(b.dataset.minus!==undefined){const i=Number(b.dataset.minus);cart[i].quantity-=1;if(cart[i].quantity<1)cart.splice(i,1);}
- saveCart(cart);orderIdempotencyKey=crypto.randomUUID();renderLines();refreshQuote();
+ saveCart(cart);orderIdempotencyKey=crypto.randomUUID();resetOrderButton();renderLines();refreshQuote();
 });
 document.getElementById("apply-promo").addEventListener("click",()=>{orderIdempotencyKey=crypto.randomUUID();refreshQuote();});
 document.getElementById("bundle-language").addEventListener("change",refreshBundleQuote);
 document.getElementById("upgrade-button").addEventListener("click",()=>{
  if(!currentBundle)return;
- saveCart([{type:"bundle",bundleId:currentBundle.bundleId,title:"Complete Defense Sutra catalogue",languageCode:currentBundle.languageCode,quantity:1,priceMinor:19900}]);orderIdempotencyKey=crypto.randomUUID();
+ saveCart([{type:"bundle",bundleId:currentBundle.bundleId,title:"Complete Defense Sutra catalogue",languageCode:currentBundle.languageCode,quantity:1,priceMinor:19900}]);orderIdempotencyKey=crypto.randomUUID();resetOrderButton();
  renderLines();quoteStatus.textContent="Bundle selected. This is a price preview only; checkout is not active.";
  document.getElementById("subtotal").textContent=fmt(19900);document.getElementById("discount").textContent="—";document.getElementById("total").textContent=fmt(19900);document.getElementById("upgrade").hidden=true;
 });
