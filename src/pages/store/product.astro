@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <meta name="description" content="Product details from the Defense Sutra Store." />
+  <meta name="theme-color" content="#10233d" />
+  <title>Product | Defense Sutra Store</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#142238;background:#fff;--navy:#10233d;--blue:#245b9b;--muted:#66758a;--line:#e3e9f0;--pale:#f3f6fa}
+    *{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+    header{border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:13px;font-weight:850;letter-spacing:.12em;color:var(--navy)}.back{font-size:12px;color:var(--blue);font-weight:750}
+    main{min-height:68vh;padding:46px 0 80px}.crumb{font-size:11px;color:var(--muted);margin-bottom:26px}.product{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:54px;align-items:start}.visual{display:grid;place-items:center;min-height:380px;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:linear-gradient(135deg,#eff3f8,#e4ebf3);color:#718096;font-size:12px}.visual img{width:100%;height:100%;max-height:560px;object-fit:contain}.eyebrow{font-size:10px;font-weight:850;letter-spacing:.15em;text-transform:uppercase;color:#967638}.copy h1{margin:12px 0;color:var(--navy);font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.045em}.summary{color:var(--muted);font-size:14px;line-height:1.8}.price{margin:24px 0 8px;color:var(--navy);font-size:25px;font-weight:850}.compare{color:#8995a5;font-size:12px;text-decoration:line-through}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.pill{padding:7px 10px;border:1px solid var(--line);border-radius:99px;color:#536278;font-size:10px;font-weight:750}.description{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}.description h2{font-size:17px;color:var(--navy)}.description-text{white-space:pre-wrap;color:#536278;font-size:13px;line-height:1.9}.notice{margin-top:24px;padding:15px;border:1px solid #eadfca;border-radius:6px;background:#fffaf0;color:#735c32;font-size:11px;line-height:1.7}.state{padding:28px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:13px;line-height:1.8}footer{padding:24px 0;background:#0b1728;color:#b8c5d4;font-size:11px}footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    @media(max-width:700px){.product{grid-template-columns:1fr;gap:28px}.visual{min-height:260px}main{padding-top:30px}.copy h1{font-size:36px}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap nav"><a class="brand" href="/">DEFENSE SUTRA</a><a class="back" href="/store/">← Back to store</a></div></header>
+  <main class="wrap"><div class="crumb"><a href="/store/">Store</a> / <span id="crumb-title">Product</span></div><div id="product-state" class="state" role="status">Loading product details…</div><section id="product-content" class="product" hidden></section></main>
+  <footer><div class="wrap"><strong>DEFENSE SUTRA</strong><span>Inform · Educate · Equip</span><span>© 2026 Defense Sutra</span></div></footer>
+  <script>
+    const state=document.getElementById("product-state");
+    const content=document.getElementById("product-content");
+    const escapeHtml=(value)=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const formatPrice=(paise)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(Number(paise||0)/100);
+    async function loadProduct(){
+      const slug=new URLSearchParams(location.search).get("slug")||"";
+      if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)){state.textContent="This product link is invalid. Return to the store to browse available products.";return;}
+      try{
+        const response=await fetch("/api/store/products/"+encodeURIComponent(slug));
+        const payload=await response.json();
+        if(!response.ok||!payload.data)throw new Error(response.status===404?"This product is not available.":"Product details are temporarily unavailable.");
+        const p=payload.data, variant=(p.variants||[])[0];
+        document.title=p.title+" | Defense Sutra Store";
+        document.querySelector('meta[name="description"]').content=p.short_description||("Explore "+p.title+" at Defense Sutra.");
+        document.getElementById("crumb-title").textContent=p.title;
+        const price=variant?formatPrice(variant.price_minor):"Price unavailable";
+        const compare=variant&&variant.compare_at_price_minor?'<div class="compare">'+formatPrice(variant.compare_at_price_minor)+'</div>':"";
+        content.innerHTML='<div class="visual">'+(p.primary_image?'<img src="'+escapeHtml(p.primary_image)+'" alt="'+escapeHtml(p.title)+'">':'<span>DEFENSE SUTRA</span>')+'</div><div class="copy"><div class="eyebrow">'+escapeHtml(p.category_name||"Defense Sutra Store")+'</div><h1>'+escapeHtml(p.title)+'</h1><p class="summary">'+escapeHtml(p.short_description)+'</p><div class="price">'+price+'</div>'+compare+'<div class="meta"><span class="pill">'+(p.product_type==="digital"?"Digital product":"Physical product")+'</span><span class="pill">'+(p.brand_owner==="third_party"?"Selected partner brand":"Defense Sutra")+'</span></div><div class="notice">Secure checkout is being prepared. Purchases are not enabled yet; this page is for product discovery and review.</div><div class="description"><h2>Product information</h2><div class="description-text">'+escapeHtml(p.description_markdown||"More product information will be added soon.")+'</div></div></div>';
+        content.hidden=false;state.hidden=true;
+      }catch(error){state.textContent=error.message||"Unable to load this product right now.";}
+    }
+    loadProduct();
+  </script>
+</body>
+</html>
