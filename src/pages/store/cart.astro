@@ -127,7 +127,8 @@ async function init(){
   }catch(e){quoteStatus.textContent=e.message;["subtotal","discount","total"].forEach(id=>document.getElementById(id).textContent="—");}
  }else await refreshQuote();
 }
-document.getElementById("purchase-email").addEventListener("input",e=>{document.getElementById("create-order").disabled=!e.target.value.trim();});\ninit();
+document.getElementById("purchase-email").addEventListener("input",e=>{document.getElementById("create-order").disabled=!e.target.value.trim();});
+init();
 </script>
 </body>
 </html>
