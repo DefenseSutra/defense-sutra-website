@@ -1,0 +1,2 @@
+# Local development only. Do not put gateway keys or production secrets here.
+STOREFRONT_ORIGIN=http://localhost:4321
