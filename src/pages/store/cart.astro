@@ -1,74 +1,107 @@
+---
+const year = new Date().getFullYear();
+---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2"><meta name="theme-color" content="#10233d">
-<meta name="description" content="Review your Defense Sutra Store cart and submit an order request.">
-<title>Your cart | Defense Sutra Store</title>
+<meta name="description" content="Review your Defense Sutra digital book cart and current server-calculated price.">
+<title>Your reading list | Defense Sutra</title>
 <style>
 :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#142238;background:#fff;--navy:#10233d;--blue:#245b9b;--muted:#66758a;--line:#e3e9f0;--pale:#f3f6fa}
-*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}.wrap{width:min(1000px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:13px;font-weight:850;letter-spacing:.12em;color:var(--navy)}.back{font-size:12px;color:var(--blue);font-weight:750}main{padding:45px 0 80px;min-height:70vh}h1{margin:0 0 8px;color:var(--navy);font-size:36px;letter-spacing:-.04em}.intro{margin:0 0 28px;color:var(--muted);font-size:13px;line-height:1.7}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}.panel{padding:22px;border:1px solid var(--line);border-radius:8px}.panel h2{margin:0 0 18px;color:var(--navy);font-size:17px}.cart-line{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.cart-line:first-child{padding-top:0}.item-title{font-size:13px;font-weight:800;color:var(--navy)}.item-meta{margin-top:5px;color:var(--muted);font-size:11px}.line-price{font-size:13px;font-weight:800;color:var(--navy);text-align:right}.qty{display:flex;align-items:center;gap:7px;margin-top:9px}.qty button,.remove{border:1px solid var(--line);border-radius:4px;background:#fff;padding:5px 9px;color:var(--navy);cursor:pointer}.remove{font-size:10px;color:#8b4a4a}.totals{display:flex;justify-content:space-between;padding-top:18px;color:var(--navy);font-size:14px;font-weight:850}.muted{color:var(--muted);font-size:11px;line-height:1.7}.field{display:grid;gap:6px;margin:12px 0}.field label{color:#536278;font-size:11px;font-weight:750}.field input{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.submit{width:100%;margin-top:14px;padding:14px;border:0;border-radius:5px;background:var(--blue);color:#fff;font:inherit;font-size:12px;font-weight:850;cursor:pointer}.submit:disabled{opacity:.55;cursor:not-allowed}.notice{margin:14px 0 0;padding:13px;border:1px solid #eadfca;border-radius:5px;background:#fffaf0;color:#735c32;font-size:11px;line-height:1.7}.state{padding:20px;border:1px dashed var(--line);border-radius:7px;color:var(--muted);font-size:12px;line-height:1.7}.success{border-color:#b9d8c2;background:#f3fbf5;color:#285c39}footer{padding:23px 0;background:#0b1728;color:#b8c5d4;font-size:11px}footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-@media(max-width:720px){.layout{grid-template-columns:1fr}main{padding-top:32px}.form-grid{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}.wrap{width:min(980px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--navy)}.back{font-size:12px;color:var(--blue);font-weight:750}main{padding:44px 0 80px;min-height:70vh}h1{margin:0 0 8px;color:var(--navy);font-size:36px;letter-spacing:-.04em}.intro{margin:0 0 26px;color:var(--muted);font-size:13px;line-height:1.7}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}.panel{padding:22px;border:1px solid var(--line);border-radius:8px}.panel h2{margin:0 0 16px;color:var(--navy);font-size:17px}.line{display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}.line:first-child{padding-top:0}.name{font-size:13px;font-weight:800;color:var(--navy)}.meta{margin-top:5px;color:var(--muted);font-size:11px}.price{font-size:13px;font-weight:850;color:var(--navy)}.qty{display:flex;align-items:center;gap:7px;margin-top:9px}.qty button,.remove{border:1px solid var(--line);border-radius:4px;background:white;padding:5px 9px;color:var(--navy);cursor:pointer}.remove{font-size:10px;color:#8b4a4a}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:11px;font-weight:800;color:#536278}.field input,.field select{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:12px}.apply{padding:11px 14px;border:1px solid var(--blue);border-radius:5px;background:white;color:var(--blue);font:inherit;font-size:11px;font-weight:850;cursor:pointer}.totals{display:grid;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.total-row{display:flex;justify-content:space-between;gap:10px;color:#536278;font-size:12px}.total-row strong{color:var(--navy)}.grand{font-size:17px;font-weight:900;color:var(--navy)}.status{margin-top:12px;color:var(--muted);font-size:11px;line-height:1.7}.notice{margin-top:18px;padding:14px;border:1px solid #eadfca;border-radius:6px;background:#fffaf0;color:#735c32;font-size:11px;line-height:1.7}.upgrade{margin-top:20px;padding:18px;border:1px solid #d7e1ed;border-radius:7px;background:var(--pale)}.upgrade h3{margin:0 0 7px;color:var(--navy);font-size:15px}.upgrade p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}.upgrade strong{display:block;margin:12px 0;color:var(--navy);font-size:18px}.upgrade button{padding:11px 14px;border:0;border-radius:5px;background:var(--blue);color:#fff;font:inherit;font-size:11px;font-weight:850;cursor:pointer}.upgrade button:disabled{opacity:.55}.empty{padding:20px;border:1px dashed var(--line);border-radius:7px;color:var(--muted);font-size:12px;line-height:1.7}.empty a{color:var(--blue);font-weight:800}footer{padding:23px 0;background:#0b1728;color:#b8c5d4;font-size:11px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:720px){.layout{grid-template-columns:1fr}main{padding-top:32px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="/">DEFENSE SUTRA</a><a class="back" href="/store/">← Continue shopping</a></div></header>
-<main class="wrap"><h1>Your cart</h1><p class="intro">Review the products you selected. Prices are revalidated by the server when you submit an order request.</p>
-<div id="order-result" class="state" hidden role="status"></div>
-<div class="layout" id="cart-layout">
-<section class="panel"><h2>Order summary</h2><div id="cart-items"></div><div class="totals"><span>Subtotal</span><span id="cart-total">₹0</span></div><p class="muted">Taxes and shipping are not calculated in this foundation release. Final charges must be confirmed before live checkout.</p></section>
-<section class="panel"><h2>Contact and delivery</h2><form id="checkout-form">
-<div class="field"><label for="customer-name">Full name</label><input id="customer-name" name="name" autocomplete="name" maxlength="120" required></div>
-<div class="field"><label for="customer-email">Email address</label><input id="customer-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
-<div id="shipping-fields" hidden><h2 style="margin-top:22px">Shipping address</h2>
-<div class="field"><label for="recipient-name">Recipient name</label><input id="recipient-name" autocomplete="shipping name"></div>
-<div class="field"><label for="phone">Phone number</label><input id="phone" autocomplete="tel"></div>
-<div class="field"><label for="address-line">Address</label><input id="address-line" autocomplete="shipping street-address"></div>
-<div class="form-grid"><div class="field"><label for="locality">Area / locality</label><input id="locality"></div><div class="field"><label for="city">City</label><input id="city" autocomplete="shipping address-level2"></div><div class="field"><label for="state-region">State</label><input id="state-region" autocomplete="shipping address-level1"></div><div class="field"><label for="postal-code">PIN code</label><input id="postal-code" autocomplete="shipping postal-code" inputmode="numeric"></div></div>
+<header><div class="wrap nav"><a class="brand" href="/">DEFENSE SUTRA</a><a class="back" href="/store/">← Continue browsing</a></div></header>
+<main class="wrap"><h1>Your reading list</h1><p class="intro">Review your selected books, apply an eligible campaign code and compare the complete catalogue bundle. Prices are recalculated by the Store API.</p>
+<div class="layout">
+<section class="panel"><h2>Selected books</h2><div id="cart-lines"><div class="empty">Loading your reading list…</div></div><div id="upgrade" class="upgrade" hidden><h3>Get the complete catalogue</h3><p>Two or more individual book units qualify for a bundle upgrade. Choose one language for the complete bundle. Your selected books will be replaced by the bundle.</p><div class="field"><label for="bundle-language">BUNDLE LANGUAGE</label><select id="bundle-language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div><strong id="upgrade-difference">Checking bundle price…</strong><button id="upgrade-button" type="button" disabled>Upgrade to ₹199 bundle</button><div class="status" id="bundle-status"></div></div></section>
+<aside class="panel"><h2>Price summary</h2><div class="field"><label for="promo-code">PROMOTIONAL CODE (OPTIONAL)</label><input id="promo-code" type="text" maxlength="80" placeholder="Enter campaign code" autocomplete="off"><button id="apply-promo" class="apply" type="button">Apply code</button></div><div class="totals"><div class="total-row"><span>Subtotal</span><strong id="subtotal">—</strong></div><div class="total-row"><span>Discount</span><strong id="discount">—</strong></div><div class="total-row grand"><span>Total</span><strong id="total">—</strong></div></div><div class="status" id="quote-status" role="status">Your server-calculated quote will appear here.</div><div class="notice"><strong>Checkout is not active yet.</strong><br>This page currently calculates and previews prices only. It does not create an order, collect payment or grant downloads. Razorpay will be connected only after order, payment and fulfilment tests are complete.</div></aside>
 </div>
-<button class="submit" id="submit-order" type="submit">Submit test order request</button>
-<p class="notice">Important: This creates a pending order record only. No payment is collected, no order is confirmed and no shipment or download is initiated. Razorpay is not connected yet.</p>
-</form></section></div>
 </main>
 <footer><div class="wrap"><strong>DEFENSE SUTRA</strong><span>Inform · Educate · Equip</span><span>© 2026 Defense Sutra</span></div></footer>
 <script>
-const KEY="defense-sutra-cart-v1";
+const KEY="defense-sutra-book-cart-v1";
 const readCart=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(x)?x:[]}catch{return []}};
-const saveCart=items=>localStorage.setItem(KEY,JSON.stringify(items));
-const fmt=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(Number(n||0)/100);
+const saveCart=x=>localStorage.setItem(KEY,JSON.stringify(x));
+const fmt=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(Number(n||0)/100);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const itemsEl=document.getElementById("cart-items"),totalEl=document.getElementById("cart-total"),shipping=document.getElementById("shipping-fields"),submit=document.getElementById("submit-order");
-function render(){
- const cart=readCart(),physical=cart.some(x=>x.productType==="physical");
- shipping.hidden=!physical;
- ["recipient-name","phone","address-line","city","state-region","postal-code"].forEach(id=>document.getElementById(id).required=physical);
- if(!cart.length){itemsEl.innerHTML='<div class="state">Your cart is empty. <a href="/store/">Browse the store →</a></div>';submit.disabled=true;totalEl.textContent=fmt(0);return;}
- submit.disabled=false;
- itemsEl.innerHTML=cart.map((x,i)=>'<div class="cart-line"><div><div class="item-title">'+esc(x.title)+'</div><div class="item-meta">'+esc(x.variantTitle||"Default")+' · '+(x.productType==="digital"?"Digital":"Physical")+'</div><div class="qty"><button type="button" data-minus="'+i+'" aria-label="Decrease quantity">−</button><span>'+x.quantity+'</span><button type="button" data-plus="'+i+'" aria-label="Increase quantity">+</button><button type="button" class="remove" data-remove="'+i+'">Remove</button></div></div><div class="line-price">'+fmt(x.priceMinor*x.quantity)+'</div></div>').join("");
- totalEl.textContent=fmt(cart.reduce((s,x)=>s+Number(x.priceMinor||0)*x.quantity,0));
+const linesEl=document.getElementById("cart-lines"),quoteStatus=document.getElementById("quote-status");
+let quote=null,bundles=[],currentBundle=null;
+function cartLanguage(cart){const set=new Set(cart.map(x=>x.languageCode));return set.size===1?[...set][0]:null;}
+function renderLines(){
+ const cart=readCart();
+ if(!cart.length){linesEl.innerHTML='<div class="empty">Your reading list is empty. <a href="/store/">Explore published books →</a></div>';document.getElementById("upgrade").hidden=true;return;}
+ linesEl.innerHTML=cart.map((x,i)=>'<div class="line"><div><div class="name">'+esc(x.title)+'</div><div class="meta">'+(x.languageCode==="hi"?"हिन्दी edition":"English edition")+'</div><div class="qty"><button type="button" data-minus="'+i+'" aria-label="Decrease quantity">−</button><span>'+x.quantity+'</span><button type="button" data-plus="'+i+'" aria-label="Increase quantity">+</button><button type="button" class="remove" data-remove="'+i+'">Remove</button></div></div><div class="price">₹99 × '+x.quantity+'</div></div>').join("");
 }
-itemsEl.addEventListener("click",e=>{
+async function postQuote(payload){
+ const res=await fetch("/api/store/quote",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
+ const data=await res.json();if(!res.ok)throw new Error(data.error||"Unable to calculate this quote.");return data.data;
+}
+function showTotals(q){
+ document.getElementById("subtotal").textContent=fmt(q.subtotalMinor);
+ document.getElementById("discount").textContent=q.discountMinor?("−"+fmt(q.discountMinor)):"—";
+ document.getElementById("total").textContent=fmt(q.totalMinor);
+ quoteStatus.textContent=q.promoApplied?"Campaign code applied to one book.":"Price verified by the Defense Sutra Store API.";
+}
+async function refreshQuote(){
+ const cart=readCart();quote=null;currentBundle=null;
+ if(!cart.length){["subtotal","discount","total"].forEach(id=>document.getElementById(id).textContent="—");quoteStatus.textContent="Add a book to calculate your price.";return;}
+ if(cart.some(x=>x.type==="bundle")){quoteStatus.textContent="Bundle selected. A bundle quote must be revalidated before payment.";return;}
+ if(!cartLanguage(cart)){quoteStatus.textContent="Your cart contains both English and Hindi editions. Use one language per order.";document.getElementById("upgrade").hidden=true;return;}
+ document.getElementById("apply-promo").disabled=true;quoteStatus.textContent="Rechecking prices…";
+ try{
+  quote=await postQuote({items:cart.map(x=>({editionId:x.editionId,quantity:x.quantity})),promoCode:document.getElementById("promo-code").value.trim()||undefined});
+  showTotals(quote);
+  const eligible=quote.bundleUpgradeEligible===true;
+  document.getElementById("upgrade").hidden=!eligible;
+  if(eligible)await refreshBundleQuote();
+ }catch(e){quoteStatus.textContent=e.message;document.getElementById("upgrade").hidden=true;["subtotal","discount","total"].forEach(id=>document.getElementById(id).textContent="—");}
+ finally{document.getElementById("apply-promo").disabled=false;}
+}
+async function refreshBundleQuote(){
+ const lang=document.getElementById("bundle-language").value;
+ const bundle=bundles.find(b=>b.language_code===lang);
+ const button=document.getElementById("upgrade-button"),difference=document.getElementById("upgrade-difference"),status=document.getElementById("bundle-status");
+ currentBundle=null;button.disabled=true;
+ if(!bundle){difference.textContent="Bundle not currently available.";status.textContent="The campaign bundle is not published in this language.";return;}
+ try{
+  const q=await postQuote({bundleId:bundle.id,languageCode:lang});
+  currentBundle={...q,bundleId:bundle.id};
+  const diff=Math.max(0,Number(q.totalMinor)-Number(quote?.totalMinor||0));
+  difference.textContent="Upgrade difference: "+fmt(diff);
+  status.textContent="Bundle: "+q.bookCount+" published books · "+(lang==="hi"?"हिन्दी":"English")+" · ₹199 total. This replaces the individual books.";
+  button.textContent="Replace cart with ₹199 bundle";button.disabled=false;
+ }catch(e){difference.textContent="Bundle unavailable";status.textContent=e.message;}
+}
+linesEl.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;const cart=readCart();
  if(b.dataset.remove!==undefined)cart.splice(Number(b.dataset.remove),1);
  if(b.dataset.plus!==undefined){const i=Number(b.dataset.plus);cart[i].quantity=Math.min(10,cart[i].quantity+1);}
  if(b.dataset.minus!==undefined){const i=Number(b.dataset.minus);cart[i].quantity-=1;if(cart[i].quantity<1)cart.splice(i,1);}
- saveCart(cart);render();
+ saveCart(cart);renderLines();refreshQuote();
 });
-document.getElementById("checkout-form").addEventListener("submit",async e=>{
- e.preventDefault();const cart=readCart();if(!cart.length)return;
- const physical=cart.some(x=>x.productType==="physical");
- const payload={name:document.getElementById("customer-name").value.trim(),email:document.getElementById("customer-email").value.trim(),items:cart.map(x=>({variantId:x.variantId,quantity:x.quantity}))};
- if(physical)payload.shippingAddress={recipientName:document.getElementById("recipient-name").value.trim(),phone:document.getElementById("phone").value.trim(),addressLine1:document.getElementById("address-line").value.trim(),locality:document.getElementById("locality").value.trim(),city:document.getElementById("city").value.trim(),stateRegion:document.getElementById("state-region").value.trim(),postalCode:document.getElementById("postal-code").value.trim(),countryCode:"IN"};
- submit.disabled=true;submit.textContent="Submitting…";
- const result=document.getElementById("order-result");
- try{
-  const response=await fetch("/api/store/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
-  const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to submit order request.");
-  saveCart([]);render();document.getElementById("cart-layout").hidden=true;result.hidden=false;result.className="state success";result.innerHTML="<strong>Test order request created.</strong><br>Order reference: "+esc(data.data.orderNumber)+"<br>Server-calculated total: "+fmt(data.data.totalMinor)+"<br><br>This is a pending, unpaid order. No payment or fulfilment has occurred.";
- }catch(err){result.hidden=false;result.className="state";result.textContent=err.message||"Unable to submit order request.";}
- finally{submit.disabled=false;submit.textContent="Submit test order request";}
+document.getElementById("apply-promo").addEventListener("click",refreshQuote);
+document.getElementById("bundle-language").addEventListener("change",refreshBundleQuote);
+document.getElementById("upgrade-button").addEventListener("click",()=>{
+ if(!currentBundle)return;
+ saveCart([{type:"bundle",bundleId:currentBundle.bundleId,title:"Complete Defense Sutra catalogue",languageCode:currentBundle.languageCode,quantity:1,priceMinor:19900}]);
+ renderLines();quoteStatus.textContent="Bundle selected. This is a price preview only; checkout is not active.";
+ document.getElementById("subtotal").textContent=fmt(19900);document.getElementById("discount").textContent="—";document.getElementById("total").textContent=fmt(19900);document.getElementById("upgrade").hidden=true;
 });
-render();
+async function loadBundles(){try{const res=await fetch("/api/store/bundles");const data=await res.json();if(res.ok)bundles=Array.isArray(data.data)?data.data:[];}catch{}}
+async function init(){
+ await loadBundles();renderLines();
+ const cart=readCart();
+ if(cart.some(x=>x.type==="bundle")){
+  const bundle=cart[0];document.getElementById("subtotal").textContent=fmt(19900);document.getElementById("discount").textContent="—";document.getElementById("total").textContent=fmt(19900);
+  quoteStatus.textContent="Bundle selected: "+(bundle.languageCode==="hi"?"हिन्दी":"English")+". Reopen the bundle quote before continuing.";
+ }else await refreshQuote();
+}
+init();
 </script>
 </body>
 </html>
