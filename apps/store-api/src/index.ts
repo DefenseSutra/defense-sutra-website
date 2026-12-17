@@ -253,7 +253,7 @@ export default {
       }
       const email = cleanText(body.email, 254)?.toLowerCase();
       const name = cleanText(body.name, 120);
-      if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !name) {
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !name) {
         return json({ error: "A valid email address and customer name are required." }, 400, origin);
       }
       const requested = new Map<string, number>();
