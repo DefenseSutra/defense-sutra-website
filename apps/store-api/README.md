@@ -32,14 +32,15 @@ Not yet implemented: cart, order creation, Razorpay, signed payment webhooks, re
 - Create the D1 database named `defense-sutra-store`.
 - Replace the placeholder D1 `database_id` in `wrangler.toml` with the actual Cloudflare D1 database UUID.
 - Create the private R2 bucket named `defense-sutra-store-private`.
-- Create a Cloudflare Access self-hosted application for the admin page and a separate Access application protecting the API hostname.
-- Configure the Access policy to allow only the store administrator account(s).
+- Configure a Cloudflare Pages environment variable `STORE_API_URL` with the Worker API origin, e.g. `https://store-api.defencesutra.com`.
+- The Pages Function at `functions/api/store/[[path]].ts` proxies same-origin browser requests to the Worker and forwards the Cloudflare Access JWT header.
+- Create path-scoped Cloudflare Access applications on the website hostname for `/store/admin/*` and `/api/store/admin/*`. The public catalogue paths under `/api/store/*` must remain accessible without login.
+- Configure the Access policies to allow only the store administrator account(s). Protect both the admin page and admin API path; the noindex page setting is not an access control.
 - Set `ACCESS_TEAM_DOMAIN` to the exact team issuer, e.g. `https://your-team.cloudflareaccess.com`.
-- Set `ACCESS_AUD` to the application audience tag for the API Access application.
+- Set `ACCESS_AUD` to the audience tag for the Access application protecting `/api/store/admin/*`.
 - Set `ADMIN_EMAILS` to the comma-separated, lowercase allowlist of administrator email addresses.
-- Set the website build variable `PUBLIC_STORE_API_BASE` to the API origin, e.g. `https://store-api.defencesutra.com`.
-- Set `STOREFRONT_ORIGIN` to the exact browser origin allowed to call the API.
-- Keep the Cloudflare Access applications enabled for both the admin UI and API. Do not rely on the hidden/noindex page path as an access control.
+- Set `STOREFRONT_ORIGIN` to the exact website origin, e.g. `https://defencesutra.com`.
+
 - Configure future Razorpay and email credentials as Worker secrets; never commit them.
 
 ## Security notes
