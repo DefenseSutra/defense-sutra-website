@@ -1,8 +1,6 @@
 -- Defense Sutra Store: commerce, payment and digital fulfilment primitives.
 -- This migration defines data structures only. It does not enable checkout or payments.
 
-PRAGMA foreign_keys = ON;
-
 CREATE TABLE IF NOT EXISTS store_customers (
   id TEXT PRIMARY KEY,
   email_normalized TEXT NOT NULL UNIQUE,
