@@ -123,12 +123,14 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
     for (const line of lines) {
       const quantity = isBundle ? 1 : Number(line.quantity);
       const unitPrice = isBundle ? 0 : Number(line.unit_price_minor);
-      const lineTotal = isBundle ? 0 : Number(line.line_total_minor);
+      const grossLineTotal = isBundle ? 0 : Number(line.line_total_minor);
+      const lineDiscount = !isBundle && couponId && Number(quote.discountedBookCount) === 1 && lines.indexOf(line) === 0 ? discountMinor : 0;
+      const lineTotal = Math.max(0, grossLineTotal - lineDiscount);
       statements.push(env.DB.prepare(
-        "INSERT INTO store_book_order_snapshot_items (id, order_id, book_id, edition_id, product_id, digital_asset_id, book_title_snapshot, language_code, publication_version_snapshot, edition_version_snapshot, unit_price_minor, quantity, line_total_minor) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        "INSERT INTO store_book_order_snapshot_items (id, order_id, book_id, edition_id, product_id, digital_asset_id, book_title_snapshot, language_code, publication_version_snapshot, edition_version_snapshot, unit_price_minor, quantity, line_discount_minor, line_total_minor) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
       ).bind(crypto.randomUUID(), orderId, String(line.book_id), String(line.edition_id), String(line.product_id),
         line.digital_asset_id ?? null, String(line.title), languageCode, String(line.publication_version),
-        String(line.edition_version), unitPrice, quantity, lineTotal));
+        String(line.edition_version), unitPrice, quantity, lineDiscount, lineTotal));
       if (!isBundle) {
         statements.push(env.DB.prepare(
           "INSERT INTO store_order_items (id, order_id, product_id, variant_id, product_title_snapshot, variant_title_snapshot, sku_snapshot, product_type_snapshot, brand_owner_snapshot, unit_price_minor, quantity, line_discount_minor, line_total_minor) SELECT ?, ?, p.id, v.id, p.title, v.title, v.sku, 'digital', p.brand_owner, ?, ?, ?, ? FROM store_products p JOIN store_product_variants v ON v.product_id = p.id WHERE p.id = ? AND v.is_active = 1 ORDER BY v.created_at LIMIT 1"
