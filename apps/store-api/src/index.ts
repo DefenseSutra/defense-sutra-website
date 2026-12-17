@@ -26,10 +26,6 @@ function allowedOrigin(request: Request, env: Env) {
   return origin && origin === env.STOREFRONT_ORIGIN ? origin : undefined;
 }
 
-function escapeLike(value: string) {
-  return value.replace(/[\\%_]/g, (character) => `\\${character}`);
-}
-
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -94,8 +90,8 @@ export default {
           bindings.push(category);
         }
         if (search) {
-          query += " AND (p.title LIKE ? ESCAPE '\\\\' OR p.short_description LIKE ? ESCAPE '\\\\')";
-          const term = `%${escapeLike(search)}%`;
+          query += " AND (p.title LIKE ? OR p.short_description LIKE ?)";
+          const term = `%${search}%`;
           bindings.push(term, term);
         }
 
