@@ -66,7 +66,8 @@ export async function handleRazorpay(request: Request, env: RazorpayEnv, pathnam
       return json({ error: "Captured payment does not match a pending store payment." }, 409);
     }
 
-    const payloadHash = await hmacHex(env.RAZORPAY_WEBHOOK_SECRET, rawBody);
+    const payloadDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(rawBody));
+    const payloadHash = [...new Uint8Array(payloadDigest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
     try {
       await env.DB.batch([
         env.DB.prepare(
