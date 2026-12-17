@@ -41,7 +41,7 @@ async function resolveAccess(request: Request, env: DownloadEnv): Promise<Access
   if (session) return { customerId: session.customer_id, guestOrderId: null };
 
   const guestOrder = await env.DB.prepare(
-    "SELECT id FROM store_orders WHERE guest_access_token_hash = ? AND guest_access_expires_at > ? AND payment_status = 'paid' AND order_status NOT IN ('cancelled')"
+    "SELECT id FROM store_orders WHERE guest_access_token_hash = ? AND (guest_access_expires_at IS NULL OR guest_access_expires_at > ?) AND payment_status = 'paid' AND order_status NOT IN ('cancelled')"
   ).bind(tokenHash, now).first<{ id: string }>();
   if (guestOrder) return { customerId: null, guestOrderId: guestOrder.id };
 
