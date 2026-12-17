@@ -1,6 +1,7 @@
 import { handleBookCommerce } from "./book-commerce";
 import { handleBookOrders } from "./book-orders";
 import { handleDigitalAssets } from "./digital-assets";
+import { handleDigitalDownloads } from "./digital-downloads";
 
 export interface Env {
   DB: D1Database;
@@ -177,6 +178,19 @@ export default {
 
     if (url.pathname === "/health" && request.method === "GET") {
       return json({ status: "ok", service: "defense-sutra-store-api" }, 200, origin);
+    }
+
+    const digitalDownloadResponse = await handleDigitalDownloads(request, env, url.pathname);
+    if (digitalDownloadResponse) {
+      const headers = new Headers(digitalDownloadResponse.headers);
+      if (origin) {
+        headers.set("access-control-allow-origin", origin);
+        headers.set("access-control-allow-methods", "GET, OPTIONS");
+        headers.set("access-control-allow-headers", "authorization, content-type");
+        headers.set("access-control-allow-credentials", "true");
+        headers.set("vary", "Origin");
+      }
+      return new Response(digitalDownloadResponse.body, { status: digitalDownloadResponse.status, headers });
     }
 
     const bookOrderResponse = await handleBookOrders(request, env, url.pathname);
