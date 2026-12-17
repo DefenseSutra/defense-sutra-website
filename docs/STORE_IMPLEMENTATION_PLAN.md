@@ -366,3 +366,21 @@ Validation boundary:
 - These are catalogue and quote APIs only. The existing pending-order endpoint is not yet book-aware and must not be treated as checkout-ready.
 - Promo redemption counters, bundle campaign counters, order-item book/language snapshots, payment verification, delivery and reader-benefit activation are not changed by a quote request and remain future implementation tasks.
 - CI is running for the latest Worker changes. No D1 migration or production resource has been changed.
+
+
+## 19. Digital book storefront and quote-driven cart — 17 December 2026
+
+Implemented on the feature branch:
+- Replaced the initial multi-department product landing page with a digital-first book catalogue that consumes the published-books API.
+- Added book search and language filtering. Each published title card exposes only its available complete English/Hindi editions and adds the selected edition to a dedicated book cart.
+- Reworked the cart to request a server-authoritative quote whenever the cart changes or a promo code is applied. The browser does not submit or determine payable prices.
+- Added the optional promotional-code field. The API response drives the subtotal, one-book discount and total; invalid codes surface the API validation message.
+- Added the two-or-more-book bundle upgrade prompt, language selection and bundle availability quote. The cart calculates the difference against the server quote; if the bundle is cheaper, it displays the savings rather than a negative upgrade price.
+- Selecting the bundle replaces the individual cart items, and the cart revalidates the selected bundle against the API when reopened.
+- The cart renders a selected bundle as one ₹199 catalogue item.
+
+Important limitations:
+- The storefront displays only titles that have actually been published in D1. No sample or fabricated books have been inserted.
+- Checkout remains intentionally disabled. The cart is a pricing/selection experience only; it does not create orders, accept payment, reserve campaign capacity, deliver files or activate reader benefits.
+- The legacy generic physical-product cart/order endpoint is not used by this digital book cart.
+- The new pages have not been runtime-tested against a provisioned D1/Worker environment. CI build/bundle checks are the current automated validation.
