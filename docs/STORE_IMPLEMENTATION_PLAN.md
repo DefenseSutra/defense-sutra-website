@@ -438,3 +438,28 @@ Important integration boundaries:
 - Until a verified payment workflow issues a customer session or guest-order token and creates entitlements, these routes intentionally return an authorization error or no purchased downloads. This prevents unpaid orders from receiving files.
 - The current book-order endpoint creates purchase snapshots but does not issue a guest access token. Do not enable public checkout or upload the commercial book until payment fulfilment, account/guest access issuance and end-to-end tests are complete.
 - No production deployment, Cloudflare migration, R2 binding change or payment credential was made.
+
+## 22. Razorpay order and capture-webhook foundation — implementation added (17 December 2026)
+
+Implemented on the feature branch:
+- Added a server-side Razorpay order-creation endpoint for an existing pending book order. It verifies the supplied purchase email against the D1 order, uses the stored INR amount in paise and returns the public key ID plus provider order metadata.
+- Reuses an existing created Razorpay order for repeat requests when present.
+- Added a webhook endpoint that verifies the raw request body using HMAC-SHA256 and the Razorpay webhook secret. It does not trust browser checkout callbacks as proof of payment.
+- For `payment.captured`, the webhook checks the stored Razorpay order ID, exact amount and INR currency, then records the captured payment and confirms the matching order.
+- Creates digital entitlements from the immutable book-order snapshot asset IDs and the corresponding order items. Replaying the same provider event is idempotently ignored.
+- Book-order creation now creates an order-scoped random guest access token and stores only its SHA-256 hash. The token is returned once to the checkout caller; it is not written to logs or stored in plaintext.
+- Added local placeholder variable names for Razorpay test credentials and documentation for Worker secret configuration.
+
+Not yet implemented or verified:
+- Checkout page integration and browser-side Razorpay Checkout launch.
+- Verified-email customer accounts, OTP login, token recovery and purchase-history linking.
+- Purchase confirmation email and secure guest-token delivery/recovery.
+- Refund/chargeback webhook processing and entitlement revocation.
+- First-500 bundle campaign qualification, coupon redemption and one-year reader-benefit activation.
+- Automated webhook signature, amount-mismatch, duplicate-event, concurrent-payment and entitlement integration tests.
+- No Razorpay credentials have been configured; no payment has been taken; no D1 migration or production deployment was performed.
+
+Security/launch gate:
+- Configure credentials only as Cloudflare Worker secrets, never repository variables or committed files.
+- Use Razorpay test mode and a test webhook before considering production.
+- The checkout must retain the guest token securely; do not expose it in URLs or analytics. A dedicated verified-email account and recovery flow remains necessary before broad customer launch.
