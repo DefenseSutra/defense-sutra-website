@@ -1,5 +1,6 @@
 import { handleBookCommerce } from "./book-commerce";
 import { handleBookOrders } from "./book-orders";
+import { handleDigitalAssets } from "./digital-assets";
 
 export interface Env {
   DB: D1Database;
@@ -414,6 +415,24 @@ export default {
           } catch { /* Keep the original request failure; reconcile inventory operationally. */ }
         }
         return json({ error: "Unable to create the order. Please retry." }, 503, origin);
+      }
+    }
+
+    const assetRoute = url.pathname.match(/^\\/api\\/v1\\/admin\\/products\\/([0-9a-f-]{36})\\/assets$/i);
+    if (assetRoute && (request.method === "GET" || request.method === "POST")) {
+      const admin = await requireAdmin(request, env);
+      if (!admin) return json({ error: "Administrator authentication required" }, 401, origin);
+      const assetResponse = await handleDigitalAssets(request, env, url.pathname, admin);
+      if (assetResponse) {
+        const headers = new Headers(assetResponse.headers);
+        if (origin) {
+          headers.set("access-control-allow-origin", origin);
+          headers.set("access-control-allow-methods", "GET, POST, PUT, OPTIONS");
+          headers.set("access-control-allow-headers", "content-type, x-file-name, cf-access-jwt-assertion");
+          headers.set("access-control-allow-credentials", "true");
+          headers.set("vary", "Origin");
+        }
+        return new Response(assetResponse.body, { status: assetResponse.status, headers });
       }
     }
 
