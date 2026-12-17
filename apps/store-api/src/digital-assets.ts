@@ -76,7 +76,7 @@ export async function handleDigitalAssets(
   if (signature !== "%PDF-") return response({ error: "The file does not have a valid PDF signature." }, 415);
 
   const assetId = crypto.randomUUID();
-  const objectKey = \`digital-products/\${productId}/\${assetId}.pdf\`;
+  const objectKey = "digital-products/" + productId + "/" + assetId + ".pdf";
   const versionLabel = new Date().toISOString().replace(/[:.]/g, "-");
 
   try {
