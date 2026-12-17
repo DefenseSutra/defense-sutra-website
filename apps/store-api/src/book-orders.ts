@@ -136,7 +136,7 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
           "INSERT INTO store_order_items (id, order_id, product_id, variant_id, product_title_snapshot, variant_title_snapshot, sku_snapshot, product_type_snapshot, brand_owner_snapshot, unit_price_minor, quantity, line_discount_minor, line_total_minor) SELECT ?, ?, p.id, v.id, p.title, v.title, v.sku, 'digital', p.brand_owner, ?, ?, ?, ? FROM store_products p JOIN store_product_variants v ON v.product_id = p.id WHERE p.id = ? AND v.is_active = 1 ORDER BY v.created_at LIMIT 1"
         ).bind(crypto.randomUUID(), orderId, unitPrice, quantity,
           couponId && Number(quote.discountedBookCount) === 1 && lines.indexOf(line) === 0 ? discountMinor : 0,
-          lineTotal - (couponId && Number(quote.discountedBookCount) === 1 && lines.indexOf(line) === 0 ? discountMinor : 0),
+          lineTotal,
           String(line.product_id)));
       }
     }
@@ -147,6 +147,19 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
       purchaseType: isBundle ? "bundle" : "individual", languageCode, itemCount: lines.length,
       paymentStatus: "pending", orderStatus: "pending_payment", checkoutEnabled: false } }, 201);
   } catch {
+    // A simultaneous retry can win the unique idempotency-key insert. Re-read
+    // the committed order so clients receive the same durable result.
+    try {
+      const prior = await env.DB.prepare(
+        "SELECT s.order_id, o.order_number, o.total_minor, o.payment_status FROM store_book_order_snapshots s JOIN store_orders o ON o.id = s.order_id WHERE s.idempotency_key = ?"
+      ).bind(idempotencyKey).first<Record<string, unknown>>();
+      if (prior) {
+        return json({ data: { orderId: prior.order_id, orderNumber: prior.order_number, totalMinor: prior.total_minor,
+          paymentStatus: prior.payment_status, orderStatus: "pending_payment", reused: true, checkoutEnabled: false } }, 200);
+      }
+    } catch {
+      // Preserve the generic retry response if the database is unavailable.
+    }
     return json({ error: "Unable to create this pending book order. Please retry with the same idempotency key." }, 503);
   }
 }
