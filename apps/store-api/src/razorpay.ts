@@ -106,16 +106,24 @@ export async function handleRazorpay(request: Request, env: RazorpayEnv, pathnam
   let body: unknown;
   try { body = await request.json(); } catch { return json({ error: "Invalid JSON body." }, 400); }
   if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Invalid payment request." }, 400);
-  const email = (body as Record<string, unknown>).email;
-  if (typeof email !== "string" || email.trim().length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-    return json({ error: "A valid order email is required." }, 400);
+  const paymentBody = body as Record<string, unknown>;
+  const email = paymentBody.email;
+  const guestAccessToken = paymentBody.guestAccessToken;
+  if (typeof email !== "string" || email.trim().length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+      typeof guestAccessToken !== "string" || !/^[a-f0-9]{96}$/i.test(guestAccessToken)) {
+    return json({ error: "A valid order email and guest access token are required." }, 400);
   }
 
   const orderId = orderMatch[1];
   const order = await env.DB.prepare(
-    "SELECT id, order_number, guest_email, total_minor, currency, payment_status FROM store_orders WHERE id = ?"
-  ).bind(orderId).first<{ id: string; order_number: string; guest_email: string; total_minor: number; currency: string; payment_status: string }>();
-  if (!order || order.guest_email.toLowerCase() !== email.trim().toLowerCase()) return json({ error: "Order not found for this email." }, 404);
+    "SELECT id, order_number, guest_email, guest_access_token_hash, total_minor, currency, payment_status FROM store_orders WHERE id = ?"
+  ).bind(orderId).first<{ id: string; order_number: string; guest_email: string; guest_access_token_hash: string | null; total_minor: number; currency: string; payment_status: string }>();
+  const tokenDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(guestAccessToken));
+  const expectedTokenHash = [...new Uint8Array(tokenDigest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  if (!order || order.guest_email.toLowerCase() !== email.trim().toLowerCase() ||
+      !order.guest_access_token_hash || !constantTimeEqual(order.guest_access_token_hash, expectedTokenHash)) {
+    return json({ error: "Order not found for this email and access token." }, 404);
+  }
   if (order.payment_status !== "pending" || order.currency !== "INR" || order.total_minor < 1) {
     return json({ error: "This order is not eligible for payment." }, 409);
   }
