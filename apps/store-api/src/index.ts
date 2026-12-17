@@ -243,6 +243,100 @@ export default {
       }
     }
 
+
+    if (url.pathname === "/api/v1/store/orders" && request.method === "POST") {
+      let body: unknown;
+      try { body = await request.json(); } catch {
+        return json({ error: "Invalid JSON body" }, 400, origin);
+      }
+      if (!isRecord(body) || !Array.isArray(body.items) || body.items.length < 1 || body.items.length > 30) {
+        return json({ error: "Provide between 1 and 30 cart items." }, 400, origin);
+      }
+      const email = cleanText(body.email, 254)?.toLowerCase();
+      const name = cleanText(body.name, 120);
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !name) {
+        return json({ error: "A valid email address and customer name are required." }, 400, origin);
+      }
+      const requested = new Map<string, number>();
+      for (const item of body.items) {
+        if (!isRecord(item) || typeof item.variantId !== "string" || !/^[0-9a-f-]{36}$/i.test(item.variantId) ||
+            !Number.isSafeInteger(item.quantity) || Number(item.quantity) < 1 || Number(item.quantity) > 10) {
+          return json({ error: "Each cart item must have a valid variant ID and quantity from 1 to 10." }, 400, origin);
+        }
+        requested.set(item.variantId, (requested.get(item.variantId) ?? 0) + Number(item.quantity));
+      }
+      if ([...requested.values()].some(quantity => quantity > 10)) {
+        return json({ error: "Maximum quantity per product variant is 10." }, 400, origin);
+      }
+
+      const address = isRecord(body.shippingAddress) ? body.shippingAddress : null;
+      const orderId = crypto.randomUUID();
+      const orderNumber = "DS-" + new Date().toISOString().slice(0,10).replace(/-/g,"") + "-" + crypto.randomUUID().slice(0,8).toUpperCase();
+      try {
+        const lines: Array<{productId:string;variantId:string;title:string;variantTitle:string;sku:string;productType:"digital"|"physical";brandOwner:string;unitPrice:number;quantity:number;lineTotal:number}> = [];
+        let subtotal = 0;
+        let containsPhysical = false;
+        for (const [variantId, quantity] of requested) {
+          const row = await env.DB.prepare(`
+            SELECT v.id AS variant_id, v.product_id, v.sku, v.title AS variant_title, v.price_minor,
+              p.title AS product_title, p.product_type, p.brand_owner
+            FROM store_product_variants v JOIN store_products p ON p.id = v.product_id
+            JOIN store_categories c ON c.id = p.category_id
+            WHERE v.id = ? AND v.is_active = 1 AND p.status = 'published' AND c.is_active = 1
+          `).bind(variantId).first<{
+            variant_id:string;product_id:string;sku:string;variant_title:string;price_minor:number;
+            product_title:string;product_type:"digital"|"physical";brand_owner:string
+          }>();
+          if (!row) return json({ error: "One or more cart items are no longer available. Refresh your cart." }, 409, origin);
+          if (row.product_type === "physical") {
+            containsPhysical = true;
+            const stock = await env.DB.prepare("SELECT quantity_available, quantity_reserved FROM store_inventory WHERE variant_id = ?").bind(variantId).first<{quantity_available:number;quantity_reserved:number}>();
+            if (!stock || stock.quantity_available - stock.quantity_reserved < quantity) {
+              return json({ error: "One or more physical products do not have sufficient available stock." }, 409, origin);
+            }
+          }
+          const lineTotal = Number(row.price_minor) * quantity;
+          if (!Number.isSafeInteger(lineTotal) || !Number.isSafeInteger(subtotal + lineTotal)) {
+            return json({ error: "Cart total is outside the supported range." }, 400, origin);
+          }
+          subtotal += lineTotal;
+          lines.push({productId:row.product_id,variantId:row.variant_id,title:row.product_title,variantTitle:row.variant_title,sku:row.sku,productType:row.product_type,brandOwner:row.brand_owner,unitPrice:Number(row.price_minor),quantity,lineTotal});
+        }
+        if (containsPhysical) {
+          const required = ["recipientName","phone","addressLine1","city","stateRegion","postalCode"];
+          if (!address || required.some(key => !cleanText(address[key], key === "addressLine1" ? 200 : 120))) {
+            return json({ error: "A complete shipping address is required for physical products." }, 400, origin);
+          }
+        }
+        const total = subtotal;
+        const statements = [
+          env.DB.prepare(`INSERT INTO store_orders
+            (id, order_number, guest_email, currency, subtotal_minor, discount_minor, tax_minor, shipping_minor, total_minor, order_status, payment_status, fulfilment_status)
+            VALUES (?, ?, ?, 'INR', ?, 0, 0, 0, ?, 'pending_payment', 'pending', ?)`)
+            .bind(orderId, orderNumber, email, subtotal, total, containsPhysical ? "pending" : "not_required"),
+          ...lines.map(line => env.DB.prepare(`INSERT INTO store_order_items
+            (id, order_id, product_id, variant_id, product_title_snapshot, variant_title_snapshot, sku_snapshot, product_type_snapshot, brand_owner_snapshot, unit_price_minor, quantity, line_total_minor)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+              crypto.randomUUID(),orderId,line.productId,line.variantId,line.title,line.variantTitle,line.sku,line.productType,line.brandOwner,line.unitPrice,line.quantity,line.lineTotal
+            ))
+        ];
+        if (containsPhysical && address) {
+          statements.push(env.DB.prepare(`INSERT INTO store_order_addresses
+            (id, order_id, address_type, recipient_name, phone, email, address_line_1, address_line_2, locality, city, state_region, postal_code, country_code)
+            VALUES (?, ?, 'shipping', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+              crypto.randomUUID(),orderId,String(address.recipientName).trim(),String(address.phone).trim(),email,
+              String(address.addressLine1).trim(),cleanText(address.addressLine2,200),cleanText(address.locality,120),
+              String(address.city).trim(),String(address.stateRegion).trim(),String(address.postalCode).trim(),
+              cleanText(address.countryCode,2)?.toUpperCase() ?? "IN"
+            ));
+        }
+        await env.DB.batch(statements);
+        return json({ data: { orderId, orderNumber, currency: "INR", subtotalMinor: subtotal, totalMinor: total, paymentStatus: "pending", orderStatus: "pending_payment", itemCount: lines.length, checkoutEnabled: false } }, 201, origin);
+      } catch {
+        return json({ error: "Unable to create the order. Please retry." }, 503, origin);
+      }
+    }
+
     if (url.pathname === "/api/v1/admin/products" && (request.method === "GET" || request.method === "POST")) {
       const admin = await requireAdmin(request, env);
       if (!admin) return json({ error: "Administrator authentication required" }, 401, origin);
