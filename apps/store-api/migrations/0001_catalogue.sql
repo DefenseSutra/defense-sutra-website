@@ -76,3 +76,13 @@ CREATE INDEX IF NOT EXISTS idx_store_variants_product_active
   ON store_product_variants(product_id, is_active);
 CREATE INDEX IF NOT EXISTS idx_store_media_product_primary
   ON store_product_media(product_id, is_primary, sort_order);
+
+-- Seed the approved store departments. They are catalogue taxonomy only;
+-- products remain unpublished until the owner has approved real listings.
+INSERT OR IGNORE INTO store_categories (id, slug, name, description, sort_order)
+VALUES
+  ('cat_digital', 'digital-products', 'Digital Products', 'Guides, templates, reports and digital learning resources.', 1),
+  ('cat_camping', 'camping-outdoor', 'Camping & Outdoor', 'Curated camping, trekking and outdoor essentials.', 2),
+  ('cat_adventure', 'adventure-safety', 'Adventure Safety', 'Equipment and resources for safer outdoor activities.', 3),
+  ('cat_women', 'women-safety', 'Women Safety', 'Personal-safety products and travel-preparedness resources.', 4),
+  ('cat_emergency', 'emergency-preparedness', 'Emergency Preparedness', 'Preparedness essentials for home, travel and emergencies.', 5);
