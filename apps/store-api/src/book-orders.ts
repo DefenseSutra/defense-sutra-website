@@ -35,10 +35,16 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
 
   try {
     const prior = await env.DB.prepare(
-      "SELECT s.order_id, o.order_number, o.total_minor, o.payment_status FROM store_book_order_snapshots s JOIN store_orders o ON o.id = s.order_id WHERE s.idempotency_key = ?"
+      "SELECT s.order_id, o.order_number, o.total_minor, o.payment_status, o.guest_access_token_hash FROM store_book_order_snapshots s JOIN store_orders o ON o.id = s.order_id WHERE s.idempotency_key = ?"
     ).bind(idempotencyKey).first<Record<string, unknown>>();
     if (prior) {
-      return json({ data: { orderId: prior.order_id, orderNumber: prior.order_number, totalMinor: prior.total_minor, paymentStatus: prior.payment_status, reused: true, checkoutEnabled: false } }, 200);
+      const retryToken = typeof body.guestAccessToken === "string" ? body.guestAccessToken : "";
+      const retryDigest = retryToken ? await crypto.subtle.digest("SHA-256", new TextEncoder().encode(retryToken)) : null;
+      const retryHash = retryDigest ? [...new Uint8Array(retryDigest)].map((byte) => byte.toString(16).padStart(2, "0")).join("") : "";
+      const tokenMatches = retryHash.length > 0 && retryHash === prior.guest_access_token_hash;
+      return json({ data: { orderId: prior.order_id, orderNumber: prior.order_number, totalMinor: prior.total_minor,
+        paymentStatus: prior.payment_status, ...(tokenMatches ? { guestAccessToken: retryToken } : {}),
+        reused: true, checkoutEnabled: false } }, 200);
     }
 
     const quoteBody: Record<string, unknown> = {};
@@ -137,9 +143,9 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
       {
         statements.push(env.DB.prepare(
           "INSERT INTO store_order_items (id, order_id, product_id, variant_id, product_title_snapshot, variant_title_snapshot, sku_snapshot, product_type_snapshot, brand_owner_snapshot, unit_price_minor, quantity, line_discount_minor, line_total_minor) SELECT ?, ?, p.id, v.id, p.title, v.title, v.sku, 'digital', p.brand_owner, ?, ?, ?, ? FROM store_products p JOIN store_product_variants v ON v.product_id = p.id WHERE p.id = ? AND v.is_active = 1 ORDER BY v.created_at ASC, v.id ASC LIMIT 1"
-        ).bind(crypto.randomUUID(), orderId, unitPrice, quantity,
+        ).bind(crypto.randomUUID(), orderId, isBundle && lines.indexOf(line) === 0 ? 19900 : unitPrice, quantity,
           couponId && Number(quote.discountedBookCount) === 1 && lines.indexOf(line) === 0 ? discountMinor : 0,
-          lineTotal,
+          isBundle && lines.indexOf(line) === 0 ? 19900 : lineTotal,
           String(line.product_id)));
       }
     }
