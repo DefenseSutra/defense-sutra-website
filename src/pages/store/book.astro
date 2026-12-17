@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<meta name="description" content="Book details and available editions from Defense Sutra.">
+<meta name="theme-color" content="#10233d">
+<title>Book | Defense Sutra</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#142238;background:#fff;--navy:#10233d;--blue:#245b9b;--muted:#66758a;--line:#e3e9f0;--pale:#f3f6fa}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}.wrap{width:min(1040px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--navy)}.nav a:last-child{font-size:12px;color:var(--blue);font-weight:800}
+main{padding:36px 0 80px;min-height:72vh}.crumb{font-size:11px;color:var(--muted);margin-bottom:28px}.layout{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}.cover{min-height:380px;padding:30px;display:grid;place-items:center;text-align:center;border-radius:9px;background:linear-gradient(145deg,#10233d,#315d83);color:#f3d99d;box-shadow:0 18px 42px #10233d18}.cover small{font-size:9px;font-weight:850;letter-spacing:.2em}.cover strong{display:block;margin-top:20px;font-size:30px;line-height:1.15}.eyebrow{font-size:10px;font-weight:850;letter-spacing:.16em;color:#967638;text-transform:uppercase}.copy h1{margin:12px 0;color:var(--navy);font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.045em}.summary{font-size:14px;line-height:1.85;color:var(--muted)}.edition{margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:7px}.edition label{display:block;margin-bottom:9px;font-size:10px;font-weight:850;color:#536278}.edition select{width:100%;padding:11px;border:1px solid var(--line);border-radius:5px;background:#fff;font:inherit;font-size:12px}.price{margin-top:18px;font-size:25px;font-weight:900;color:var(--navy)}button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:5px;background:var(--blue);color:#fff;font:inherit;font-size:12px;font-weight:850;cursor:pointer}.contents{margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}.contents h2{font-size:19px;color:var(--navy)}.contents-text{white-space:pre-wrap;color:#536278;font-size:13px;line-height:1.9}.previews{margin-top:28px}.previews h2{font-size:16px;color:var(--navy)}.preview-list{padding-left:18px;color:var(--muted);font-size:12px;line-height:2}.state{padding:24px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:13px;line-height:1.8}.notice{margin-top:20px;padding:13px;border:1px solid #eadfca;border-radius:6px;background:#fffaf0;color:#735c32;font-size:11px;line-height:1.7}footer{padding:24px 0;background:#0b1728;color:#b8c5d4;font-size:11px}
+@media(max-width:700px){.layout{grid-template-columns:1fr;gap:26px}.cover{min-height:270px}.wrap{width:calc(100% - 32px)}}
+
+/* Shared Defense Sutra site header, aligned with the homepage without changing it. */
+.ds-topline{background:#10233d;color:#dbe5f0;font-size:11px;letter-spacing:.08em}.ds-container{width:min(1180px,calc(100% - 48px));margin:0 auto}
+.ds-topline-inner{min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:16px}.ds-topline strong{color:#fff;font-weight:650}
+.ds-header{display:block;background:rgba(255,255,255,.96);border-bottom:1px solid #e3e9f0;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.ds-nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.ds-brand{display:inline-flex;align-items:center;gap:12px;flex:0 0 auto;min-width:0;color:#142238;font-weight:850;letter-spacing:.12em;font-size:13px;line-height:1;white-space:nowrap}
+.ds-brand-logo{display:block;flex:0 0 46px;width:46px;height:46px;max-width:46px;aspect-ratio:1;object-fit:contain;object-position:center;background:transparent}
+.ds-nav-links{display:flex;align-items:center;gap:30px;color:#4f5f73;font-size:13px;font-weight:600}
+.ds-nav-links a{color:inherit;text-decoration:none}.ds-nav-links a:hover{color:#245b9b}
+.ds-nav-actions{display:flex;align-items:center;gap:12px}.ds-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border-radius:5px;background:#245b9b;color:#fff!important;font-size:12px;font-weight:750;border:1px solid #245b9b;transition:.2s ease;text-decoration:none}
+.ds-button:hover{background:#194779;transform:translateY(-1px)}
+@media(max-width:600px){.ds-container{width:min(100% - 36px,680px)}.ds-topline-inner{justify-content:center;text-align:center}.ds-topline-inner span:last-child{display:none}.ds-nav{min-height:70px;flex-wrap:wrap;gap:12px;padding:12px 0}.ds-nav-links{order:3;width:100%;justify-content:space-between;gap:12px;overflow-x:auto;padding:5px 0 2px;font-size:12px}.ds-nav-actions .ds-button{padding:10px 12px;font-size:10px}.ds-brand{font-size:12px}.ds-brand-logo{flex-basis:40px;width:40px;height:40px}}
+
+</style>
+</head>
+<body>
+<div class="ds-topline"><div class="ds-container ds-topline-inner"><span><strong>DEFENSE SUTRA</strong> &nbsp; Independent defence, technology and safety platform</span><span>INFORM &nbsp;·&nbsp; EDUCATE &nbsp;·&nbsp; EQUIP</span></div></div>
+<header class="ds-header"><div class="ds-container ds-nav">
+<a class="ds-brand" href="/" aria-label="Defense Sutra home"><img class="ds-brand-logo" src="/logo.svg" alt="Defense Sutra tricolour emblem" width="46" height="46" /><span>DEFENSE SUTRA</span></a>
+<nav class="ds-nav-links" aria-label="Main navigation"><a href="/insights/">Insights</a><a href="/#videos">Videos</a><a href="/store/">Store</a><a href="/#about">About</a></nav>
+<div class="ds-nav-actions"><a class="ds-button" href="/store/">Explore Store <span aria-hidden="true">↗</span></a></div>
+</div></header>
+<main class="wrap"><div class="crumb"><a href="/store/">Books</a> / <span id="crumb">Book details</span></div><div id="state" class="state" role="status">Loading book details…</div><div id="book" hidden></div></main>
+<footer><div class="wrap">DEFENSE SUTRA · Inform · Educate · Equip</div></footer>
+<script>
+const state=document.getElementById("state"),root=document.getElementById("book");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=new URLSearchParams(location.search).get("slug")||"";
+async function load(){
+ if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)){state.textContent="This book link is invalid. Return to the catalogue to browse published titles.";return;}
+ try{
+  const response=await fetch("/api/store/books/"+encodeURIComponent(slug)),payload=await response.json();
+  if(!response.ok||!payload.data)throw new Error(payload.error||"This book is not available.");
+  const b=payload.data,editions=b.editions||[];
+  if(!editions.length)throw new Error("No published language edition is available for this book yet.");
+  document.title=b.title+" | Defense Sutra";
+  document.getElementById("crumb").textContent=b.title;
+  const options=editions.map(e=>'<option value="'+esc(e.edition_id)+'" data-language="'+esc(e.language_code)+'">'+(e.language_code==="hi"?"हिन्दी":"English")+' · '+esc(e.edition_version)+'</option>').join("");
+  const previewRows=(b.previews||[]).map(p=>'<li>'+ (p.language_code==="hi"?"हिन्दी":"English") +' · '+esc(p.file_name)+'</li>').join("");
+  root.innerHTML='<div class="layout"><div class="cover"><div><small>DEFENSE SUTRA · STUDY EDITION</small><strong>'+esc(b.title)+'</strong><p>Version '+esc(b.publication_version)+'</p></div></div><div class="copy"><div class="eyebrow">Digital study edition</div><h1>'+esc(b.title)+'</h1><p class="summary">'+esc(b.summary||"A structured learning resource from Defense Sutra.")+'</p><div class="edition"><label for="edition">CHOOSE YOUR COMPLETE EDITION</label><select id="edition">'+options+'</select><div class="price">₹99</div><button id="add" type="button">Add to reading list</button></div><div class="notice">English and Hindi are separate complete editions. Checkout and payment are not enabled; this page only adds your selection to the book cart.</div></div></div><section class="contents"><h2>About this book</h2><div class="contents-text">'+esc(b.contents_markdown||b.summary||"Detailed book contents will be published here after editorial approval.")+'</div></section><section class="previews"><h2>Preview information</h2>'+(previewRows?'<ul class="preview-list">'+previewRows+'</ul>':'<p class="summary">A preview has not been published yet.</p>')+'</section>';
+  root.hidden=false;state.hidden=true;
+  document.getElementById("add").addEventListener("click",()=>{
+   const selected=editions.find(e=>e.edition_id===document.getElementById("edition").value);if(!selected)return;
+   const key="defense-sutra-book-cart-v1";let cart=[];try{cart=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(cart))cart=[];}catch{}
+   const existing=cart.find(x=>x.editionId===selected.edition_id);
+   if(existing)existing.quantity=Math.min(10,Number(existing.quantity||1)+1);
+   else cart.push({editionId:selected.edition_id,bookId:b.id,slug:b.slug,title:b.title,languageCode:selected.language_code,quantity:1});
+   localStorage.setItem(key,JSON.stringify(cart));document.getElementById("add").textContent="Added to reading list ✓";
+  });
+ }catch(e){state.textContent=e.message||"Unable to load this book right now.";}
+}
+load();
+</script>
+</body>
+</html>
