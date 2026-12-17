@@ -1,0 +1,94 @@
+---
+const apiBase = import.meta.env.PUBLIC_STORE_API_BASE ?? "";
+const departments = [
+  { number: "01", title: "Digital products", description: "Practical guides, downloadable checklists, templates, research reports and learning resources.", status: "First release", tone: "featured" },
+  { number: "02", title: "Camping & outdoor", description: "Curated essentials for camping, trekking and time spent outdoors.", status: "Coming in a later phase", tone: "" },
+  { number: "03", title: "Adventure safety", description: "Equipment and resources for safer climbing, trekking and demanding outdoor activities.", status: "Coming in a later phase", tone: "" },
+  { number: "04", title: "Women safety", description: "Practical personal-safety products and travel-preparedness resources.", status: "Coming in a later phase", tone: "" },
+  { number: "05", title: "Emergency preparedness", description: "Preparedness essentials for home, travel and unexpected situations.", status: "Coming in a later phase", tone: "" }
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="shortcut icon" href="/favicon.svg?v=2" />
+  <link rel="apple-touch-icon" href="/favicon.svg?v=2" />
+  <meta name="description" content="Explore the upcoming Defense Sutra Store: practical digital guides, outdoor essentials, adventure safety and preparedness products." />
+  <meta name="theme-color" content="#10233d" />
+  <title>Defense Sutra Store | Prepare for What's Ahead</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#142238;background:#fff;--navy:#10233d;--blue:#245b9b;--muted:#66758a;--line:#e3e9f0;--pale:#f3f6fa;--gold:#d7ae55}
+    *{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+    header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.96);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:inline-flex;align-items:center;gap:12px;flex:0 0 auto;font-size:13px;font-weight:850;letter-spacing:.12em;white-space:nowrap}.brand-logo{display:block;flex:0 0 46px;width:46px;height:46px;object-fit:contain}.navlinks{display:flex;align-items:center;gap:24px;color:#536278;font-size:13px}.navlinks a:hover{color:var(--blue)}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border:1px solid var(--blue);border-radius:5px;background:var(--blue);color:#fff;font-size:12px;font-weight:800}.button-outline{background:#fff;color:var(--navy);border-color:#cbd5e1}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#f5f8fb,#fff 58%,#edf3f8);border-bottom:1px solid var(--line)}.hero:after{content:"";position:absolute;width:430px;height:430px;right:-120px;top:-170px;border:1px solid #b8c9dc;border-radius:50%;box-shadow:0 0 0 36px #245b9b08,0 0 0 76px #245b9b06;pointer-events:none}.hero-inner{position:relative;z-index:1;max-width:760px;padding:86px 0 82px}.eyebrow{color:#927039;font-size:10px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}.hero h1{margin:18px 0 16px;color:var(--navy);font-size:clamp(42px,6vw,66px);line-height:1.03;letter-spacing:-.055em}.hero h1 span{color:var(--blue)}.hero p{max-width:650px;margin:0;color:var(--muted);font-size:16px;line-height:1.85}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.launch-note{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:9px 12px;border:1px solid #e5d6b4;border-radius:4px;background:#fffaf0;color:#755b2c;font-size:11px;font-weight:750}
+    main{padding:68px 0 90px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:25px}.section-head h2{margin:9px 0 0;color:var(--navy);font-size:clamp(27px,4vw,36px);letter-spacing:-.04em}.section-head p{max-width:420px;margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+    .departments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.department{position:relative;display:flex;flex-direction:column;min-height:220px;padding:24px;border:1px solid var(--line);border-radius:8px;background:#fff}.department.featured{grid-column:span 2;min-height:250px;background:linear-gradient(135deg,#10233d,#1d4b70);border-color:#1d4b70;color:#fff}.number{color:#9b7b42;font-size:11px;font-weight:850}.featured .number{color:#f0cf82}.department h3{margin:27px 0 9px;color:var(--navy);font-size:20px;letter-spacing:-.03em}.featured h3{color:#fff;font-size:27px}.department p{max-width:400px;margin:0 0 20px;color:var(--muted);font-size:12px;line-height:1.75}.featured p{color:#d6e2ed;font-size:13px}.department-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:#8a6b35;font-size:10px;font-weight:800;letter-spacing:.06em}.featured .department-foot{border-color:#ffffff30;color:#f2d58f}.status{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .catalogue{margin-top:58px}.catalogue-tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.catalogue-tools input,.catalogue-tools select{min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:12px;color:#142238;background:#fff}.catalogue-tools input{flex:1 1 240px}.catalogue-tools select{flex:0 1 220px}.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.product-card{overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#fff}.product-image{display:grid;place-items:center;aspect-ratio:16/10;background:linear-gradient(135deg,#eff3f8,#e4ebf3);color:#718096;font-size:11px}.product-image img{width:100%;height:100%;object-fit:cover}.product-copy{padding:17px}.product-category{color:#967638;font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.product-copy h3{margin:8px 0;color:var(--navy);font-size:16px}.product-copy p{min-height:40px;margin:0;color:var(--muted);font-size:11px;line-height:1.7}.product-price{margin-top:13px;color:var(--navy);font-size:14px;font-weight:850}.catalogue-state{padding:20px;border:1px dashed var(--line);border-radius:7px;color:var(--muted);font-size:12px;line-height:1.7}.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px;padding:28px;border:1px solid var(--line);border-radius:8px;background:var(--pale)}.promise-item strong{display:block;color:var(--navy);font-size:13px}.promise-item span{display:block;margin-top:7px;color:var(--muted);font-size:11px;line-height:1.7}
+    footer{padding:25px 0;background:#0b1728;color:#b8c5d4;font-size:11px}footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}footer strong{color:#fff;letter-spacing:.1em}
+    @media(max-width:760px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{width:min(100% - 36px,680px)}.hero-inner{padding:65px 0}.section-head{display:block}.section-head p{margin-top:12px}.departments{grid-template-columns:repeat(2,minmax(0,1fr))}.department.featured{grid-column:span 2}.promise{grid-template-columns:1fr;gap:20px}}
+    @media(max-width:520px){.product-grid{grid-template-columns:1fr}.wrap{width:calc(100% - 32px)}.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.brand-logo{flex-basis:40px;width:40px;height:40px}.navlinks{width:100%;justify-content:space-between;gap:12px;font-size:12px}.nav>.button{padding:10px 12px;font-size:10px}.hero-inner{padding:55px 0}.hero h1{font-size:43px}main{padding:52px 0 65px}.departments{grid-template-columns:1fr}.department.featured{grid-column:auto}.department{min-height:195px}}
+  </style>
+</head>
+<body data-api-base={apiBase}>
+  <header><div class="wrap nav"><a class="brand" href="/" aria-label="Defense Sutra home"><img class="brand-logo" src="/logo.svg" alt="Defense Sutra tricolour emblem" width="46" height="46" /><span>DEFENSE SUTRA</span></a><nav class="navlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/insights/">Insights</a><a href="/#videos">Videos</a><a href="/store/">Store</a></nav><a class="button button-outline" href="/#about">About us ↗</a></div></header>
+  <section class="hero"><div class="wrap"><div class="hero-inner"><div class="eyebrow">DEFENSE SUTRA · STORE</div><h1>Knowledge for the journey.<br /><span>Gear for what lies ahead.</span></h1><p>A considered collection of practical guides, outdoor essentials and safety products—created and selected to help people prepare with greater confidence.</p><div class="hero-actions"><a class="button" href="#departments">Explore departments ↓</a><a class="button button-outline" href="/insights/">Read our insights ↗</a></div><div class="launch-note"><span aria-hidden="true">✦</span> Digital products will be the first collection. Secure checkout is being prepared.</div></div></div></section>
+  <main class="wrap">
+    <section id="departments"><div class="section-head"><div><div class="eyebrow">Explore the store</div><h2>Built around real-world readiness.</h2></div><p>We are developing the store in stages. Digital resources will arrive first, followed by carefully selected physical products from Defense Sutra and trusted third-party brands.</p></div>
+      <div class="departments">
+        {departments.map((department) => <article class:list={["department", department.tone]}><span class="number">{department.number}</span><h3>{department.title}</h3><p>{department.description}</p><div class="department-foot"><span>{department.status}</span><span class="status">{department.tone ? "Coming first" : "Planned"}</span></div></article>)}
+      </div>
+    </section>
+    <section class="catalogue" aria-labelledby="catalogue-title">
+      <div class="section-head"><div><div class="eyebrow">Available products</div><h2 id="catalogue-title">Explore the collection.</h2></div><p>Only approved, published products appear here. Product listings will become available as the catalogue is populated.</p></div>
+      <div class="catalogue-tools"><input id="product-search" type="search" placeholder="Search products…" aria-label="Search products" /><select id="category-filter" aria-label="Filter by category"><option value="">All departments</option></select></div>
+      <div id="product-grid" class="product-grid"><div class="catalogue-state">The live product catalogue will appear here when the Store API is connected.</div></div>
+    </section>
+    <section class="promise" aria-label="Our store principles"><div class="promise-item"><strong>Useful by design</strong><span>Practical resources and products selected for clear, real-world use.</span></div><div class="promise-item"><strong>Clear product information</strong><span>Transparent descriptions, specifications, pricing and delivery terms.</span></div><div class="promise-item"><strong>Responsible commerce</strong><span>Verified payment flows and appropriate checks for safety-critical products.</span></div></section>
+  </main>
+  <script>
+    const apiBase = document.body.dataset.apiBase || "";
+    const grid = document.getElementById("product-grid");
+    const categoryFilter = document.getElementById("category-filter");
+    const searchInput = document.getElementById("product-search");
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const formatPrice = (paise) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(Number(paise || 0) / 100);
+    async function loadCatalogue() {
+      if (!apiBase) {
+        grid.innerHTML = '<div class="catalogue-state">The product catalogue is being prepared. Please check back soon.</div>';
+        return;
+      }
+      try {
+        const [categoryResponse, productResponse] = await Promise.all([
+          fetch(apiBase.replace(/\/$/, "") + "/api/v1/store/categories"),
+          fetch(apiBase.replace(/\/$/, "") + "/api/v1/store/products?limit=48")
+        ]);
+        if (!categoryResponse.ok || !productResponse.ok) throw new Error("The catalogue is temporarily unavailable.");
+        const categories = (await categoryResponse.json()).data || [];
+        const products = (await productResponse.json()).data || [];
+        categoryFilter.innerHTML = '<option value="">All departments</option>' + categories.map(c => '<option value="' + escapeHtml(c.slug) + '">' + escapeHtml(c.name) + '</option>').join("");
+        const render = () => {
+          const term = searchInput.value.trim().toLowerCase();
+          const category = categoryFilter.value;
+          const visible = products.filter(p => (!category || p.category_slug === category) && (!term || (p.title + " " + p.short_description).toLowerCase().includes(term)));
+          if (!visible.length) {
+            grid.innerHTML = '<div class="catalogue-state">No published products match this search yet.</div>';
+            return;
+          }
+          grid.innerHTML = visible.map(p => '<article class="product-card"><div class="product-image">' + (p.primary_image ? '<img src="' + escapeHtml(p.primary_image) + '" alt="' + escapeHtml(p.title) + '" loading="lazy" />' : '<span>DEFENSE SUTRA</span>') + '</div><div class="product-copy"><span class="product-category">' + escapeHtml(p.category_name) + '</span><h3>' + escapeHtml(p.title) + '</h3><p>' + escapeHtml(p.short_description) + '</p><div class="product-price">' + formatPrice(p.starting_price_minor) + '</div></div></article>').join("");
+        };
+        categoryFilter.addEventListener("change", render);
+        searchInput.addEventListener("input", render);
+        render();
+      } catch (error) {
+        grid.innerHTML = '<div class="catalogue-state">' + escapeHtml(error.message || "The catalogue is temporarily unavailable.") + '</div>';
+      }
+    }
+    loadCatalogue();
+  </script>
+  <footer><div class="wrap"><strong>DEFENSE SUTRA</strong><span>Inform · Educate · Equip</span><span>© {new Date().getFullYear()} Defense Sutra</span></div></footer>
+</body>
+</html>
