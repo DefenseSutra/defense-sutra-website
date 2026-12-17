@@ -90,6 +90,13 @@ export async function handleRazorpay(request: Request, env: RazorpayEnv, pathnam
           JOIN store_digital_assets a ON a.id = snap.digital_asset_id AND a.product_id = oi.product_id
           WHERE o.id = ? AND o.payment_status = 'paid' AND o.order_status = 'confirmed'
         `).bind(payment.order_id),
+        env.DB.prepare(`
+          UPDATE store_orders SET fulfilment_status = 'fulfilled', updated_at = CURRENT_TIMESTAMP
+          WHERE id = ? AND payment_status = 'paid'
+            AND (SELECT COUNT(*) FROM store_order_items oi WHERE oi.order_id = store_orders.id AND oi.product_type_snapshot = 'digital') =
+                (SELECT COUNT(*) FROM store_entitlements en JOIN store_order_items oi ON oi.id = en.order_item_id
+                 WHERE oi.order_id = store_orders.id AND oi.product_type_snapshot = 'digital' AND en.status = 'active')
+        `).bind(payment.order_id),
         env.DB.prepare(
           "UPDATE store_payment_webhook_events SET processing_status = 'processed', processed_at = CURRENT_TIMESTAMP WHERE provider = 'razorpay' AND provider_event_id = ?"
         ).bind(eventId),
