@@ -12,9 +12,10 @@ on:
       - "astro.config.mjs"
       - ".github/workflows/store-foundation-check.yml"
   push:
-    branches: [feature/store-foundation]
+    branches: [feature/store-foundation-current]
     paths:
       - "src/**"
+      - "functions/**"
       - "apps/store-api/**"
       - "docs/STORE_IMPLEMENTATION_PLAN.md"
       - "package.json"
