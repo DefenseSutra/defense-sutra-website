@@ -340,3 +340,12 @@ The initial commercial launch is **digital products only**, focused on students 
 6. Implement private R2 asset delivery and transactional email after verified payment.
 7. Build product preview and store UI, then run automated unit/API/integration/end-to-end tests.
 8. Keep all work on the feature branch and draft PR. Do not merge, deploy production, or enable public payment checkout without explicit owner approval and completed launch certification.
+
+
+## 17. Digital book schema validation — 17 December 2026
+
+- The digital book migration was executed against a local SQLite test database with the prerequisite commerce tables represented. The DDL executed successfully.
+- The schema was tightened before deployment: bundle campaign references now use a foreign key, and reader-benefit records enforce one rolling benefit record per normalized purchase email. The benefit record is extended on later qualifying purchases rather than creating duplicate rows.
+- A follow-up SQLite constraint check passed for the campaign reference and unique reader-benefit email rule.
+- This is local schema validation only. Migration 0003 has **not** been applied to Cloudflare D1; no production or staging database has been changed.
+- GitHub Actions for the latest schema-refinement commit are still running. Do not treat the commit as CI-approved until the workflow completes successfully.
