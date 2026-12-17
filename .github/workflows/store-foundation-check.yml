@@ -39,6 +39,55 @@ jobs:
       - name: Build website
         run: npm run build
 
+  migration-sqlite:
+    name: Validate D1 migrations on SQLite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply all migrations to a clean SQLite database
+        run: |
+          python3 - <<'PY'
+          import sqlite3
+          from pathlib import Path
+
+          db = sqlite3.connect(":memory:")
+          db.execute("PRAGMA foreign_keys = ON")
+          migration_dir = Path("apps/store-api/migrations")
+          migrations = sorted(migration_dir.glob("*.sql"))
+          expected = [
+              "0001_catalogue.sql",
+              "0002_commerce_core.sql",
+              "0003_digital_books_and_reader_benefits.sql",
+              "0004_book_order_snapshots.sql",
+          ]
+          actual = [path.name for path in migrations]
+          if actual != expected:
+              raise SystemExit(f"Unexpected migration sequence: {actual}")
+          for migration in migrations:
+              print(f"Applying {migration.name}")
+              db.executescript(migration.read_text(encoding="utf-8"))
+          violations = db.execute("PRAGMA foreign_key_check").fetchall()
+          if violations:
+              raise SystemExit(f"Foreign-key violations: {violations}")
+          required = {
+              "store_books",
+              "store_book_editions",
+              "store_bundles",
+              "store_reader_benefits",
+              "store_book_order_snapshots",
+              "store_book_order_snapshot_items",
+          }
+          present = {
+              row[0] for row in db.execute(
+                  "SELECT name FROM sqlite_master WHERE type = 'table'"
+              )
+          }
+          missing = sorted(required - present)
+          if missing:
+              raise SystemExit(f"Missing expected tables: {missing}")
+          print(f"Validated {len(migrations)} migrations and {len(required)} required tables.")
+          PY
+
   worker-bundle:
     name: Validate Store API Worker bundle
     runs-on: ubuntu-latest
