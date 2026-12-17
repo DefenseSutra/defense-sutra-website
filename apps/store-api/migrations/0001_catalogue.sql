@@ -2,8 +2,6 @@
 -- Prices are stored as integer minor units (paise for INR).
 -- Never store private digital file URLs in this public catalogue schema.
 
-PRAGMA foreign_keys = ON;
-
 CREATE TABLE IF NOT EXISTS store_categories (
   id TEXT PRIMARY KEY,
   slug TEXT NOT NULL UNIQUE,
