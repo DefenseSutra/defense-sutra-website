@@ -100,7 +100,7 @@ document.getElementById("upgrade-button").addEventListener("click",()=>{
 document.getElementById("create-order").addEventListener("click",async()=>{
  const email=document.getElementById("purchase-email").value.trim();
  const result=document.getElementById("order-result"),button=document.getElementById("create-order"),cart=readCart();
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){result.textContent="Enter a valid email address.";return;}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){result.textContent="Enter a valid email address.";return;}
  if(!cart.length){result.textContent="Add at least one book before creating an order.";return;}
  button.disabled=true;result.textContent="Revalidating your price and creating a pending order…";
  try{
