@@ -13,8 +13,8 @@ function response(data: unknown, status = 200): Response {
 }
 
 function safeFileName(value: string): string | null {
-  const normalized = value.normalize("NFKC").replace(/[\\/\\\\]/g, "-").replace(/[^a-zA-Z0-9._ -]/g, "").trim();
-  if (!normalized || normalized.length > 160 || !/\\.pdf$/i.test(normalized)) return null;
+  const normalized = value.normalize("NFKC").replace(/[^a-zA-Z0-9._ -]/g, "").trim();
+  if (!normalized || normalized.length > 160 || !normalized.toLowerCase().endsWith(".pdf")) return null;
   return normalized;
 }
 
@@ -24,7 +24,7 @@ export async function handleDigitalAssets(
   pathname: string,
   adminEmail: string,
 ): Promise<Response | null> {
-  const match = pathname.match(/^\\/api\\/v1\\/admin\\/products\\/([0-9a-f-]{36})\\/assets$/i);
+  const match = pathname.match(/^\/api\/v1\/admin\/products\/([0-9a-f-]{36})\/assets$/i);
   if (!match) return null;
 
   const productId = match[1];
@@ -62,7 +62,11 @@ export async function handleDigitalAssets(
     return response({ error: "Only PDF files are accepted in this upload workflow." }, 415);
   }
 
-  const fileName = safeFileName(decodeURIComponent(request.headers.get("x-file-name") ?? "study-edition.pdf"));
+  let suppliedName = request.headers.get("x-file-name") ?? "study-edition.pdf";
+  try { suppliedName = decodeURIComponent(suppliedName); } catch {
+    return response({ error: "The PDF filename is malformed." }, 400);
+  }
+  const fileName = safeFileName(suppliedName);
   if (!fileName) return response({ error: "Provide a valid PDF filename using the X-File-Name header." }, 400);
 
   const bytes = new Uint8Array(await request.arrayBuffer());
@@ -72,7 +76,7 @@ export async function handleDigitalAssets(
   if (signature !== "%PDF-") return response({ error: "The file does not have a valid PDF signature." }, 415);
 
   const assetId = crypto.randomUUID();
-  const objectKey = `digital-products/${productId}/${assetId}.pdf`;
+  const objectKey = \`digital-products/\${productId}/\${assetId}.pdf\`;
   const versionLabel = new Date().toISOString().replace(/[:.]/g, "-");
 
   try {
