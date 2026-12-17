@@ -2,6 +2,7 @@ import { handleBookCommerce } from "./book-commerce";
 import { handleBookOrders } from "./book-orders";
 import { handleDigitalAssets } from "./digital-assets";
 import { handleDigitalDownloads } from "./digital-downloads";
+import { handleRazorpay } from "./razorpay";
 
 export interface Env {
   DB: D1Database;
@@ -10,6 +11,9 @@ export interface Env {
   ACCESS_TEAM_DOMAIN: string;
   ACCESS_AUD: string;
   ADMIN_EMAILS: string;
+  RAZORPAY_KEY_ID?: string;
+  RAZORPAY_KEY_SECRET?: string;
+  RAZORPAY_WEBHOOK_SECRET?: string;
 }
 
 type ProductInput = {
@@ -178,6 +182,19 @@ export default {
 
     if (url.pathname === "/health" && request.method === "GET") {
       return json({ status: "ok", service: "defense-sutra-store-api" }, 200, origin);
+    }
+
+    const razorpayResponse = await handleRazorpay(request, env, url.pathname);
+    if (razorpayResponse) {
+      const headers = new Headers(razorpayResponse.headers);
+      if (origin) {
+        headers.set("access-control-allow-origin", origin);
+        headers.set("access-control-allow-methods", "POST, OPTIONS");
+        headers.set("access-control-allow-headers", "authorization, content-type, x-razorpay-signature, x-razorpay-event-id");
+        headers.set("access-control-allow-credentials", "true");
+        headers.set("vary", "Origin");
+      }
+      return new Response(razorpayResponse.body, { status: razorpayResponse.status, headers });
     }
 
     const digitalDownloadResponse = await handleDigitalDownloads(request, env, url.pathname);
