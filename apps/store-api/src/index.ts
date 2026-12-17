@@ -1,4 +1,5 @@
 import { handleBookCommerce } from "./book-commerce";
+import { handleBookOrders } from "./book-orders";
 
 export interface Env {
   DB: D1Database;
@@ -175,6 +176,19 @@ export default {
 
     if (url.pathname === "/health" && request.method === "GET") {
       return json({ status: "ok", service: "defense-sutra-store-api" }, 200, origin);
+    }
+
+    const bookOrderResponse = await handleBookOrders(request, env, url.pathname);
+    if (bookOrderResponse) {
+      const headers = new Headers(bookOrderResponse.headers);
+      if (origin) {
+        headers.set("access-control-allow-origin", origin);
+        headers.set("access-control-allow-methods", "GET, POST, PUT, OPTIONS");
+        headers.set("access-control-allow-headers", "content-type");
+        headers.set("access-control-allow-credentials", "true");
+        headers.set("vary", "Origin");
+      }
+      return new Response(bookOrderResponse.body, { status: bookOrderResponse.status, headers });
     }
 
     const bookCommerceResponse = await handleBookCommerce(request, env.DB, url.pathname);
