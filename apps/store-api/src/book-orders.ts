@@ -78,7 +78,7 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
         return json({ error: "The selected catalogue bundle is no longer available." }, 409);
       }
       const members = await env.DB.prepare(
-        "SELECT b.id AS book_id, b.title, b.publication_version, e.id AS edition_id, e.product_id, e.digital_asset_id, e.edition_version, v.price_minor FROM store_bundle_books bb JOIN store_books b ON b.id = bb.book_id AND b.status = 'published' JOIN store_book_editions e ON e.book_id = b.id AND e.language_code = ? AND e.status = 'published' JOIN store_products p ON p.id = e.product_id AND p.status = 'published' AND p.product_type = 'digital' JOIN store_product_variants v ON v.product_id = p.id AND v.is_active = 1 WHERE bb.bundle_id = ? ORDER BY bb.sort_order, b.title"
+        "SELECT b.id AS book_id, b.title, b.publication_version, e.id AS edition_id, e.product_id, e.digital_asset_id, e.edition_version, v.price_minor FROM store_bundle_books bb JOIN store_books b ON b.id = bb.book_id AND b.status = 'published' JOIN store_book_editions e ON e.book_id = b.id AND e.language_code = ? AND e.status = 'published' JOIN store_products p ON p.id = e.product_id AND p.status = 'published' AND p.product_type = 'digital' JOIN store_digital_assets a ON a.id = e.digital_asset_id AND a.product_id = p.id AND a.is_active = 1 JOIN store_product_variants v ON v.product_id = p.id AND v.is_active = 1 AND v.currency = 'INR' AND v.price_minor = 9900 WHERE bb.bundle_id = ? ORDER BY bb.sort_order, b.title"
       ).bind(languageCode, String(body.bundleId)).all();
       lines = (members.results ?? []) as Array<Record<string, unknown>>;
       if (!lines.length || lines.length !== Number(quote.bookCount)) return json({ error: "The bundle contents changed. Refresh and request a new quote." }, 409);
@@ -86,7 +86,7 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
       if (!Array.isArray(quote.lines) || quote.lines.length < 1) return json({ error: "The individual book quote is incomplete." }, 500);
       for (const quoted of quote.lines as Array<Record<string, unknown>>) {
         const row = await env.DB.prepare(
-          "SELECT b.id AS book_id, b.title, b.publication_version, e.id AS edition_id, e.product_id, e.digital_asset_id, e.edition_version, e.language_code, v.id AS variant_id, v.price_minor, v.currency FROM store_book_editions e JOIN store_books b ON b.id = e.book_id JOIN store_products p ON p.id = e.product_id JOIN store_product_variants v ON v.product_id = p.id AND v.is_active = 1 WHERE e.id = ? AND b.status = 'published' AND e.status = 'published' AND p.status = 'published' AND p.product_type = 'digital'"
+          "SELECT b.id AS book_id, b.title, b.publication_version, e.id AS edition_id, e.product_id, e.digital_asset_id, e.edition_version, e.language_code, v.id AS variant_id, v.price_minor, v.currency FROM store_book_editions e JOIN store_books b ON b.id = e.book_id JOIN store_products p ON p.id = e.product_id JOIN store_digital_assets a ON a.id = e.digital_asset_id AND a.product_id = p.id AND a.is_active = 1 JOIN store_product_variants v ON v.product_id = p.id AND v.is_active = 1 WHERE e.id = ? AND b.status = 'published' AND e.status = 'published' AND p.status = 'published' AND p.product_type = 'digital'"
         ).bind(String(quoted.editionId)).first<Record<string, unknown>>();
         if (!row || Number(row.price_minor) !== 9900 || row.currency !== "INR") return json({ error: "A selected book edition changed. Refresh your cart." }, 409);
         lines.push({ ...row, quantity: Number(quoted.quantity), unit_price_minor: 9900, line_total_minor: 9900 * Number(quoted.quantity) });
@@ -133,7 +133,7 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
         String(line.edition_version), unitPrice, quantity, lineDiscount, lineTotal));
       if (!isBundle) {
         statements.push(env.DB.prepare(
-          "INSERT INTO store_order_items (id, order_id, product_id, variant_id, product_title_snapshot, variant_title_snapshot, sku_snapshot, product_type_snapshot, brand_owner_snapshot, unit_price_minor, quantity, line_discount_minor, line_total_minor) SELECT ?, ?, p.id, v.id, p.title, v.title, v.sku, 'digital', p.brand_owner, ?, ?, ?, ? FROM store_products p JOIN store_product_variants v ON v.product_id = p.id WHERE p.id = ? AND v.is_active = 1 ORDER BY v.created_at LIMIT 1"
+          "INSERT INTO store_order_items (id, order_id, product_id, variant_id, product_title_snapshot, variant_title_snapshot, sku_snapshot, product_type_snapshot, brand_owner_snapshot, unit_price_minor, quantity, line_discount_minor, line_total_minor) SELECT ?, ?, p.id, v.id, p.title, v.title, v.sku, 'digital', p.brand_owner, ?, ?, ?, ? FROM store_products p JOIN store_product_variants v ON v.product_id = p.id WHERE p.id = ? AND v.is_active = 1 ORDER BY v.created_at ASC, v.id ASC LIMIT 1"
         ).bind(crypto.randomUUID(), orderId, unitPrice, quantity,
           couponId && Number(quote.discountedBookCount) === 1 && lines.indexOf(line) === 0 ? discountMinor : 0,
           lineTotal,
