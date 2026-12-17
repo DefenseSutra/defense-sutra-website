@@ -54,10 +54,11 @@ content:
             - Practical guide
             - Opinion
       - name: status
-        label: Publishing status
+        label: Publish / Unpublish
         type: select
         required: true
         default: Draft
+        description: "Choose Published to make this article public. Choose Draft to unpublish it. Review keeps it in editorial review."
         options:
           values: [Draft, Review, Published]
       - name: published
