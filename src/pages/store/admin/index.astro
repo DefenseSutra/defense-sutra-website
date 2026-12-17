@@ -1,0 +1,221 @@
+---
+
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Defense Sutra Store administration." />
+  <title>Store Admin | Defense Sutra</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#15243a;background:#f4f6f9;--navy:#10233d;--blue:#245b9b;--muted:#68778a;--line:#dfe6ee;--gold:#d7ae55}
+    *{box-sizing:border-box}body{margin:0}.shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+    header{background:#fff;border-bottom:1px solid var(--line)}.top{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:13px;font-weight:850;letter-spacing:.12em;color:var(--navy)}.top a{color:var(--blue);font-size:12px;font-weight:700}
+    main{padding:38px 0 70px}.eyebrow{color:#94733a;font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}h1{margin:9px 0 8px;font-size:32px;letter-spacing:-.04em;color:var(--navy)}.intro{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+    .notice{margin:22px 0;padding:14px 16px;border:1px solid #e8d7b5;border-radius:7px;background:#fffaf0;color:#755a2c;font-size:12px;line-height:1.7}.notice.error{border-color:#f1caca;background:#fff4f4;color:#9b3333}.notice.success{border-color:#c8e4d3;background:#f2fbf5;color:#276443}
+    .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);gap:20px;align-items:start;margin-top:22px}.panel{padding:22px;border:1px solid var(--line);border-radius:9px;background:#fff;box-shadow:0 5px 18px #14223808}.panel h2{margin:0 0 18px;font-size:17px;color:var(--navy)}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.toolbar small{color:var(--muted);font-size:11px}
+    .product-list{display:grid;gap:9px}.product{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:6px}.product strong{display:block;color:var(--navy);font-size:12px}.product small{display:block;margin-top:5px;color:var(--muted);font-size:10px}.product-actions{display:flex;align-items:center;gap:8px}.pill{padding:5px 7px;border-radius:4px;background:#edf2f8;color:#53677f;font-size:9px;font-weight:800;text-transform:uppercase}
+    label{display:block;margin:0 0 6px;color:#42536a;font-size:11px;font-weight:750}input,select,textarea{width:100%;min-height:40px;padding:10px 11px;border:1px solid #ccd6e2;border-radius:5px;background:#fff;color:#18283d;font:inherit;font-size:12px}textarea{min-height:92px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #8bb2de;outline-offset:1px}.field{margin-bottom:13px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;align-items:center;gap:10px;margin-top:17px;flex-wrap:wrap}
+    button{min-height:39px;padding:10px 15px;border:1px solid var(--blue);border-radius:5px;background:var(--blue);color:#fff;font-size:11px;font-weight:800;cursor:pointer}button.secondary{background:#fff;color:var(--navy);border-color:#cbd5e1}button:disabled{opacity:.55;cursor:not-allowed}.empty{padding:22px;border:1px dashed #cbd5e1;border-radius:6px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}.small-note{margin:12px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.panel{min-width:0}}@media(max-width:520px){.shell{width:calc(100% - 28px)}main{padding-top:28px}.panel{padding:16px}.grid2{grid-template-columns:1fr}.product{align-items:flex-start;flex-direction:column}.product-actions{width:100%;justify-content:flex-end}}
+  </style>
+</head>
+<body>
+  <header><div class="shell top"><a class="brand" href="/">DEFENSE SUTRA · STORE ADMIN</a><a href="/store/">View storefront ↗</a></div></header>
+  <main class="shell">
+    <div class="eyebrow">Commerce workspace</div>
+    <h1>Product catalogue</h1>
+    <p class="intro">Create and maintain store listings. Products start as drafts unless you explicitly choose another status.</p>
+    <div id="notice" class="notice" role="status">Checking store administration access…</div>
+    <div class="layout">
+      <section class="panel">
+        <div class="toolbar"><h2>Products</h2><button id="refresh" class="secondary" type="button">Refresh</button></div>
+        <div id="product-list" class="product-list"><div class="empty">Connecting to the store API…</div></div>
+        <p class="small-note">Only authenticated administrators can view or edit this catalogue. Published products become visible on the public storefront.</p>
+      </section>
+      <section class="panel">
+        <h2 id="form-title">Add a product</h2>
+        <form id="product-form">
+          <input type="hidden" id="product-id" />
+          <div class="field"><label for="title">Product title *</label><input id="title" maxlength="160" required placeholder="e.g. Trekking safety checklist" /></div>
+          <div class="grid2">
+            <div class="field"><label for="slug">URL slug *</label><input id="slug" maxlength="100" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="trekking-safety-checklist" /></div>
+            <div class="field"><label for="category">Category *</label><select id="category" required><option value="">Loading categories…</option></select></div>
+          </div>
+          <div class="field"><label for="short-description">Short description</label><input id="short-description" maxlength="320" placeholder="A concise product summary" /></div>
+          <div class="field"><label for="description">Full description (Markdown supported)</label><textarea id="description" maxlength="20000" placeholder="Product details, what is included, intended use…"></textarea></div>
+          <div class="grid2">
+            <div class="field"><label for="product-type">Product format *</label><select id="product-type"><option value="digital">Digital</option><option value="physical">Physical</option></select></div>
+            <div class="field"><label for="brand-owner">Brand ownership *</label><select id="brand-owner"><option value="defense_sutra">Defense Sutra</option><option value="third_party">Third-party</option></select></div>
+          </div>
+          <div class="field"><label for="brand-name">Brand name *</label><input id="brand-name" required maxlength="120" value="Defense Sutra" /></div>
+          <div class="grid2">
+            <div class="field"><label for="price">Selling price (₹) *</label><input id="price" type="number" min="0" max="10000000" step="0.01" required placeholder="299.00" /></div>
+            <div class="field"><label for="compare-price">Compare-at price (₹)</label><input id="compare-price" type="number" min="0" max="10000000" step="0.01" placeholder="399.00" /></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="sku">SKU *</label><input id="sku" required maxlength="80" placeholder="DS-DIG-001" /></div>
+            <div class="field"><label for="variant-title">Variant name</label><input id="variant-title" maxlength="100" value="Default" /></div>
+          </div>
+          <div class="field" id="weight-field" hidden><label for="weight">Shipping weight (grams)</label><input id="weight" type="number" min="0" max="1000000" step="1" /></div>
+          <div class="field"><label for="status">Publication status</label><select id="status"><option value="draft">Draft</option><option value="review">Needs review</option><option value="published">Published</option><option value="archived">Archived</option></select></div>
+          <div class="actions"><button id="save" type="submit">Save product</button><button id="reset" class="secondary" type="button">Clear form</button></div>
+          <p class="small-note">Prices are stored as integer paise. This first catalogue milestone does not upload product images or digital files yet; secure asset management is the next step.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script>
+    const API = "/api/store";
+    const $ = (id) => document.getElementById(id);
+    const notice = $("notice");
+    const form = $("product-form");
+    const list = $("product-list");
+    let categories = [];
+
+    function message(text, type = "") {
+      notice.textContent = text;
+      notice.className = "notice" + (type ? " " + type : "");
+    }
+    function money(paise) {
+      return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(Number(paise || 0) / 100);
+    }
+    async function api(path, options = {}) {
+      
+      const response = await fetch(API + path, {
+        ...options,
+        credentials: "include",
+        headers: { "content-type": "application/json", ...(options.headers || {}) }
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || (response.status === 401 ? "Sign in with an approved administrator account through Cloudflare Access." : "Store API request failed."));
+      return payload;
+    }
+    async function loadCategories() {
+      const result = await api("/categories");
+      categories = result.data || [];
+      $("category").innerHTML = '<option value="">Choose a category</option>' + categories.map(c => '<option value="' + c.id + '">' + c.name + '</option>').join("");
+    }
+    async function loadProducts() {
+      list.innerHTML = '<div class="empty">Loading products…</div>';
+      const result = await api("/admin/products");
+      const products = result.data || [];
+      if (!products.length) {
+        list.innerHTML = '<div class="empty">No products yet. Create your first listing using the form.</div>';
+        return;
+      }
+      list.innerHTML = products.map(p => '<article class="product"><div><strong>' + escapeHtml(p.title) + '</strong><small>' + escapeHtml(p.category_name || "") + ' · ' + money(p.price_minor) + ' · ' + escapeHtml(p.sku || "") + '</small></div><div class="product-actions"><span class="pill">' + escapeHtml(p.status) + '</span><button type="button" class="secondary" data-edit="' + p.id + '">Edit</button></div></article>').join("");
+      list.querySelectorAll("[data-edit]").forEach(button => button.addEventListener("click", () => editProduct(button.dataset.edit)));
+    }
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+    }
+    function resetForm() {
+      form.reset();
+      $("product-id").value = "";
+      $("brand-name").value = "Defense Sutra";
+      $("variant-title").value = "Default";
+      $("status").value = "draft";
+      $("form-title").textContent = "Add a product";
+      $("save").textContent = "Save product";
+      $("weight-field").hidden = $("product-type").value !== "physical";
+    }
+    async function editProduct(id) {
+      try {
+        const result = await api("/admin/products/" + id);
+        const p = result.data;
+        const v = p.variant || {};
+        $("product-id").value = p.id;
+        $("title").value = p.title;
+        $("slug").value = p.slug;
+        $("category").value = p.category_id;
+        $("short-description").value = p.short_description || "";
+        $("description").value = p.description_markdown || "";
+        $("product-type").value = p.product_type;
+        $("brand-owner").value = p.brand_owner;
+        $("brand-name").value = p.brand_name;
+        $("price").value = (Number(v.price_minor || 0) / 100).toFixed(2);
+        $("compare-price").value = v.compare_at_price_minor == null ? "" : (Number(v.compare_at_price_minor) / 100).toFixed(2);
+        $("sku").value = v.sku || "";
+        $("variant-title").value = v.title || "Default";
+        $("weight").value = v.weight_grams ?? "";
+        $("status").value = p.status;
+        $("weight-field").hidden = p.product_type !== "physical";
+        $("form-title").textContent = "Edit product";
+        $("save").textContent = "Update product";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (error) {
+        message(error.message, "error");
+      }
+    }
+    $("product-type").addEventListener("change", () => {
+      $("weight-field").hidden = $("product-type").value !== "physical";
+    });
+    $("title").addEventListener("input", () => {
+      if (!$("product-id").value) $("slug").value = $("title").value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    });
+    $("reset").addEventListener("click", resetForm);
+    $("refresh").addEventListener("click", async () => {
+      try { await loadProducts(); message("Product catalogue refreshed.", "success"); }
+      catch (error) { message(error.message, "error"); }
+    });
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const price = Math.round(Number($("price").value) * 100);
+      const compare = $("compare-price").value === "" ? null : Math.round(Number($("compare-price").value) * 100);
+      const payload = {
+        categoryId: $("category").value,
+        slug: $("slug").value.trim(),
+        title: $("title").value.trim(),
+        shortDescription: $("short-description").value.trim(),
+        descriptionMarkdown: $("description").value,
+        productType: $("product-type").value,
+        brandOwner: $("brand-owner").value,
+        brandName: $("brand-name").value.trim(),
+        status: $("status").value,
+        pricePaise: price,
+        compareAtPricePaise: compare,
+        sku: $("sku").value.trim(),
+        variantTitle: $("variant-title").value.trim() || "Default",
+        weightGrams: $("weight").value === "" ? null : Number($("weight").value)
+      };
+      if (!Number.isSafeInteger(price) || price < 0 || (compare !== null && (!Number.isSafeInteger(compare) || compare < 0))) {
+        message("Enter a valid product price.", "error"); return;
+      }
+      $("save").disabled = true;
+      try {
+        const id = $("product-id").value;
+        const result = await api(id ? "/admin/products/" + id : "/admin/products", {
+          method: id ? "PUT" : "POST",
+          body: JSON.stringify(payload)
+        });
+        resetForm();
+        await loadProducts();
+        message("Saved: " + (result.data?.title || "product") + ". It is currently " + (result.data?.status || "saved") + ".", "success");
+      } catch (error) {
+        message(error.message, "error");
+      } finally {
+        $("save").disabled = false;
+      }
+    });
+    (async () => {
+      if (!API) {
+        message("Admin UI is in place, but PUBLIC_STORE_API_BASE and Cloudflare Access are not configured yet.", "error");
+        list.innerHTML = '<div class="empty">Waiting for the Store API deployment and Access configuration.</div>';
+        return;
+      }
+      try {
+        await loadCategories();
+        await loadProducts();
+        message("Authenticated store administration is connected.", "success");
+      } catch (error) {
+        message(error.message, "error");
+        list.innerHTML = '<div class="empty">The catalogue could not be loaded. Confirm the Cloudflare Access login, API origin and D1 configuration.</div>';
+      }
+    })();
+  </script>
+</body>
+</html>

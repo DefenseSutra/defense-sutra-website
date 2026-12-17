@@ -1,0 +1,71 @@
+---
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<meta name="description" content="Explore Defense Sutra digital books for NDA, CDS, AFCAT and defence-exam preparation.">
+<meta name="theme-color" content="#10233d">
+<title>Defense Sutra Books | Learn with clarity</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#142238;background:#fff;--navy:#10233d;--blue:#245b9b;--muted:#66758a;--line:#e3e9f0;--pale:#f3f6fa;--gold:#d7ae55}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--navy)}.navlinks{display:flex;gap:22px;font-size:12px;color:#536278}.navlinks a:hover{color:var(--blue)}
+.hero{background:linear-gradient(115deg,#f3f6fa,#fff 58%,#edf3f8);border-bottom:1px solid var(--line)}.hero-inner{padding:76px 0 68px;max-width:760px}.eyebrow{color:#927039;font-size:10px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}.hero h1{margin:15px 0;color:var(--navy);font-size:clamp(38px,5.5vw,62px);line-height:1.05;letter-spacing:-.05em}.hero h1 span{color:var(--blue)}.hero p{max-width:650px;color:var(--muted);font-size:15px;line-height:1.85}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.button{display:inline-flex;padding:13px 18px;border-radius:5px;background:var(--blue);color:white;font-size:12px;font-weight:800}.button.secondary{background:white;border:1px solid var(--line);color:var(--navy)}
+main{padding:58px 0 85px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}.section-head h2{margin:8px 0 0;font-size:clamp(25px,3vw,34px);color:var(--navy);letter-spacing:-.04em}.section-head p{max-width:430px;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.toolbar{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}.toolbar input,.toolbar select{min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:5px;background:white;font:inherit;font-size:12px}.toolbar input{flex:1 1 240px}.book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.book-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:white}.cover{display:grid;place-items:center;min-height:178px;padding:22px;background:linear-gradient(145deg,#10233d,#28547c);color:#f3d99d;text-align:center}.cover small{font-size:9px;letter-spacing:.2em;font-weight:850}.cover strong{display:block;margin-top:14px;max-width:230px;font-size:21px;line-height:1.2}.book-copy{padding:18px;display:flex;flex-direction:column;flex:1}.book-copy h3{margin:0 0 8px;color:var(--navy);font-size:17px}.book-copy p{min-height:54px;margin:0;color:var(--muted);font-size:11px;line-height:1.7}.edition-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.edition-row label{font-size:10px;font-weight:800;color:#536278}.edition-row select{padding:8px;border:1px solid var(--line);border-radius:4px;background:white;font:inherit;font-size:11px}.book-price{margin-top:12px;color:var(--navy);font-size:18px;font-weight:900}.add{margin-top:12px;width:100%;padding:12px;border:0;border-radius:5px;background:var(--blue);color:white;font:inherit;font-size:11px;font-weight:850;cursor:pointer}.add:disabled{opacity:.6}.empty{grid-column:1/-1;padding:24px;border:1px dashed var(--line);border-radius:7px;color:var(--muted);font-size:12px;line-height:1.7}.bundle{margin-top:52px;padding:28px;border:1px solid #d8e1eb;border-radius:9px;background:var(--pale);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.bundle h2{margin:8px 0;color:var(--navy);font-size:24px}.bundle p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}.bundle-price{font-size:28px;font-weight:900;color:var(--navy);text-align:right}.bundle-price small{display:block;font-size:10px;font-weight:600;color:var(--muted)}.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:42px}.promise div{padding:18px;border:1px solid var(--line);border-radius:7px}.promise strong{font-size:12px;color:var(--navy)}.promise span{display:block;margin-top:7px;color:var(--muted);font-size:11px;line-height:1.7}
+footer{padding:24px 0;background:#0b1728;color:#b8c5d4;font-size:11px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{display:block}.section-head p{margin-top:10px}.promise{grid-template-columns:1fr}.hero-inner{padding:56px 0}.bundle{grid-template-columns:1fr}.bundle-price{text-align:left}}
+@media(max-width:520px){.book-grid{grid-template-columns:1fr}.nav{height:auto;min-height:66px;flex-wrap:wrap;padding:12px 0}.navlinks{width:100%;justify-content:space-between;gap:10px;font-size:11px}.wrap{width:calc(100% - 32px)}main{padding-top:42px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">DEFENSE SUTRA</a><nav class="navlinks"><a href="/">Home</a><a href="/insights/">Insights</a><a href="/store/">Books</a><a href="/store/cart/">Cart <span id="cart-count">0</span></a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="hero-inner"><div class="eyebrow">DEFENSE SUTRA · DIGITAL LIBRARY</div><h1>Prepare with knowledge.<br><span>Learn with confidence.</span></h1><p>Clear, carefully structured learning resources for NDA, CDS, AFCAT and other defence-exam aspirants. Choose your preferred language and build your reading list.</p><div class="hero-actions"><a class="button" href="#books">Explore books ↓</a><a class="button secondary" href="/insights/">Read free insights ↗</a></div></div></div></section>
+<main class="wrap">
+<section id="books"><div class="section-head"><div><div class="eyebrow">The collection</div><h2>Books for your preparation.</h2></div><p>Every title is offered as a complete English or Hindi edition. Select one language for each book; a single order must use one language throughout.</p></div>
+<div class="toolbar"><input id="book-search" type="search" placeholder="Search books…" aria-label="Search books"><select id="language-filter" aria-label="Filter by language"><option value="all">All available languages</option><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
+<div id="book-grid" class="book-grid" aria-live="polite"><div class="empty">Loading the published book catalogue…</div></div>
+</section>
+<section class="bundle"><div><div class="eyebrow">Catalogue bundle · First 500 purchases</div><h2>Build your complete library.</h2><p>Get the published catalogue in one language for a one-time ₹199. The bundle campaign is limited to the first 500 successful purchases. Your cart will confirm current availability.</p></div><div class="bundle-price">₹199<small>Complete catalogue bundle</small><a class="button" style="margin-top:12px" href="/store/cart/">View bundle options ↗</a></div></section>
+<section class="promise"><div><strong>Separate language editions</strong><span>Complete English and Hindi editions, edited independently.</span></div><div><strong>Structured learning</strong><span>Clear hierarchy, summaries, references and useful diagrams.</span></div><div><strong>Reader benefit</strong><span>Qualifying purchases include one year of access to eligible new publications after verified payment.</span></div></section>
+</main>
+<footer><div class="wrap"><strong>DEFENSE SUTRA</strong><span>Inform · Educate · Equip</span><span>© {year} Defense Sutra</span></div></footer>
+<script>
+const KEY="defense-sutra-book-cart-v1";
+const readCart=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(v)?v:[]}catch{return []}};
+const saveCart=v=>localStorage.setItem(KEY,JSON.stringify(v));
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const grid=document.getElementById("book-grid"),search=document.getElementById("book-search"),filter=document.getElementById("language-filter");
+let books=[];
+function render(){
+ const term=search.value.trim().toLowerCase(),lang=filter.value;
+ const visible=books.filter(b=>(b.title+" "+b.summary).toLowerCase().includes(term)&&(lang==="all"||b.editions.some(e=>e.languageCode===lang)));
+ if(!visible.length){grid.innerHTML='<div class="empty">No published books match this search yet. New titles will appear here after editorial approval.</div>';return;}
+ grid.innerHTML=visible.map((b,i)=>{
+  const editions=b.editions.filter(e=>lang==="all"||e.languageCode===lang);
+  const options=editions.map(e=>'<option value="'+esc(e.editionId)+'">'+(e.languageCode==="hi"?"हिन्दी":"English")+'</option>').join("");
+  return '<article class="book-card"><div class="cover"><div><small>DEFENSE SUTRA · STUDY EDITION</small><strong>'+esc(b.title)+'</strong></div></div><div class="book-copy"><h3><a href="/store/book/?slug='+encodeURIComponent(b.slug)+'">'+esc(b.title)+'</a></h3><p>'+esc(b.summary||"A structured Defense Sutra learning resource.")+'</p><div class="edition-row"><label for="edition-'+i+'">EDITION</label><select id="edition-'+i+'" data-edition>'+options+'</select></div><div class="book-price">₹99</div><button class="add" type="button" data-add="'+i+'">Add to reading list</button></div></article>';
+ }).join("");
+ grid.querySelectorAll("[data-add]").forEach(button=>button.addEventListener("click",()=>{
+  const book=visible[Number(button.dataset.add)],select=button.parentElement.querySelector("[data-edition]");
+  const edition=book.editions.find(e=>e.editionId===select.value);
+  if(!edition)return;
+  const cart=readCart(),existing=cart.find(x=>x.editionId===edition.editionId);
+  if(existing)existing.quantity=Math.min(10,existing.quantity+1);
+  else cart.push({editionId:edition.editionId,bookId:book.id,slug:book.slug,title:book.title,languageCode:edition.languageCode,quantity:1});
+  saveCart(cart);updateCount();button.textContent="Added ✓";button.disabled=true;
+  setTimeout(()=>{button.textContent="Add to reading list";button.disabled=false;},1000);
+ }));
+}
+function updateCount(){document.getElementById("cart-count").textContent=readCart().reduce((n,x)=>n+Number(x.quantity||0),0);}
+async function load(){
+ try{const res=await fetch("/api/store/books");const data=await res.json();if(!res.ok)throw new Error(data.error||"Book catalogue unavailable.");books=Array.isArray(data.data)?data.data:[];if(!books.length)grid.innerHTML='<div class="empty">The digital library is being prepared. Published books will appear here soon.</div>';else render();}
+ catch(e){grid.innerHTML='<div class="empty">'+esc(e.message||"The book catalogue is temporarily unavailable.")+'</div>';}
+}
+search.addEventListener("input",render);filter.addEventListener("change",render);updateCount();load();
+</script>
+</body>
+</html>
