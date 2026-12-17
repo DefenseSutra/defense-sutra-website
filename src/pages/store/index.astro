@@ -47,7 +47,7 @@ function render(){
  grid.innerHTML=visible.map((b,i)=>{
   const editions=b.editions.filter(e=>lang==="all"||e.languageCode===lang);
   const options=editions.map(e=>'<option value="'+esc(e.editionId)+'">'+(e.languageCode==="hi"?"हिन्दी":"English")+'</option>').join("");
-  return '<article class="book-card"><div class="cover"><div><small>DEFENSE SUTRA · STUDY EDITION</small><strong>'+esc(b.title)+'</strong></div></div><div class="book-copy"><h3>'+esc(b.title)+'</h3><p>'+esc(b.summary||"A structured Defense Sutra learning resource.")+'</p><div class="edition-row"><label for="edition-'+i+'">EDITION</label><select id="edition-'+i+'" data-edition>'+options+'</select></div><div class="book-price">₹99</div><button class="add" type="button" data-add="'+i+'">Add to reading list</button></div></article>';
+  return '<article class="book-card"><div class="cover"><div><small>DEFENSE SUTRA · STUDY EDITION</small><strong>'+esc(b.title)+'</strong></div></div><div class="book-copy"><h3><a href="/store/book/?slug='+encodeURIComponent(b.slug)+'">'+esc(b.title)+'</a></h3><p>'+esc(b.summary||"A structured Defense Sutra learning resource.")+'</p><div class="edition-row"><label for="edition-'+i+'">EDITION</label><select id="edition-'+i+'" data-edition>'+options+'</select></div><div class="book-price">₹99</div><button class="add" type="button" data-add="'+i+'">Add to reading list</button></div></article>';
  }).join("");
  grid.querySelectorAll("[data-add]").forEach(button=>button.addEventListener("click",()=>{
   const book=visible[Number(button.dataset.add)],select=button.parentElement.querySelector("[data-edition]");
