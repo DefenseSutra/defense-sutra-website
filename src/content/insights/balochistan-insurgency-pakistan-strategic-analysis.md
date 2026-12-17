@@ -1,16 +1,28 @@
 ---
-title: "Balochistan Insurgency: Why Pakistan’s Long-Running Conflict Is Escalating Again"
+title: >-
+  Balochistan Insurgency: Why Pakistan’s Long-Running Conflict Is Escalating
+  Again
 slug: balochistan-insurgency-pakistan-strategic-analysis
-excerpt: "A neutral defence analysis of the December 2026 attacks, Balochistan’s historical grievances, Pakistan’s security dilemma, and the strategic interests of India, China and the United States."
+excerpt: >-
+  A neutral defence analysis of the December 2026 attacks, Balochistan’s
+  historical grievances, Pakistan’s security dilemma, and the strategic
+  interests of India, China and the United States.
 category: International Defence
 type: News analysis
 status: Draft
-published: "2026-12-17"
+published: 2026-12-17
 readTime: 14 min read
-featured: false
-intro: "The December 15 violence in Balochistan is not an isolated security incident. It sits within a decades-long conflict shaped by contested political integration, demands for provincial autonomy, resource distribution, human-rights concerns and Pakistan’s national-security priorities. This analysis separates confirmed reporting from claims and examines what the escalation could mean for Pakistan and the wider region."
+featured: true
+cover: /uploads/Rocky Mountain Convoy Overwatch.png
+intro: >-
+  The December 15 violence in Balochistan is not an isolated security incident.
+  It sits within a decades-long conflict shaped by contested political
+  integration, demands for provincial autonomy, resource distribution,
+  human-rights concerns and Pakistan’s national-security priorities. This
+  analysis separates confirmed reporting from claims and examines what the
+  escalation could mean for Pakistan and the wider region.
+sources: []
 ---
-
 ## The latest attack: what is known
 
 On **15 December 2026**, violence was reported in and around Pasni, in Gwadar district of Pakistan’s Balochistan province. The incident was widely reported internationally on 16 December.
