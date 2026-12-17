@@ -74,7 +74,7 @@ const departments = [
             grid.innerHTML = '<div class="catalogue-state">No published products match this search yet.</div>';
             return;
           }
-          grid.innerHTML = visible.map(p => '<article class="product-card"><div class="product-image">' + (p.primary_image ? '<img src="' + escapeHtml(p.primary_image) + '" alt="' + escapeHtml(p.title) + '" loading="lazy" />' : '<span>DEFENSE SUTRA</span>') + '</div><div class="product-copy"><span class="product-category">' + escapeHtml(p.category_name) + '</span><h3>' + escapeHtml(p.title) + '</h3><p>' + escapeHtml(p.short_description) + '</p><div class="product-price">' + formatPrice(p.starting_price_minor) + '</div></div></article>').join("");
+          grid.innerHTML = visible.map(p => '<a class="product-card" href="/store/product/?slug=' + encodeURIComponent(p.slug) + '"><div class="product-image">' + (p.primary_image ? '<img src="' + escapeHtml(p.primary_image) + '" alt="' + escapeHtml(p.title) + '" loading="lazy" />' : '<span>DEFENSE SUTRA</span>') + '</div><div class="product-copy"><span class="product-category">' + escapeHtml(p.category_name) + '</span><h3>' + escapeHtml(p.title) + '</h3><p>' + escapeHtml(p.short_description) + '</p><div class="product-price">' + formatPrice(p.starting_price_minor) + '</div></div></a>').join("");
         };
         categoryFilter.addEventListener("change", render);
         searchInput.addEventListener("input", render);
