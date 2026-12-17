@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2"><meta name="theme-color" content="#10233d">
+<meta name="description" content="Review your Defense Sutra Store cart and submit an order request.">
+<title>Your cart | Defense Sutra Store</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#142238;background:#fff;--navy:#10233d;--blue:#245b9b;--muted:#66758a;--line:#e3e9f0;--pale:#f3f6fa}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}.wrap{width:min(1000px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:13px;font-weight:850;letter-spacing:.12em;color:var(--navy)}.back{font-size:12px;color:var(--blue);font-weight:750}main{padding:45px 0 80px;min-height:70vh}h1{margin:0 0 8px;color:var(--navy);font-size:36px;letter-spacing:-.04em}.intro{margin:0 0 28px;color:var(--muted);font-size:13px;line-height:1.7}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}.panel{padding:22px;border:1px solid var(--line);border-radius:8px}.panel h2{margin:0 0 18px;color:var(--navy);font-size:17px}.cart-line{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.cart-line:first-child{padding-top:0}.item-title{font-size:13px;font-weight:800;color:var(--navy)}.item-meta{margin-top:5px;color:var(--muted);font-size:11px}.line-price{font-size:13px;font-weight:800;color:var(--navy);text-align:right}.qty{display:flex;align-items:center;gap:7px;margin-top:9px}.qty button,.remove{border:1px solid var(--line);border-radius:4px;background:#fff;padding:5px 9px;color:var(--navy);cursor:pointer}.remove{font-size:10px;color:#8b4a4a}.totals{display:flex;justify-content:space-between;padding-top:18px;color:var(--navy);font-size:14px;font-weight:850}.muted{color:var(--muted);font-size:11px;line-height:1.7}.field{display:grid;gap:6px;margin:12px 0}.field label{color:#536278;font-size:11px;font-weight:750}.field input{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.submit{width:100%;margin-top:14px;padding:14px;border:0;border-radius:5px;background:var(--blue);color:#fff;font:inherit;font-size:12px;font-weight:850;cursor:pointer}.submit:disabled{opacity:.55;cursor:not-allowed}.notice{margin:14px 0 0;padding:13px;border:1px solid #eadfca;border-radius:5px;background:#fffaf0;color:#735c32;font-size:11px;line-height:1.7}.state{padding:20px;border:1px dashed var(--line);border-radius:7px;color:var(--muted);font-size:12px;line-height:1.7}.success{border-color:#b9d8c2;background:#f3fbf5;color:#285c39}footer{padding:23px 0;background:#0b1728;color:#b8c5d4;font-size:11px}footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:720px){.layout{grid-template-columns:1fr}main{padding-top:32px}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">DEFENSE SUTRA</a><a class="back" href="/store/">← Continue shopping</a></div></header>
+<main class="wrap"><h1>Your cart</h1><p class="intro">Review the products you selected. Prices are revalidated by the server when you submit an order request.</p>
+<div id="order-result" class="state" hidden role="status"></div>
+<div class="layout" id="cart-layout">
+<section class="panel"><h2>Order summary</h2><div id="cart-items"></div><div class="totals"><span>Subtotal</span><span id="cart-total">₹0</span></div><p class="muted">Taxes and shipping are not calculated in this foundation release. Final charges must be confirmed before live checkout.</p></section>
+<section class="panel"><h2>Contact and delivery</h2><form id="checkout-form">
+<div class="field"><label for="customer-name">Full name</label><input id="customer-name" name="name" autocomplete="name" maxlength="120" required></div>
+<div class="field"><label for="customer-email">Email address</label><input id="customer-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+<div id="shipping-fields" hidden><h2 style="margin-top:22px">Shipping address</h2>
+<div class="field"><label for="recipient-name">Recipient name</label><input id="recipient-name" autocomplete="shipping name"></div>
+<div class="field"><label for="phone">Phone number</label><input id="phone" autocomplete="tel"></div>
+<div class="field"><label for="address-line">Address</label><input id="address-line" autocomplete="shipping street-address"></div>
+<div class="form-grid"><div class="field"><label for="locality">Area / locality</label><input id="locality"></div><div class="field"><label for="city">City</label><input id="city" autocomplete="shipping address-level2"></div><div class="field"><label for="state-region">State</label><input id="state-region" autocomplete="shipping address-level1"></div><div class="field"><label for="postal-code">PIN code</label><input id="postal-code" autocomplete="shipping postal-code" inputmode="numeric"></div></div>
+</div>
+<button class="submit" id="submit-order" type="submit">Submit test order request</button>
+<p class="notice">Important: This creates a pending order record only. No payment is collected, no order is confirmed and no shipment or download is initiated. Razorpay is not connected yet.</p>
+</form></section></div>
+</main>
+<footer><div class="wrap"><strong>DEFENSE SUTRA</strong><span>Inform · Educate · Equip</span><span>© 2026 Defense Sutra</span></div></footer>
+<script>
+const KEY="defense-sutra-cart-v1";
+const readCart=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(x)?x:[]}catch{return []}};
+const saveCart=items=>localStorage.setItem(KEY,JSON.stringify(items));
+const fmt=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(Number(n||0)/100);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const itemsEl=document.getElementById("cart-items"),totalEl=document.getElementById("cart-total"),shipping=document.getElementById("shipping-fields"),submit=document.getElementById("submit-order");
+function render(){
+ const cart=readCart(),physical=cart.some(x=>x.productType==="physical");
+ shipping.hidden=!physical;
+ ["recipient-name","phone","address-line","city","state-region","postal-code"].forEach(id=>document.getElementById(id).required=physical);
+ if(!cart.length){itemsEl.innerHTML='<div class="state">Your cart is empty. <a href="/store/">Browse the store →</a></div>';submit.disabled=true;totalEl.textContent=fmt(0);return;}
+ submit.disabled=false;
+ itemsEl.innerHTML=cart.map((x,i)=>'<div class="cart-line"><div><div class="item-title">'+esc(x.title)+'</div><div class="item-meta">'+esc(x.variantTitle||"Default")+' · '+(x.productType==="digital"?"Digital":"Physical")+'</div><div class="qty"><button type="button" data-minus="'+i+'" aria-label="Decrease quantity">−</button><span>'+x.quantity+'</span><button type="button" data-plus="'+i+'" aria-label="Increase quantity">+</button><button type="button" class="remove" data-remove="'+i+'">Remove</button></div></div><div class="line-price">'+fmt(x.priceMinor*x.quantity)+'</div></div>').join("");
+ totalEl.textContent=fmt(cart.reduce((s,x)=>s+Number(x.priceMinor||0)*x.quantity,0));
+}
+itemsEl.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const cart=readCart();
+ if(b.dataset.remove!==undefined)cart.splice(Number(b.dataset.remove),1);
+ if(b.dataset.plus!==undefined){const i=Number(b.dataset.plus);cart[i].quantity=Math.min(10,cart[i].quantity+1);}
+ if(b.dataset.minus!==undefined){const i=Number(b.dataset.minus);cart[i].quantity-=1;if(cart[i].quantity<1)cart.splice(i,1);}
+ saveCart(cart);render();
+});
+document.getElementById("checkout-form").addEventListener("submit",async e=>{
+ e.preventDefault();const cart=readCart();if(!cart.length)return;
+ const physical=cart.some(x=>x.productType==="physical");
+ const payload={name:document.getElementById("customer-name").value.trim(),email:document.getElementById("customer-email").value.trim(),items:cart.map(x=>({variantId:x.variantId,quantity:x.quantity}))};
+ if(physical)payload.shippingAddress={recipientName:document.getElementById("recipient-name").value.trim(),phone:document.getElementById("phone").value.trim(),addressLine1:document.getElementById("address-line").value.trim(),locality:document.getElementById("locality").value.trim(),city:document.getElementById("city").value.trim(),stateRegion:document.getElementById("state-region").value.trim(),postalCode:document.getElementById("postal-code").value.trim(),countryCode:"IN"};
+ submit.disabled=true;submit.textContent="Submitting…";
+ const result=document.getElementById("order-result");
+ try{
+  const response=await fetch("/api/store/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to submit order request.");
+  saveCart([]);render();document.getElementById("cart-layout").hidden=true;result.hidden=false;result.className="state success";result.innerHTML="<strong>Test order request created.</strong><br>Order reference: "+esc(data.data.orderNumber)+"<br>Server-calculated total: "+fmt(data.data.totalMinor)+"<br><br>This is a pending, unpaid order. No payment or fulfilment has occurred.";
+ }catch(err){result.hidden=false;result.className="state";result.textContent=err.message||"Unable to submit order request.";}
+ finally{submit.disabled=false;submit.textContent="Submit test order request";}
+});
+render();
+</script>
+</body>
+</html>
