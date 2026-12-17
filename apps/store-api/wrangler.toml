@@ -8,7 +8,7 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "defense-sutra-store"
-database_id = "00000000-0000-4000-8000-000000000001"
+database_id = "3726182e-26ba-40c5-becf-9b0d214e38b6"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
