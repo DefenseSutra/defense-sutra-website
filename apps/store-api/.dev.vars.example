@@ -1,0 +1,5 @@
+# Local development only. Never commit real payment credentials.
+STOREFRONT_ORIGIN=http://localhost:4321
+RAZORPAY_KEY_ID=rzp_test_replace_me
+RAZORPAY_KEY_SECRET=replace_with_local_test_secret
+RAZORPAY_WEBHOOK_SECRET=replace_with_local_webhook_secret
