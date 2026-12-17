@@ -1,5 +1,5 @@
 ---
-const apiBase = import.meta.env.PUBLIC_STORE_API_BASE ?? "";
+
 const departments = [
   { number: "01", title: "Digital products", description: "Practical guides, downloadable checklists, templates, research reports and learning resources.", status: "First release", tone: "featured" },
   { number: "02", title: "Camping & outdoor", description: "Curated essentials for camping, trekking and time spent outdoors.", status: "Coming in a later phase", tone: "" },
@@ -33,7 +33,7 @@ const departments = [
     @media(max-width:520px){.product-grid{grid-template-columns:1fr}.wrap{width:calc(100% - 32px)}.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.brand-logo{flex-basis:40px;width:40px;height:40px}.navlinks{width:100%;justify-content:space-between;gap:12px;font-size:12px}.nav>.button{padding:10px 12px;font-size:10px}.hero-inner{padding:55px 0}.hero h1{font-size:43px}main{padding:52px 0 65px}.departments{grid-template-columns:1fr}.department.featured{grid-column:auto}.department{min-height:195px}}
   </style>
 </head>
-<body data-api-base={apiBase}>
+<body>
   <header><div class="wrap nav"><a class="brand" href="/" aria-label="Defense Sutra home"><img class="brand-logo" src="/logo.svg" alt="Defense Sutra tricolour emblem" width="46" height="46" /><span>DEFENSE SUTRA</span></a><nav class="navlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/insights/">Insights</a><a href="/#videos">Videos</a><a href="/store/">Store</a></nav><a class="button button-outline" href="/#about">About us ↗</a></div></header>
   <section class="hero"><div class="wrap"><div class="hero-inner"><div class="eyebrow">DEFENSE SUTRA · STORE</div><h1>Knowledge for the journey.<br /><span>Gear for what lies ahead.</span></h1><p>A considered collection of practical guides, outdoor essentials and safety products—created and selected to help people prepare with greater confidence.</p><div class="hero-actions"><a class="button" href="#departments">Explore departments ↓</a><a class="button button-outline" href="/insights/">Read our insights ↗</a></div><div class="launch-note"><span aria-hidden="true">✦</span> Digital products will be the first collection. Secure checkout is being prepared.</div></div></div></section>
   <main class="wrap">
@@ -50,21 +50,17 @@ const departments = [
     <section class="promise" aria-label="Our store principles"><div class="promise-item"><strong>Useful by design</strong><span>Practical resources and products selected for clear, real-world use.</span></div><div class="promise-item"><strong>Clear product information</strong><span>Transparent descriptions, specifications, pricing and delivery terms.</span></div><div class="promise-item"><strong>Responsible commerce</strong><span>Verified payment flows and appropriate checks for safety-critical products.</span></div></section>
   </main>
   <script>
-    const apiBase = document.body.dataset.apiBase || "";
+    const apiBase = "/api/store";
     const grid = document.getElementById("product-grid");
     const categoryFilter = document.getElementById("category-filter");
     const searchInput = document.getElementById("product-search");
     const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     const formatPrice = (paise) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(Number(paise || 0) / 100);
     async function loadCatalogue() {
-      if (!apiBase) {
-        grid.innerHTML = '<div class="catalogue-state">The product catalogue is being prepared. Please check back soon.</div>';
-        return;
-      }
       try {
         const [categoryResponse, productResponse] = await Promise.all([
-          fetch(apiBase.replace(/\/$/, "") + "/api/v1/store/categories"),
-          fetch(apiBase.replace(/\/$/, "") + "/api/v1/store/products?limit=48")
+          fetch(apiBase + "/categories"),
+          fetch(apiBase + "/products?limit=48")
         ]);
         if (!categoryResponse.ok || !productResponse.ok) throw new Error("The catalogue is temporarily unavailable.");
         const categories = (await categoryResponse.json()).data || [];
