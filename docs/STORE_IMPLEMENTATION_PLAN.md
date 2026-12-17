@@ -246,3 +246,20 @@ Important boundaries:
 - Cart data is stored in the visitor's browser; server-side product and price data is authoritative at submission.
 - Atomic inventory reservation, stock reservation expiry, payment verification and checkout certification remain outstanding.
 - No production deployment or public payment checkout is enabled.
+
+
+## 14. Inventory reservation milestone — implementation added (17 December 2026)
+
+Committed on the feature branch:
+- Physical stock is reserved using a conditional D1 update that increments `quantity_reserved` only when the requested quantity remains available.
+- Reservation writes are performed in a stable variant order to reduce lock contention for multi-item carts.
+- Each physical line receives a 15-minute reservation record linked to its pending order.
+- Expired reservations are released from the inventory counter and marked expired before a new stock check.
+- If a later reservation or order persistence step fails, the handler attempts compensating inventory-counter updates.
+- The order response reports whether stock was reserved and the reservation expiry timestamp.
+
+Validation limits:
+- This is an initial reservation implementation, not launch-certified inventory management.
+- Runtime concurrency tests, D1 migration/integration tests, payment-success commit, payment-failure release, order-cancellation release and operational reconciliation are still required.
+- A process interruption between an inventory counter update and persistence of its reservation/order record can require reconciliation; production checkout must remain disabled until failure-injection tests and recovery handling are complete.
+- The 15-minute expiry currently occurs when a subsequent order request runs the expiry cleanup; a scheduled cleanup job is still needed for timely release during quiet periods.
