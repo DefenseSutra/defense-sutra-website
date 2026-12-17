@@ -109,12 +109,12 @@ The owner must be able to operate the store from a browser without editing code 
 - [ ] Add D1 migrations for categories, products, media, variants and inventory.
 - [x] Add typed catalogue API endpoints and product input validation (runtime tests pending).
 - [x] Build store landing page and published-product search/category filtering; [ ] complete dedicated product detail pages.
-- [ ] Build cart and server-side price calculation.
+- [x] Build browser-local cart and server-side price recalculation at order submission.\n- [x] Add guest order-request creation with immutable item/price snapshots and shipping address capture for physical products.\n- [ ] Add atomic inventory reservation and expiry for physical orders.
 - [ ] Add product type and brand-owner metadata for own-brand and selected third-party products.
 - [ ] Add seed/demo data only in non-production environments.
 
 ### Phase 2 — Orders and Razorpay test integration
-- [ ] Add customer/guest checkout and order creation.
+- [x] Add guest order-request capture and pending unpaid order creation (payment remains disabled).\n- [ ] Add full customer/guest checkout session and order confirmation after verified payment.
 - [ ] Add Razorpay test-mode order creation.
 - [ ] Implement signature verification and signed webhook endpoint.
 - [ ] Add idempotent payment state machine and reconciliation.
@@ -230,3 +230,19 @@ The first GitHub Actions run on the current branch completed successfully for bo
 - Cloudflare Worker bundle dry-run.
 
 This confirms those two build targets compile in CI. It does not replace local D1 migration execution, Worker runtime tests, Cloudflare Access tests, or end-to-end checkout tests. A pre-existing Astro workflow also had an npm cache setup failure because this repository has no npm lockfile; the cache option has been removed in this branch so the next run can validate that workflow too.
+
+
+## 13. Cart and guest order-request milestone — initiated
+
+Committed to `feature/store-foundation-current`:
+- Added a browser-local cart with quantity controls and removal.
+- Added a guest order-request page with contact details and conditional shipping-address fields.
+- Added `POST /api/v1/store/orders` to re-read active published variants and calculate prices on the server.
+- Added order and line-item snapshots using the existing D1 commerce schema.
+- Physical product requests require a shipping address and are checked against currently available inventory.
+
+Important boundaries:
+- This endpoint creates a pending, unpaid order record only. It does not create a Razorpay order, accept money, confirm an order, reserve stock, send email, or fulfil products.
+- Cart data is stored in the visitor's browser; server-side product and price data is authoritative at submission.
+- Atomic inventory reservation, stock reservation expiry, payment verification and checkout certification remain outstanding.
+- No production deployment or public payment checkout is enabled.
