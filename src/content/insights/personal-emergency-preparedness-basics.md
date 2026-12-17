@@ -1,21 +1,26 @@
 ---
 title: "Personal Emergency Preparedness: A Practical Starting Point"
 slug: personal-emergency-preparedness-basics
-excerpt: "Simple steps for preparing essential contacts, supplies and a family communication plan before an emergency."
+excerpt: >-
+  Simple steps for preparing essential contacts, supplies and a family
+  communication plan before an emergency.
 category: Safety & Preparedness
 type: Practical guide
 status: Published
-published: "2026-12-16"
+published: 2026-12-16
 readTime: 4 min read
 featured: false
-intro: "Preparedness starts with simple actions taken before an emergency. A small plan can help households communicate, access essential information and respond more calmly."
+cover: /uploads/Night Walk Beneath Delhi Lights.png
+intro: >-
+  Preparedness starts with simple actions taken before an emergency. A small
+  plan can help households communicate, access essential information and respond
+  more calmly.
 sources:
   - label: National Disaster Management Authority
     url: https://ndma.gov.in/
   - label: National Disaster Response Force
     url: https://ndrf.gov.in/
 ---
-
 ## Make a communication plan
 
 - Keep important phone numbers available offline as well as on your phone.
