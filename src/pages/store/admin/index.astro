@@ -95,13 +95,13 @@
       return payload;
     }
     async function loadCategories() {
-      const result = await api("/api/v1/store/categories");
+      const result = await api("/categories");
       categories = result.data || [];
       $("category").innerHTML = '<option value="">Choose a category</option>' + categories.map(c => '<option value="' + c.id + '">' + c.name + '</option>').join("");
     }
     async function loadProducts() {
       list.innerHTML = '<div class="empty">Loading products…</div>';
-      const result = await api("/api/v1/admin/products");
+      const result = await api("/admin/products");
       const products = result.data || [];
       if (!products.length) {
         list.innerHTML = '<div class="empty">No products yet. Create your first listing using the form.</div>';
@@ -125,7 +125,7 @@
     }
     async function editProduct(id) {
       try {
-        const result = await api("/api/v1/admin/products/" + id);
+        const result = await api("/admin/products/" + id);
         const p = result.data;
         const v = p.variant || {};
         $("product-id").value = p.id;
@@ -188,7 +188,7 @@
       $("save").disabled = true;
       try {
         const id = $("product-id").value;
-        const result = await api(id ? "/api/v1/admin/products/" + id : "/api/v1/admin/products", {
+        const result = await api(id ? "/admin/products/" + id : "/admin/products", {
           method: id ? "PUT" : "POST",
           body: JSON.stringify(payload)
         });
