@@ -63,8 +63,15 @@
           <div class="field" id="weight-field" hidden><label for="weight">Shipping weight (grams)</label><input id="weight" type="number" min="0" max="1000000" step="1" /></div>
           <div class="field"><label for="status">Publication status</label><select id="status"><option value="draft">Draft</option><option value="review">Needs review</option><option value="published">Published</option><option value="archived">Archived</option></select></div>
           <div class="actions"><button id="save" type="submit">Save product</button><button id="reset" class="secondary" type="button">Clear form</button></div>
-          <p class="small-note">Prices are stored as integer paise. This first catalogue milestone does not upload product images or digital files yet; secure asset management is the next step.</p>
+          <p class="small-note">Prices are stored as integer paise. Digital product files are managed separately and stored in a private bucket.</p>
         </form>
+        <section id="asset-manager" style="margin-top:24px;padding-top:22px;border-top:1px solid var(--line)" hidden>
+          <h2>Private digital files</h2>
+          <p class="small-note" style="margin:0 0 14px">Attach a PDF to this digital product. Maximum file size: 50 MB. New uploads replace the active version; previous versions remain archived in storage metadata.</p>
+          <div class="field"><label for="digital-file">PDF file</label><input id="digital-file" type="file" accept="application/pdf,.pdf" /></div>
+          <div class="actions"><button id="upload-asset" type="button">Upload PDF privately</button></div>
+          <div id="asset-list" class="product-list" style="margin-top:14px"><div class="empty">Select a digital product to view its files.</div></div>
+        </section>
       </section>
     </div>
   </main>
@@ -146,13 +153,53 @@
         $("weight-field").hidden = p.product_type !== "physical";
         $("form-title").textContent = "Edit product";
         $("save").textContent = "Update product";
+        $("asset-manager").hidden = p.product_type !== "digital";
+        if (p.product_type === "digital") await loadAssets(p.id);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (error) {
         message(error.message, "error");
       }
     }
+    async function loadAssets(productId) {
+      const result = await api("/admin/products/" + productId + "/assets");
+      const assets = result.data || [];
+      $("asset-list").innerHTML = assets.length ? assets.map(asset =>
+        '<article class="product"><div><strong>' + escapeHtml(asset.file_name) + '</strong><small>' +
+        (Number(asset.file_size_bytes) / (1024 * 1024)).toFixed(2) + ' MB · ' + escapeHtml(asset.version_label) +
+        ' · ' + new Date(asset.created_at).toLocaleString() + '</small></div><span class="pill">' +
+        (asset.is_active ? "Active" : "Archived") + '</span></article>'
+      ).join("") : '<div class="empty">No PDF has been uploaded for this product yet.</div>';
+    }
+    $("upload-asset").addEventListener("click", async () => {
+      const productId = $("product-id").value;
+      const file = $("digital-file").files?.[0];
+      if (!productId) { message("Save and reopen the digital product before uploading its file.", "error"); return; }
+      if (!file) { message("Choose a PDF file first.", "error"); return; }
+      if (file.size > 50 * 1024 * 1024) { message("The PDF must be 50 MB or smaller.", "error"); return; }
+      if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) { message("Only PDF files are accepted.", "error"); return; }
+      const button = $("upload-asset");
+      button.disabled = true;
+      try {
+        const response = await fetch(API + "/admin/products/" + productId + "/assets", {
+          method: "POST",
+          credentials: "include",
+          headers: { "content-type": "application/pdf", "x-file-name": encodeURIComponent(file.name) },
+          body: file
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(payload.error || "PDF upload failed.");
+        $("digital-file").value = "";
+        await loadAssets(productId);
+        message("PDF uploaded to private storage. It is not publicly downloadable.", "success");
+      } catch (error) {
+        message(error.message || "PDF upload failed.", "error");
+      } finally {
+        button.disabled = false;
+      }
+    });
     $("product-type").addEventListener("change", () => {
       $("weight-field").hidden = $("product-type").value !== "physical";
+      if ($("product-type").value !== "digital") $("asset-manager").hidden = true;
     });
     $("title").addEventListener("input", () => {
       if (!$("product-id").value) $("slug").value = $("title").value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
