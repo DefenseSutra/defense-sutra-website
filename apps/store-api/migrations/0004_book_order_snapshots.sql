@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS store_book_order_snapshot_items (
   edition_version_snapshot TEXT NOT NULL,
   unit_price_minor INTEGER NOT NULL CHECK (unit_price_minor >= 0),
   quantity INTEGER NOT NULL CHECK (quantity > 0),
+  line_discount_minor INTEGER NOT NULL DEFAULT 0 CHECK (line_discount_minor >= 0),
   line_total_minor INTEGER NOT NULL CHECK (line_total_minor >= 0),
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE(order_id, edition_id)
