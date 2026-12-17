@@ -228,7 +228,8 @@ export default {
         const product = await env.DB.prepare(`
           SELECT p.id, p.slug, p.title, p.short_description, p.description_markdown,
             p.product_type, p.brand_owner, p.brand_name, p.currency,
-            c.slug AS category_slug, c.name AS category_name
+            c.slug AS category_slug, c.name AS category_name,
+            (SELECT pm.public_url FROM store_product_media pm WHERE pm.product_id = p.id AND pm.is_primary = 1 LIMIT 1) AS primary_image
           FROM store_products p JOIN store_categories c ON c.id = p.category_id
           WHERE p.slug = ? AND p.status = 'published' AND c.is_active = 1
         `).bind(productMatch[1]).first();
