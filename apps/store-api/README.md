@@ -49,3 +49,19 @@ The storefront now includes a browser-local cart and a guest order-request page.
 - The Access JWT is validated server-side using the Access issuer's public signing keys.
 - Digital assets must remain private in R2; no public bucket URLs for paid downloads.
 - Do not enable checkout or production payment credentials until payment and fulfilment workflows are implemented and tested.
+
+
+## Razorpay integration foundation
+
+The Worker now includes:
+- `POST /api/v1/store/orders/:id/razorpay` — verifies the pending order and purchase email against D1, then creates or reuses a Razorpay order using server-held credentials. The browser receives only the public key ID, provider order ID, amount, currency and Defense Sutra order ID.
+- `POST /api/v1/webhooks/razorpay` — verifies the raw request body with the configured Razorpay webhook HMAC secret. The `payment.captured` event is checked against the stored provider order, exact paise amount and INR currency before the order is marked paid and digital book entitlements are created idempotently.
+- Entitlement creation uses the immutable order snapshot asset IDs, so replacing a book file later does not silently change the file version purchased by an earlier customer.
+
+Configure `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET` as Worker secrets (not `[vars]`). Use Razorpay test-mode credentials and a test webhook endpoint for staging. The checked-in `.dev.vars.example` contains placeholders only.
+
+Important limitations:
+- The storefront checkout UI is not yet wired to this API, and no live credentials have been configured.
+- The guest access token is generated with the pending book order and is order-scoped; retain it securely in the checkout flow. A dedicated verified-email account/login and recovery flow is still required for account-based purchase history and lost-token recovery.
+- The webhook currently processes `payment.captured`. Refunds, chargebacks, failed-payment reconciliation, campaign counter qualification, coupon redemption, one-year reader-benefit activation and purchase email delivery remain outstanding.
+- Do not deploy live checkout until Razorpay test-mode end-to-end tests, webhook retry/idempotency tests, account/email verification, refunds and operational monitoring are complete.
