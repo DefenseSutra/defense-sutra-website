@@ -60,6 +60,9 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
     const quote = quotePayload.data;
 
     const orderId = crypto.randomUUID();
+    const guestAccessToken = Array.from(crypto.getRandomValues(new Uint8Array(48)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+    const guestTokenDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(guestAccessToken));
+    const guestAccessTokenHash = [...new Uint8Array(guestTokenDigest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
     const orderNumber = "DS-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + crypto.randomUUID().slice(0, 8).toUpperCase();
     const isBundle = quote.type === "bundle";
     const languageCode = quote.languageCode === "hi" ? "hi" : quote.languageCode === "en" ? "en" : null;
@@ -110,8 +113,8 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
 
     const statements: D1PreparedStatement[] = [
       env.DB.prepare(
-        "INSERT INTO store_orders (id, order_number, guest_email, currency, subtotal_minor, discount_minor, tax_minor, shipping_minor, total_minor, order_status, payment_status, fulfilment_status) VALUES (?, ?, ?, 'INR', ?, ?, 0, 0, ?, 'pending_payment', 'pending', 'not_required')"
-      ).bind(orderId, orderNumber, email, subtotalMinor, discountMinor, totalMinor),
+        "INSERT INTO store_orders (id, order_number, guest_email, guest_access_token_hash, guest_access_expires_at, currency, subtotal_minor, discount_minor, tax_minor, shipping_minor, total_minor, order_status, payment_status, fulfilment_status) VALUES (?, ?, ?, ?, NULL, 'INR', ?, ?, 0, 0, ?, 'pending_payment', 'pending', 'pending')"
+      ).bind(orderId, orderNumber, email, guestAccessTokenHash, subtotalMinor, discountMinor, totalMinor),
       env.DB.prepare(
         "INSERT INTO store_book_order_snapshots (order_id, purchase_type, language_code, bundle_id, bundle_title_snapshot, bundle_price_minor, coupon_id, promo_code_snapshot, idempotency_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
       ).bind(orderId, isBundle ? "bundle" : "individual", languageCode, isBundle ? String(bundle!.id) : null,
@@ -131,7 +134,7 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
       ).bind(crypto.randomUUID(), orderId, String(line.book_id), String(line.edition_id), String(line.product_id),
         line.digital_asset_id ?? null, String(line.title), languageCode, String(line.publication_version),
         String(line.edition_version), unitPrice, quantity, lineDiscount, lineTotal));
-      if (!isBundle) {
+      {
         statements.push(env.DB.prepare(
           "INSERT INTO store_order_items (id, order_id, product_id, variant_id, product_title_snapshot, variant_title_snapshot, sku_snapshot, product_type_snapshot, brand_owner_snapshot, unit_price_minor, quantity, line_discount_minor, line_total_minor) SELECT ?, ?, p.id, v.id, p.title, v.title, v.sku, 'digital', p.brand_owner, ?, ?, ?, ? FROM store_products p JOIN store_product_variants v ON v.product_id = p.id WHERE p.id = ? AND v.is_active = 1 ORDER BY v.created_at ASC, v.id ASC LIMIT 1"
         ).bind(crypto.randomUUID(), orderId, unitPrice, quantity,
@@ -145,6 +148,7 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
     if (!result || result.length !== statements.length) return json({ error: "Unable to persist the pending book order." }, 503);
     return json({ data: { orderId, orderNumber, currency: "INR", subtotalMinor, discountMinor, totalMinor,
       purchaseType: isBundle ? "bundle" : "individual", languageCode, itemCount: lines.length,
+      guestAccessToken,
       paymentStatus: "pending", orderStatus: "pending_payment", checkoutEnabled: false } }, 201);
   } catch {
     // A simultaneous retry can win the unique idempotency-key insert. Re-read
