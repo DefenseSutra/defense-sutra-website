@@ -134,7 +134,9 @@ export async function handleBookCommerce(request: Request, db: D1Database, pathn
           SELECT COUNT(*) AS book_count FROM store_bundle_books bb
           JOIN store_books b ON b.id = bb.book_id AND b.status = 'published'
           JOIN store_book_editions e ON e.book_id = b.id AND e.language_code = ? AND e.status = 'published'
-          JOIN store_products p ON p.id = e.product_id AND p.status = 'published'
+          JOIN store_products p ON p.id = e.product_id AND p.status = 'published' AND p.product_type = 'digital'
+          JOIN store_digital_assets a ON a.id = e.digital_asset_id AND a.product_id = p.id AND a.is_active = 1
+          JOIN store_product_variants v ON v.product_id = p.id AND v.is_active = 1 AND v.currency = 'INR' AND v.price_minor = 9900
           WHERE bb.bundle_id = ?
         `).bind(body.languageCode, body.bundleId).first<{book_count:number}>();
         if (!count || count.book_count < 1) return response({ error: "The bundle has no published books in this language." }, 409);
