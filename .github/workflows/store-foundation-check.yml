@@ -1,0 +1,54 @@
+name: Store foundation checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "apps/store-api/**"
+      - "docs/STORE_IMPLEMENTATION_PLAN.md"
+      - "package.json"
+      - "astro.config.mjs"
+      - ".github/workflows/store-foundation-check.yml"
+  push:
+    branches: [feature/store-foundation]
+    paths:
+      - "src/**"
+      - "apps/store-api/**"
+      - "docs/STORE_IMPLEMENTATION_PLAN.md"
+      - "package.json"
+      - "astro.config.mjs"
+      - ".github/workflows/store-foundation-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  astro-build:
+    name: Build Astro storefront
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install website dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build website
+        run: npm run build
+
+  worker-bundle:
+    name: Validate Store API Worker bundle
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/store-api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Worker dependencies
+        run: npm install --no-audit --no-fund
+      - name: Bundle Worker without deploying
+        run: npx wrangler deploy --dry-run --outdir=dist
