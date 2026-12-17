@@ -1,7 +1,7 @@
 # Defense Sutra Store — Implementation Plan
 
 **Status:** Approved architecture; implementation in progress  
-**Working branch:** `feature/store-foundation`  
+**Working branch:** `feature/store-foundation-current`  
 **Production policy:** Do not merge store work to `main` or enable public checkout until all launch gates in this document pass.
 
 ## 1. Confirmed business decisions
@@ -172,7 +172,7 @@ The existing homepage, video section, Insights pages and editorial CMS must cont
 
 ## 11. Current branch progress (17 December 2026)
 
-Working branch: `feature/store-foundation`  
+Working branch: `feature/store-foundation-current`  
 Draft review: [Pull request #7](https://github.com/DefenseSutra/defense-sutra-website/pull/7)  
 Tracking issue: [Issue #6](https://github.com/DefenseSutra/defense-sutra-website/issues/6)
 
@@ -199,7 +199,7 @@ The draft pull request is for review and preview only. Do not merge it until bui
 
 ## 12. Product catalogue milestone — initiated
 
-Committed to `feature/store-foundation`:
+Committed to `feature/store-foundation-current`:
 - Public catalogue API for active categories, published product listing, category/search filtering and product detail data.
 - Admin API for product list, create, read-for-edit and update.
 - Server-side input validation, paise-based pricing, unique slug/SKU constraints and product audit events.
