@@ -221,3 +221,12 @@ Validation and infrastructure still outstanding:
 The browser now calls a same-origin Pages Function at `/api/store/*`. That function forwards requests to the Worker and preserves the Cloudflare Access JWT header. This avoids cross-origin browser preflight issues and lets the public catalogue remain public while only the admin API path is Access-protected.
 
 Cloudflare Access must protect both `/store/admin/*` and `/api/store/admin/*` on the website hostname. The public `/api/store/categories` and `/api/store/products*` paths must not be covered by the admin Access application. The Worker still independently verifies the JWT signature, issuer, audience, expiry and admin email allowlist.
+
+
+### First CI validation
+
+The first GitHub Actions run on the current branch completed successfully for both:
+- Astro storefront production build.
+- Cloudflare Worker bundle dry-run.
+
+This confirms those two build targets compile in CI. It does not replace local D1 migration execution, Worker runtime tests, Cloudflare Access tests, or end-to-end checkout tests. A pre-existing Astro workflow also had an npm cache setup failure because this repository has no npm lockfile; the cache option has been removed in this branch so the next run can validate that workflow too.
