@@ -18,7 +18,16 @@ Cloudflare Access-protected admin endpoints:
 
 The admin API validates the Cloudflare Access JWT signature against the team's JWKS, validates issuer/audience/expiry and checks the email against `ADMIN_EMAILS`. The Cloudflare Access application must also have an allow policy limited to the same administrator email(s). The admin API is not intended to be deployed until these controls are configured and tested.
 
-The storefront now includes a browser-local cart and a guest order-request page. Order creation is a non-payment foundation only: it recalculates prices on the server and stores a pending order snapshot. It does not reserve inventory, collect payment, confirm an order, send email or trigger fulfilment.\n\nNot yet implemented: Razorpay order creation, signed payment webhooks, refunds, atomic stock reservation, digital asset upload/download, customer accounts, shipping integration and full operational reporting.
+The digital-book storefront now connects the browser cart to Razorpay Checkout. The server creates provider orders from pending D1 order snapshots; the browser never marks an order paid. The checkout UI polls a guest-authenticated payment-status endpoint, and only a verified `payment.captured` webhook can mark the order paid and create digital entitlements. Paid downloads are streamed from private R2 through the authenticated download API.
+
+Book checkout endpoints:
+- `POST /api/v1/store/book-orders` — creates a price-revalidated guest book order and returns a one-time 96-character guest access token.
+- `POST /api/v1/store/orders/:id/razorpay` — validates order email and guest token, then creates or reuses the Razorpay provider order.
+- `POST /api/v1/store/orders/:id/payment-status` — returns order status and active entitlements only after validating the order email and guest token.
+- `POST /api/v1/webhooks/razorpay` — validates Razorpay's HMAC signature and processes `payment.captured`.
+- `GET /api/v1/store/orders/:id/downloads` and `GET /api/v1/store/downloads/:entitlementId` — guest/customer authenticated entitlement listing and private PDF streaming.
+
+Still outstanding: refunds and chargebacks, failed-payment reconciliation, coupon redemption accounting, campaign counter qualification, one-year reader-benefit activation, purchase email delivery, verified-email customer accounts and lost-token recovery, shipping integration and complete operational reporting.
 
 ## Local development
 
