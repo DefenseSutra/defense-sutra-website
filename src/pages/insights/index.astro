@@ -7,8 +7,8 @@ const articles = (await getCollection("insights"))
   .sort((a, b) => b.published.getTime() - a.published.getTime());
 const featured = articles.find((article) => article.featured) ?? articles[0];
 const latest = articles.filter((article) => article.slug !== featured.slug);
----
 import SiteHeader from "../../components/SiteHeader.astro";
+---
 
 <!doctype html>
 <html lang="en">
