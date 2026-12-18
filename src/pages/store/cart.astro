@@ -38,7 +38,7 @@ const year = new Date().getFullYear();
 <main class="wrap"><h1>Your reading list</h1><p class="intro">Review your selected books, apply an eligible campaign code and compare the complete catalogue bundle. Prices are recalculated by the Store API.</p>
 <div class="layout">
 <section class="panel"><h2>Selected books</h2><div id="cart-lines"><div class="empty">Loading your reading list…</div></div><div id="upgrade" class="upgrade" hidden><h3>Get the complete catalogue</h3><p>Two or more individual book units qualify for a bundle upgrade. Choose one language for the complete bundle. Your selected books will be replaced by the bundle.</p><div class="field"><label for="bundle-language">BUNDLE LANGUAGE</label><select id="bundle-language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div><strong id="upgrade-difference">Checking bundle price…</strong><button id="upgrade-button" type="button" disabled>Upgrade to ₹199 bundle</button><div class="status" id="bundle-status"></div></div></section>
-<aside class="panel"><h2>Price summary</h2><div class="field"><label for="promo-code">PROMOTIONAL CODE (OPTIONAL)</label><input id="promo-code" type="text" maxlength="80" placeholder="Enter campaign code" autocomplete="off"><button id="apply-promo" class="apply" type="button">Apply code</button></div><div class="totals"><div class="total-row"><span>Subtotal</span><strong id="subtotal">—</strong></div><div class="total-row"><span>Discount</span><strong id="discount">—</strong></div><div class="total-row grand"><span>Total</span><strong id="total">—</strong></div></div><div class="status" id="quote-status" role="status">Your server-calculated quote will appear here.</div><div class="order-box"><div class="field"><label for="purchase-email">PURCHASE EMAIL</label><input id="purchase-email" type="email" maxlength="254" placeholder="you@example.com" autocomplete="email" required></div><button id="create-order" type="button" disabled>Create unpaid order</button><div class="order-result" id="order-result" role="status">Enter your email to create a pending order. No account or payment is required at this stage.</div></div><div class="notice"><strong>Payment is not enabled.</strong><br>This creates an unpaid pending order only. It does not collect payment, reserve the first-500 bundle slot or grant downloads. Razorpay will be connected only after order, payment and fulfilment tests are complete.</div></aside>
+<aside class="panel"><h2>Price summary</h2><div class="field"><label for="promo-code">PROMOTIONAL CODE (OPTIONAL)</label><input id="promo-code" type="text" maxlength="80" placeholder="Enter campaign code" autocomplete="off"><button id="apply-promo" class="apply" type="button">Apply code</button></div><div class="totals"><div class="total-row"><span>Subtotal</span><strong id="subtotal">—</strong></div><div class="total-row"><span>Discount</span><strong id="discount">—</strong></div><div class="total-row grand"><span>Total</span><strong id="total">—</strong></div></div><div class="status" id="quote-status" role="status">Your server-calculated quote will appear here.</div><div class="order-box"><div class="field"><label for="purchase-email">PURCHASE EMAIL</label><input id="purchase-email" type="email" maxlength="254" placeholder="you@example.com" autocomplete="email" required></div><button id="create-order" type="button" disabled>Continue to secure payment</button><div class="order-result" id="order-result" role="status">Enter your email to continue to secure Razorpay checkout.</div></div><div class="notice"><strong>Razorpay Test Mode.</strong><br>Checkout is being tested with test credentials. No real-money payment should be made. Digital downloads unlock only after the server receives and verifies Razorpay’s payment-captured webhook.</div></aside>
 </div>
 </main>
 <footer><div class="wrap"><strong>DEFENSE SUTRA</strong><span>Inform · Educate · Equip</span><span>© 2026 Defense Sutra</span></div></footer>
@@ -116,22 +116,115 @@ document.getElementById("upgrade-button").addEventListener("click",()=>{
  renderLines();quoteStatus.textContent="Bundle selected. This is a price preview only; checkout is not active.";
  document.getElementById("subtotal").textContent=fmt(19900);document.getElementById("discount").textContent="—";document.getElementById("total").textContent=fmt(19900);document.getElementById("upgrade").hidden=true;
 });
+let activeOrder=null;
+const pendingStorageKey="defense-sutra-pending-book-order-v1";
+try{
+ const saved=JSON.parse(sessionStorage.getItem(pendingStorageKey)||"null");
+ if(saved&&saved.orderId&&saved.guestAccessToken&&saved.email){activeOrder=saved;document.getElementById("purchase-email").value=saved.email;document.getElementById("create-order").disabled=false;document.getElementById("create-order").textContent="Resume secure checkout";}
+}catch{}
+function persistOrder(order,email){
+ activeOrder={orderId:order.orderId,orderNumber:order.orderNumber,totalMinor:order.totalMinor,guestAccessToken:order.guestAccessToken,email};
+ sessionStorage.setItem(pendingStorageKey,JSON.stringify(activeOrder));
+}
+async function loadRazorpay(){
+ if(window.Razorpay)return;
+ await new Promise((resolve,reject)=>{
+  const script=document.createElement("script");script.src="https://checkout.razorpay.com/v1/checkout.js";
+  script.onload=resolve;script.onerror=()=>reject(new Error("Razorpay Checkout could not load. Check your connection and retry."));
+  document.head.appendChild(script);
+ });
+}
+async function downloadEntitlement(entitlement){
+ const result=document.getElementById("order-result");
+ try{
+  const response=await fetch("/api/store/downloads/"+encodeURIComponent(entitlement.id),{headers:{authorization:"Bearer "+activeOrder.guestAccessToken}});
+  if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.error||"Download is not available yet.");}
+  const blob=await response.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=(entitlement.title||"Defense-Sutra-book").replace(/[^a-z0-9 -]/gi,"").trim()+".pdf";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  result.textContent="Your download has started.";
+ }catch(e){result.textContent=e.message||"Unable to download this book.";}
+}
+function showPaidStatus(data){
+ const result=document.getElementById("order-result"),button=document.getElementById("create-order");
+ button.textContent="Payment confirmed";button.disabled=true;
+ result.textContent="Payment confirmed for "+data.orderNumber+". Your digital book entitlements are ready.";
+ const list=document.createElement("div");list.style.marginTop="12px";list.style.display="grid";list.style.gap="8px";
+ (data.entitlements||[]).forEach(item=>{
+  const b=document.createElement("button");b.type="button";b.textContent="Download: "+item.title;
+  b.style.cssText="padding:10px;border:0;border-radius:5px;background:#245b9b;color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer";
+  b.addEventListener("click",()=>downloadEntitlement(item));list.appendChild(b);
+ });
+ result.appendChild(list);
+ localStorage.removeItem(KEY);
+}
+async function checkPaymentStatus(){
+ if(!activeOrder)return false;
+ const response=await fetch("/api/store/orders/"+encodeURIComponent(activeOrder.orderId)+"/payment-status",{
+  method:"POST",headers:{"content-type":"application/json"},
+  body:JSON.stringify({email:activeOrder.email,guestAccessToken:activeOrder.guestAccessToken})
+ });
+ const payload=await response.json();if(!response.ok)throw new Error(payload.error||"Unable to verify payment status.");
+ if(payload.data.paymentStatus==="paid"){showPaidStatus(payload.data);return true;}
+ return false;
+}
+async function startCheckout(){
+ const result=document.getElementById("order-result"),button=document.getElementById("create-order");
+ if(!activeOrder)throw new Error("Create an order before starting payment.");
+ if(await checkPaymentStatus())return;
+ await loadRazorpay();
+ const response=await fetch("/api/store/orders/"+encodeURIComponent(activeOrder.orderId)+"/razorpay",{
+  method:"POST",headers:{"content-type":"application/json"},
+  body:JSON.stringify({email:activeOrder.email,guestAccessToken:activeOrder.guestAccessToken})
+ });
+ const payload=await response.json();if(!response.ok)throw new Error(payload.error||"Unable to initialize Razorpay checkout.");
+ const payment=payload.data;
+ const checkout=new window.Razorpay({
+  key:payment.keyId,amount:payment.amount,currency:payment.currency,order_id:payment.razorpayOrderId,
+  name:"Defense Sutra",description:"Digital book purchase · "+activeOrder.orderNumber,
+  prefill:{email:activeOrder.email},theme:{color:"#10233d"},
+  modal:{ondismiss:()=>{result.textContent="Checkout was closed. Your order remains pending; you can safely retry payment." ;button.disabled=false;button.textContent="Retry payment";}},
+  handler:async()=> {
+   result.textContent="Payment submitted. Waiting for Razorpay's verified server confirmation…";
+   button.disabled=true;
+   for(let attempt=0;attempt<20;attempt++){
+    try{if(await checkPaymentStatus())return;}catch{}
+    await new Promise(resolve=>setTimeout(resolve,3000));
+   }
+   result.textContent="Payment is not yet confirmed by the server. Do not pay again immediately. Use “Check payment status” shortly.";
+   button.disabled=false;button.textContent="Check payment status";
+  }
+ });
+ checkout.on("payment.failed",event=>{
+  result.textContent=event?.error?.description||"Payment was not completed. You can retry securely.";
+  button.disabled=false;button.textContent="Retry payment";
+ });
+ checkout.open();
+}
 document.getElementById("create-order").addEventListener("click",async()=>{
  const email=document.getElementById("purchase-email").value.trim();
  const result=document.getElementById("order-result"),button=document.getElementById("create-order"),cart=readCart();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){result.textContent="Enter a valid email address.";return;}
- if(!cart.length){result.textContent="Add at least one book before creating an order.";return;}
- button.disabled=true;result.textContent="Revalidating your price and creating a pending order…";
+ button.disabled=true;
  try{
+  if(activeOrder){
+   if(activeOrder.email.toLowerCase()!==email.toLowerCase())throw new Error("This browser session has a pending order for a different email. Use that email or clear the pending order after resolving it.");
+   result.textContent="Checking your order and preparing secure checkout…";
+   await startCheckout();return;
+  }
+  if(!cart.length)throw new Error("Add at least one book before checkout.");
+  result.textContent="Revalidating your price and creating your order…";
   const payload={email,idempotencyKey:orderIdempotencyKey};
   if(cart.some(x=>x.type==="bundle")){payload.bundleId=cart[0].bundleId;payload.languageCode=cart[0].languageCode;}
   else{payload.items=cart.map(x=>({editionId:x.editionId,quantity:x.quantity}));payload.promoCode=document.getElementById("promo-code").value.trim()||undefined;}
   const res=await fetch("/api/store/book-orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
-  const data=await res.json();if(!res.ok)throw new Error(data.error||"Unable to create the pending order.");
+  const data=await res.json();if(!res.ok)throw new Error(data.error||"Unable to create the order.");
   const order=data.data;
-  result.textContent="Pending order created: "+order.orderNumber+". Amount: "+fmt(order.totalMinor)+". Payment status: "+order.paymentStatus+". No payment has been taken. Keep this order number for reference.";
-  button.textContent="Pending order created";button.disabled=true;
- }catch(e){result.textContent=e.message+" You can retry safely; the same request key will be reused.";button.disabled=false;}
+  if(!order.guestAccessToken)throw new Error("The secure order access token was not returned. Contact support before retrying this order.");
+  persistOrder(order,email);
+  result.textContent="Order "+order.orderNumber+" created. Opening secure Razorpay checkout…";
+  await startCheckout();
+ }catch(e){result.textContent=e.message||"Checkout could not be started.";button.disabled=false;button.textContent=activeOrder?"Retry payment":"Continue to secure payment";}
 });
 async function loadBundles(){try{const res=await fetch("/api/store/bundles");const data=await res.json();if(res.ok)bundles=Array.isArray(data.data)?data.data:[];}catch{}}
 async function init(){
@@ -146,7 +239,7 @@ async function init(){
   }catch(e){quoteStatus.textContent=e.message;["subtotal","discount","total"].forEach(id=>document.getElementById(id).textContent="—");}
  }else await refreshQuote();
 }
-document.getElementById("purchase-email").addEventListener("input",e=>{document.getElementById("create-order").disabled=!e.target.value.trim();});
+document.getElementById("purchase-email").addEventListener("input",e=>{if(!activeOrder)document.getElementById("create-order").disabled=!e.target.value.trim();});
 init();
 </script>
 </body>
