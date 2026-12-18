@@ -7,6 +7,7 @@ content:
     label: Insights & Articles
     type: collection
     path: src/content/insights
+    large: true
     filename: "{slug}.md"
     view:
       primary: title
