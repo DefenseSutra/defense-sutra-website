@@ -209,6 +209,12 @@ document.getElementById("create-order").addEventListener("click",async()=>{
  try{
   if(activeOrder){
    if(activeOrder.email.toLowerCase()!==email.toLowerCase())throw new Error("This browser session has a pending order for a different email. Use that email or clear the pending order after resolving it.");
+   if(button.textContent==="Check payment status"){
+    result.textContent="Checking the server-confirmed payment status…";
+    const paid=await checkPaymentStatus();
+    if(!paid){result.textContent="Payment is still awaiting Razorpay's verified webhook confirmation. Wait briefly before retrying.";button.disabled=false;button.textContent="Retry payment";}
+    return;
+   }
    result.textContent="Checking your order and preparing secure checkout…";
    await startCheckout();return;
   }
