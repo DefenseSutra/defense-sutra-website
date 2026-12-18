@@ -71,12 +71,14 @@ import SiteHeader from "../components/SiteHeader.astro";
     h2 { margin: 11px 0 0; color: var(--navy); font-size: clamp(29px, 4vw, 42px); letter-spacing: -.045em; line-height: 1.12; }
     .section-intro { max-width: 430px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
     .topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .topic-card { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 390px; padding: 28px; overflow: hidden; border: 1px solid #e3e8ed; border-radius: 18px; background-color: #fff; background-image: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.06) 35%, rgba(255,255,255,.86) 66%, #fff 100%), linear-gradient(90deg, rgba(255,255,255,.08), rgba(255,255,255,0)), var(--topic-image); background-size: 100% 100%, 100% 100%, 100% 72%; background-position: center, center, top center; background-repeat: no-repeat; box-shadow: 0 14px 30px #18385812; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+    .topic-card { position: relative; isolation: isolate; display: flex; flex-direction: column; aspect-ratio: 2.24 / 1; min-height: 0; height: auto; padding: 22px 24px 20px; overflow: hidden; border: 1px solid #e3e8ed; border-radius: 16px; background: #fff; box-shadow: 0 12px 26px #18385812; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+    .topic-card .topic-image { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; height: 72%; object-fit: cover; object-position: center; }
+    .topic-card::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.04) 34%, rgba(255,255,255,.78) 61%, #fff 82%); }
     .topic-card:hover { transform: translateY(-5px); border-color: #b7c8dc; box-shadow: 0 18px 38px #18385816; }
-    .topic-number { position: relative; z-index: 1; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.78); color: #a17d38; font-size: 15px; font-weight: 850; }
-    .topic-card h3 { position: relative; z-index: 1; max-width: 100%; margin: auto 0 10px; color: var(--navy); font-size: 23px; letter-spacing: -.035em; }
-    .topic-card p { position: relative; z-index: 1; max-width: 100%; margin: 0 0 22px; color: #596b7d; font-size: 14px; line-height: 1.65; }
-    .topic-card .card-link { position: relative; z-index: 1; margin-top: auto; color: #164f91; font-size: 11px; font-weight: 850; letter-spacing: .13em; }
+    .topic-number { position: relative; z-index: 2; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.78); color: #a17d38; font-size: 15px; font-weight: 850; }
+    .topic-card h3 { position: relative; z-index: 2; max-width: 100%; margin: auto 0 10px; color: var(--navy); font-size: 23px; letter-spacing: -.035em; }
+    .topic-card p { position: relative; z-index: 2; max-width: 100%; margin: 0 0 22px; color: #596b7d; font-size: 14px; line-height: 1.65; }
+    .topic-card .card-link { position: relative; z-index: 2; margin-top: auto; color: #164f91; font-size: 11px; font-weight: 850; letter-spacing: .13em; }
     .soft-section { background: var(--pale); }
     .video-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .75fr); gap: 22px; align-items: stretch; }
     .youtube-player { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 0; height: auto; overflow: hidden; border-radius: 8px; background: #0b1728; box-shadow: 0 16px 38px #18385818; }
@@ -159,7 +161,7 @@ import SiteHeader from "../components/SiteHeader.astro";
       h1 { font-size: clamp(42px, 13vw, 58px); }
       .hero-copy { font-size: 14px; }
       .topic-grid, .video-grid { grid-template-columns: 1fr; }
-      .topic-card { min-height: 260px; padding: 22px; background-position: center; }.topic-card h3,.topic-card p { max-width: 78%; }
+      .topic-card { aspect-ratio: auto; min-height: 280px; padding: 18px 20px 16px; }.topic-card .topic-image { height: 70%; }.topic-card h3,.topic-card p { max-width: 100%; }
       .store-inner { display: block; }
       .store-panel .button { margin-top: 12px; }
       .trust-row { gap: 12px; }
@@ -187,7 +189,7 @@ import SiteHeader from "../components/SiteHeader.astro";
     <section class="section" id="insights">
       <div class="container">
         <div class="section-head"><div><div class="section-label">Explore the platform</div><h2>Insights that build understanding.</h2></div><div><p class="section-intro">Accessible coverage and explainers across defence developments, emerging technology and practical preparedness.</p><a class="text-link" href="/insights/" style="display:inline-block;margin-top:12px;color:#245b9b;font-size:11px;font-weight:800">EXPLORE ALL INSIGHTS ↗</a></div></div>
-        <div class="topic-grid">{topics.map((topic) => <a class="topic-card" href={topic.href} style={`--topic-image: url("${topic.image}")`}><span class="topic-number">{topic.number}</span><h3>{topic.title}</h3><p>{topic.description}</p><span class="card-link">{topic.label} &nbsp; ↗</span></a>)}</div>
+        <div class="topic-grid">{topics.map((topic) => <a class="topic-card" href={topic.href}><img class="topic-image" src={topic.image} alt="" loading="lazy" /><span class="topic-number">{topic.number}</span><h3>{topic.title}</h3><p>{topic.description}</p><span class="card-link">{topic.label} &nbsp; ↗</span></a>)}</div>
       </div>
     </section>
     <section class="section soft-section" id="videos">
