@@ -71,15 +71,14 @@ import SiteHeader from "../components/SiteHeader.astro";
     h2 { margin: 11px 0 0; color: var(--navy); font-size: clamp(29px, 4vw, 42px); letter-spacing: -.045em; line-height: 1.12; }
     .section-intro { max-width: 430px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
     .topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .topic-card { position: relative; isolation: isolate; display: flex; flex-direction: column; aspect-ratio: 2.24 / 1; min-height: 0; height: auto; padding: 22px 24px 20px; overflow: hidden; border: 1px solid #e3e8ed; border-radius: 16px; background: #fff; box-shadow: 0 12px 26px #18385812; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
-    .topic-card--image .topic-number { display: none; }
+    .topic-card { position: relative; isolation: isolate; display: flex; flex-direction: column; aspect-ratio: 1.17 / 1; min-height: 0; height: auto; padding: 26px 26px 24px; overflow: hidden; border: 1px solid #e3e8ed; border-radius: 16px; background: #fff; box-shadow: 0 12px 26px #18385812; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
     .topic-card--plain { background: #fff; }
     .topic-card--plain::after { display: none; }
     .topic-card--plain .topic-number { margin-bottom: 16px; background: transparent; padding-left: 0; }
     .topic-card--plain h3 { margin: 0 0 12px; }
     .topic-card--plain p { margin-bottom: 22px; }
-    .topic-card .topic-image { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; height: 72%; object-fit: cover; object-position: center; }
-    .topic-card::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.04) 34%, rgba(255,255,255,.78) 61%, #fff 82%); }
+    .topic-card .topic-image { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; height: 78%; object-fit: cover; object-position: center; }
+    .topic-card::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.02) 34%, rgba(255,255,255,.72) 61%, #fff 82%); }
     .topic-card:hover { transform: translateY(-5px); border-color: #b7c8dc; box-shadow: 0 18px 38px #18385816; }
     .topic-number { position: relative; z-index: 2; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.78); color: #a17d38; font-size: 15px; font-weight: 850; }
     .topic-card h3 { position: relative; z-index: 2; max-width: 100%; margin: auto 0 10px; color: var(--navy); font-size: 23px; letter-spacing: -.035em; }
