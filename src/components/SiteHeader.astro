@@ -30,3 +30,23 @@ const { active = "home" } = Astro.props;
   </nav>
   <a class="ds-site-cta" href="/store/">Explore Store <span aria-hidden="true">↗</span></a>
 </div></header>
+
+<script>
+  const syncActiveNavigation = () => {
+    const path = window.location.pathname;
+    const hash = window.location.hash;
+    let current = "";
+    if (path.startsWith("/insights")) current = "insights";
+    else if (hash === "#videos") current = "videos";
+    else if (hash === "#about") current = "about";
+    document.querySelectorAll(".ds-site-links a").forEach((link) => {
+      const url = new URL(link.href, window.location.origin);
+      const key = url.pathname.startsWith("/insights") ? "insights" : url.hash === "#videos" ? "videos" : url.hash === "#about" ? "about" : "";
+      if (key && key === current) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  syncActiveNavigation();
+  window.addEventListener("hashchange", syncActiveNavigation);
+  window.addEventListener("pageshow", syncActiveNavigation);
+</script>
