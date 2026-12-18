@@ -26,6 +26,44 @@ function constantTimeEqual(a: string, b: string): boolean {
 }
 
 export async function handleRazorpay(request: Request, env: RazorpayEnv, pathname: string): Promise<Response | null> {
+  const statusMatch = pathname.match(/^\/api\/v1\/store\/orders\/([0-9a-f-]{36})\/payment-status$/i);
+  if (statusMatch && request.method === "POST") {
+    let body: unknown;
+    try { body = await request.json(); } catch { return json({ error: "Invalid JSON body." }, 400); }
+    if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Invalid payment status request." }, 400);
+    const input = body as Record<string, unknown>;
+    const email = input.email;
+    const guestAccessToken = input.guestAccessToken;
+    if (typeof email !== "string" || email.trim().length > 254 ||
+        !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.trim()) ||
+        typeof guestAccessToken !== "string" || !/^[a-f0-9]{96}$/i.test(guestAccessToken)) {
+      return json({ error: "A valid order email and guest access token are required." }, 400);
+    }
+    const orderId = statusMatch[1];
+    const order = await env.DB.prepare(
+      "SELECT id, order_number, guest_email, guest_access_token_hash, payment_status, order_status, total_minor, currency FROM store_orders WHERE id = ?"
+    ).bind(orderId).first<{ id: string; order_number: string; guest_email: string; guest_access_token_hash: string | null; payment_status: string; order_status: string; total_minor: number; currency: string }>();
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(guestAccessToken));
+    const tokenHash = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+    if (!order || order.guest_email.toLowerCase() !== email.trim().toLowerCase() ||
+        !order.guest_access_token_hash || !constantTimeEqual(order.guest_access_token_hash, tokenHash)) {
+      return json({ error: "Order not found for this email and access token." }, 404);
+    }
+    const entitlements = order.payment_status === "paid" ? await env.DB.prepare(`
+      SELECT en.id, oi.product_title_snapshot AS title, en.download_count, en.max_downloads, en.expires_at
+      FROM store_entitlements en
+      JOIN store_order_items oi ON oi.id = en.order_item_id
+      WHERE oi.order_id = ? AND en.status = 'active'
+        AND (en.expires_at IS NULL OR en.expires_at > CURRENT_TIMESTAMP)
+      ORDER BY oi.created_at ASC, oi.product_title_snapshot ASC
+    `).bind(orderId).all() : { results: [] };
+    return json({ data: {
+      orderId: order.id, orderNumber: order.order_number, paymentStatus: order.payment_status,
+      orderStatus: order.order_status, totalMinor: order.total_minor, currency: order.currency,
+      entitlements: entitlements.results ?? []
+    } });
+  }
+
   const orderMatch = pathname.match(/^\/api\/v1\/store\/orders\/([0-9a-f-]{36})\/razorpay$/i);
   if (pathname === "/api/v1/webhooks/razorpay" && request.method === "POST") {
     if (!env.RAZORPAY_WEBHOOK_SECRET) return json({ error: "Payment webhook is not configured." }, 503);
