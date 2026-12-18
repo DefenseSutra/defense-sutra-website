@@ -21,7 +21,7 @@ export async function handleBookAdmin(req:Request,env:Env,path:string,admin:stri
   const [,book,edition,order]=upload;const e=await env.DB.prepare("SELECT id FROM store_book_editions WHERE id=? AND book_id=?").bind(edition,book).first();if(!e)return out({error:"Edition not found."},404);
   const type=(req.headers.get("content-type")||"").split(";")[0].toLowerCase();if(!["image/jpeg","image/png","image/webp"].includes(type))return out({error:"Use JPG, PNG or WebP."},415);
   const bytes=new Uint8Array(await req.arrayBuffer());if(!bytes.length||bytes.length>5*1024*1024)return out({error:"Each thumbnail must be under 5 MB."},413);
-  const sig:Record<string,number[]>={"image/jpeg":[255,216,255],"image/png":[137,80,78,71],"image/webp":[82,73,70,70]};if(!sig[type].every((v,i)=>bytes[i]===bytes[i]))return out({error:"Invalid image file."},415);
+  const sig:Record<string,number[]>={"image/jpeg":[255,216,255],"image/png":[137,80,78,71],"image/webp":[82,73,70,70]};if(!sig[type].every((v,i)=>bytes[i]===v))return out({error:"Invalid image file."},415);
   const id=crypto.randomUUID(),key="book-previews/"+book+"/"+edition+"/"+id,ext=type==="image/jpeg"?"jpg":type==="image/png"?"png":"webp";
   try{await env.PRIVATE_ASSETS.put(key,bytes,{httpMetadata:{contentType:type,cacheControl:"public,max-age=3600"},customMetadata:{book,edition,admin}});await env.DB.batch([
    env.DB.prepare("DELETE FROM store_book_previews WHERE book_edition_id=? AND preview_order=?").bind(edition,Number(order)),
