@@ -35,7 +35,7 @@ export async function handleRazorpay(request: Request, env: RazorpayEnv, pathnam
     const email = input.email;
     const guestAccessToken = input.guestAccessToken;
     if (typeof email !== "string" || email.trim().length > 254 ||
-        !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.trim()) ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
         typeof guestAccessToken !== "string" || !/^[a-f0-9]{96}$/i.test(guestAccessToken)) {
       return json({ error: "A valid order email and guest access token are required." }, 400);
     }
