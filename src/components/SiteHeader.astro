@@ -16,10 +16,10 @@ const { active = "home" } = Astro.props;
   .ds-site-links a:hover,.ds-site-links a[aria-current=page]{color:#245b9b}
   .ds-site-links a[aria-current=page]{font-weight:800}
   .ds-site-links a[aria-current=page]:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:3px;border-radius:3px;background:#245b9b}
-  .ds-site-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border:1px solid #d5dce5;border-radius:6px;background:#fff;color:#142238;text-decoration:none;font-size:12px;font-weight:750;white-space:nowrap;transition:border-color .18s ease,color .18s ease}
-  .ds-site-cta:hover{border-color:#245b9b;color:#245b9b}
-  .ds-site-cta[aria-current="page"]{border-color:#245b9b;background:#245b9b;color:#fff}
-  .ds-site-cta[aria-current="page"]:hover{background:#194779;color:#fff}
+  .ds-site-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border:1px solid #245b9b;border-radius:6px;background:#245b9b;color:#fff;text-decoration:none;font-size:12px;font-weight:750;white-space:nowrap;transition:background .18s ease,border-color .18s ease,color .18s ease}
+  .ds-site-cta:hover{border-color:#194779;background:#194779;color:#fff}
+  .ds-site-cta[aria-current="page"]{border-color:#d5dce5;background:#fff;color:#142238}
+  .ds-site-cta[aria-current="page"]:hover{border-color:#c4cfdd;background:#f8fafc;color:#142238}
   @media(max-width:700px){.ds-site-container{width:min(100% - 36px,1180px)}.ds-site-topline-inner{justify-content:center;text-align:center}.ds-site-topline-inner span:last-child{display:none}.ds-site-nav{min-height:70px;flex-wrap:wrap;gap:10px;padding:11px 0}.ds-site-brand{font-size:12px}.ds-site-brand img{width:40px;height:40px;flex-basis:40px}.ds-site-links{order:3;width:100%;justify-content:space-between;gap:14px;overflow-x:auto;padding:2px 0 5px;font-size:12px}.ds-site-cta{padding:10px 12px;font-size:10px}}
 </style>
 <div class="ds-site-topline"><div class="ds-site-container ds-site-topline-inner"><span><strong>DEFENSE SUTRA</strong> &nbsp; Independent defence, technology and safety platform</span><span>INFORM &nbsp;·&nbsp; EDUCATE &nbsp;·&nbsp; EQUIP</span></div></div>
@@ -31,7 +31,7 @@ const { active = "home" } = Astro.props;
     <a href="/#videos" aria-current={active === "videos" ? "page" : undefined}>Videos</a>
     <a href="/#about" aria-current={active === "about" ? "page" : undefined}>About</a>
   </nav>
-  <a class="ds-site-cta" href="/store/" aria-current={active === "store" ? "page" : undefined}>Explore Store <span aria-hidden="true">↗</span></a>
+  <a class="ds-site-cta" href="/store/" aria-current={active === "store" ? "page" : undefined}>Explore Store {active !== "store" && <span aria-hidden="true">↗</span>}</a>
 </div></header>
 
 <script>
