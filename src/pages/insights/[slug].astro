@@ -11,8 +11,8 @@ const allArticles = (await getCollection("insights", ({ data }) => data.status =
   .map(({ data }) => ({ ...data, slug: data.slug }));
 const related = allArticles.filter((item) => item.slug !== article.slug && item.category === article.category).slice(0, 2);
 const recommendations = related.length ? related : allArticles.filter((item) => item.slug !== article.slug).slice(0, 2);
----
 import SiteHeader from "../../components/SiteHeader.astro";
+---
 
 <!doctype html>
 <html lang="en">
