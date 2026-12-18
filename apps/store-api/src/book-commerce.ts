@@ -36,6 +36,7 @@ export async function handleBookCommerce(request: Request, db: D1Database, pathn
         const id = String(item.book_id);
         if (!grouped.has(id)) grouped.set(id, {
           id, slug: item.slug, title: item.title, summary: item.summary,
+          coverUrl: "/api/store/books/" + String(item.slug) + "/previews/1",
           publicationVersion: item.publication_version, editions: [],
         });
         (grouped.get(id)!.editions as unknown[]).push({

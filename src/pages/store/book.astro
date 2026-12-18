@@ -1,3 +1,6 @@
+---
+import SiteHeader from "../../components/SiteHeader.astro";
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -29,12 +32,7 @@ main{padding:36px 0 80px;min-height:72vh}.crumb{font-size:11px;color:var(--muted
 </style>
 </head>
 <body>
-<div class="ds-topline"><div class="ds-container ds-topline-inner"><span><strong>DEFENSE SUTRA</strong> &nbsp; Independent defence, technology and safety platform</span><span>INFORM &nbsp;·&nbsp; EDUCATE &nbsp;·&nbsp; EQUIP</span></div></div>
-<header class="ds-header"><div class="ds-container ds-nav">
-<a class="ds-brand" href="/" aria-label="Defense Sutra home"><img class="ds-brand-logo" src="/logo.svg" alt="Defense Sutra tricolour emblem" width="46" height="46" /><span>DEFENSE SUTRA</span></a>
-<nav class="ds-nav-links" aria-label="Main navigation"><a href="/insights/">Insights</a><a href="/#videos">Videos</a><a href="/store/">Store</a><a href="/#about">About</a></nav>
-<div class="ds-nav-actions"><a class="ds-button" href="/store/">Explore Store <span aria-hidden="true">↗</span></a></div>
-</div></header>
+<SiteHeader active="store" />
 <main class="wrap"><div class="crumb"><a href="/store/">Books</a> / <span id="crumb">Book details</span></div><div id="state" class="state" role="status">Loading book details…</div><div id="book" hidden></div></main>
 <footer><div class="wrap">DEFENSE SUTRA · Inform · Educate · Equip</div></footer>
 <script>
