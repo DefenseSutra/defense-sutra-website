@@ -28,7 +28,7 @@ footer{padding:24px 0;background:#0b1728;color:#b8c5d4;font-size:11px}footer .wr
 .ds-brand{display:inline-flex;align-items:center;gap:12px;flex:0 0 auto;min-width:0;color:#142238;font-weight:850;letter-spacing:.12em;font-size:13px;line-height:1;white-space:nowrap}
 .ds-brand-logo{display:block;flex:0 0 46px;width:46px;height:46px;max-width:46px;aspect-ratio:1;object-fit:contain;object-position:center;background:transparent}
 .ds-nav-links{display:flex;align-items:center;gap:30px;color:#4f5f73;font-size:13px;font-weight:600}
-.ds-nav-links a{color:inherit;text-decoration:none}.ds-nav-links a:hover{color:#245b9b}
+.ds-nav-links a{color:inherit;text-decoration:none}.ds-nav-links a:hover,.ds-nav-links a[aria-current="page"]{color:#245b9b}.ds-nav-links a[aria-current="page"]{font-weight:800;position:relative}.ds-nav-links a[aria-current="page"]:after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:3px;border-radius:3px;background:#c62828}
 .ds-nav-actions{display:flex;align-items:center;gap:12px}.ds-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border-radius:5px;background:#245b9b;color:#fff!important;font-size:12px;font-weight:750;border:1px solid #245b9b;transition:.2s ease;text-decoration:none}
 .ds-button:hover{background:#194779;transform:translateY(-1px)}
 @media(max-width:600px){.ds-container{width:min(100% - 36px,680px)}.ds-topline-inner{justify-content:center;text-align:center}.ds-topline-inner span:last-child{display:none}.ds-nav{min-height:70px;flex-wrap:wrap;gap:12px;padding:12px 0}.ds-nav-links{order:3;width:100%;justify-content:space-between;gap:12px;overflow-x:auto;padding:5px 0 2px;font-size:12px}.ds-nav-actions .ds-button{padding:10px 12px;font-size:10px}.ds-brand{font-size:12px}.ds-brand-logo{flex-basis:40px;width:40px;height:40px}}
@@ -39,7 +39,7 @@ footer{padding:24px 0;background:#0b1728;color:#b8c5d4;font-size:11px}footer .wr
 <div class="ds-topline"><div class="ds-container ds-topline-inner"><span><strong>DEFENSE SUTRA</strong> &nbsp; Independent defence, technology and safety platform</span><span>INFORM &nbsp;·&nbsp; EDUCATE &nbsp;·&nbsp; EQUIP</span></div></div>
 <header class="ds-header"><div class="ds-container ds-nav">
 <a class="ds-brand" href="/" aria-label="Defense Sutra home"><img class="ds-brand-logo" src="/logo.svg" alt="Defense Sutra tricolour emblem" width="46" height="46" /><span>DEFENSE SUTRA</span></a>
-<nav class="ds-nav-links" aria-label="Main navigation"><a href="/insights/">Insights</a><a href="/#videos">Videos</a><a href="/store/">Store</a><a href="/#about">About</a></nav>
+<nav class="ds-nav-links" aria-label="Main navigation"><a href="/insights/">Insights</a><a href="/#videos">Videos</a><a href="/store/" aria-current="page">Store</a><a href="/#about">About</a></nav>
 <div class="ds-nav-actions"><a class="ds-button" href="/store/">Explore Store <span aria-hidden="true">↗</span></a></div>
 </div></header>
 <section class="hero"><div class="wrap"><div class="hero-inner"><div class="eyebrow">DEFENSE SUTRA · DIGITAL LIBRARY</div><h1>Prepare with knowledge.<br><span>Learn with confidence.</span></h1><p>Clear, carefully structured learning resources for NDA, CDS, AFCAT and other defence-exam aspirants. Choose your preferred language and build your reading list.</p><div class="hero-actions"><a class="button" href="#books">Explore books ↓</a><a class="button secondary" href="/insights/">Read free insights ↗</a></div></div></div></section>
