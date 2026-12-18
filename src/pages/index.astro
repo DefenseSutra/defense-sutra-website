@@ -10,6 +10,8 @@ const popularVideos = [
   { id: "cMWK3Z9vu9A", title: "ISRO's SpaDEX Success | India's Space Docking Mission", duration: "5:27", views: "3.7K views" }
 ];
 ---
+import SiteHeader from "../components/SiteHeader.astro";
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -166,13 +168,7 @@ const popularVideos = [
 </head>
 <body>
   <div class="topline"><div class="container topline-inner"><span><strong>DEFENSE SUTRA</strong> &nbsp; Independent defence, technology and safety platform</span><span>INFORM &nbsp;·&nbsp; EDUCATE &nbsp;·&nbsp; EQUIP</span></div></div>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="/" aria-label="Defense Sutra home"><img class="brand-logo" src="/logo.svg" alt="Defense Sutra tricolour emblem" width="46" height="46" style="display:block;width:46px;height:46px;max-width:46px;flex:0 0 46px;object-fit:contain;object-position:center" /><span>DEFENSE SUTRA</span></a>
-      <nav aria-label="Main navigation"><a href="/insights/">Insights</a><a href="#videos">Videos</a><a href="#store">Store</a><a href="#about">About</a></nav>
-      <div class="nav-actions"><a class="button button-outline" href="#store">Explore Store <span aria-hidden="true">↗</span></a></div>
-    </div>
-  </header>
+  <SiteHeader active="home" />
   <main>
     <section class="hero">
       <div class="container hero-grid">
