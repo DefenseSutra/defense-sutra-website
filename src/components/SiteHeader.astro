@@ -30,6 +30,7 @@ const { active = "home" } = Astro.props;
     <a href="/insights/" aria-current={active === "insights" ? "page" : undefined}>Insights</a>
     <a href="/#videos" aria-current={active === "videos" ? "page" : undefined}>Videos</a>
     <a href="/#about" aria-current={active === "about" ? "page" : undefined}>About</a>
+    <a href="/store/" aria-current={active === "store" ? "page" : undefined}>Store</a>
   </nav>
   <a class="ds-site-cta" href="/store/" aria-current={active === "store" ? "page" : undefined}>Explore Store {active !== "store" && <span aria-hidden="true">↗</span>}</a>
 </div></header>
@@ -41,11 +42,12 @@ const { active = "home" } = Astro.props;
     let current = "";
     if (hash === "#videos") current = "videos";
     else if (hash === "#about") current = "about";
+    else if (path.startsWith("/store")) current = "store";
     else if (path.startsWith("/insights")) current = "insights";
     else if (path === "/") current = "home";
     document.querySelectorAll(".ds-site-links a").forEach((link) => {
       const url = new URL(link.href, window.location.origin);
-      const key = url.hash === "#videos" ? "videos" : url.hash === "#about" ? "about" : url.pathname.startsWith("/insights") ? "insights" : url.pathname === "/" ? "home" : "";
+      const key = url.pathname.startsWith("/store") ? "store" : url.hash === "#videos" ? "videos" : url.hash === "#about" ? "about" : url.pathname.startsWith("/insights") ? "insights" : url.pathname === "/" ? "home" : "";
       if (key && key === current) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
