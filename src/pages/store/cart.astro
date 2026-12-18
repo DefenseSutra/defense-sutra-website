@@ -1,6 +1,8 @@
 ---
 const year = new Date().getFullYear();
+import SiteHeader from "../../components/SiteHeader.astro";
 ---
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -29,12 +31,7 @@ const year = new Date().getFullYear();
 </style>
 </head>
 <body>
-<div class="ds-topline"><div class="ds-container ds-topline-inner"><span><strong>DEFENSE SUTRA</strong> &nbsp; Independent defence, technology and safety platform</span><span>INFORM &nbsp;·&nbsp; EDUCATE &nbsp;·&nbsp; EQUIP</span></div></div>
-<header class="ds-header"><div class="ds-container ds-nav">
-<a class="ds-brand" href="/" aria-label="Defense Sutra home"><img class="ds-brand-logo" src="/logo.svg" alt="Defense Sutra tricolour emblem" width="46" height="46" /><span>DEFENSE SUTRA</span></a>
-<nav class="ds-nav-links" aria-label="Main navigation"><a href="/insights/">Insights</a><a href="/#videos">Videos</a><a href="/store/">Store</a><a href="/#about">About</a></nav>
-<div class="ds-nav-actions"><a class="ds-button" href="/store/">Browse Books <span aria-hidden="true">↗</span></a></div>
-</div></header>
+<SiteHeader active="store" />
 <main class="wrap"><h1>Your reading list</h1><p class="intro">Review your selected books, apply an eligible campaign code and compare the complete catalogue bundle. Prices are recalculated by the Store API.</p>
 <div class="layout">
 <section class="panel"><h2>Selected books</h2><div id="cart-lines"><div class="empty">Loading your reading list…</div></div><div id="upgrade" class="upgrade" hidden><h3>Get the complete catalogue</h3><p>Two or more individual book units qualify for a bundle upgrade. Choose one language for the complete bundle. Your selected books will be replaced by the bundle.</p><div class="field"><label for="bundle-language">BUNDLE LANGUAGE</label><select id="bundle-language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div><strong id="upgrade-difference">Checking bundle price…</strong><button id="upgrade-button" type="button" disabled>Upgrade to ₹199 bundle</button><div class="status" id="bundle-status"></div></div></section>

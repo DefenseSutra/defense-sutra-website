@@ -7,7 +7,9 @@ const articles = (await getCollection("insights"))
   .sort((a, b) => b.published.getTime() - a.published.getTime());
 const featured = articles.find((article) => article.featured) ?? articles[0];
 const latest = articles.filter((article) => article.slug !== featured.slug);
+import SiteHeader from "../../components/SiteHeader.astro";
 ---
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -33,7 +35,7 @@ const latest = articles.filter((article) => article.slug !== featured.slug);
   </style>
 </head>
 <body>
-  <header><div class="wrap nav"><a class="brand" href="/" aria-label="Defense Sutra home"><img class="brand-logo" src="/logo.svg" alt="Defense Sutra tricolour emblem" /><span>DEFENSE SUTRA</span></a><nav class="navlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/insights/">Insights</a><a href="/#videos">Videos</a><a href="/#store">Store</a></nav></div></header>
+  <SiteHeader active="insights" />
   <section class="hero"><div class="wrap"><a class="back-link" href="/" aria-label="Back to Defense Sutra homepage"><span aria-hidden="true">←</span> Back to homepage</a><div class="eyebrow">DEFENSE SUTRA · KNOWLEDGE DESK</div><h1>Insights that build understanding.</h1><p>Clear explainers and useful context on India's defence ecosystem, emerging technologies, aerospace and everyday preparedness.</p></div></section>
   <main class="wrap">
     <div class="filters" role="group" aria-label="Filter articles by category">

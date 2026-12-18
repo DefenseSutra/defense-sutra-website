@@ -1,6 +1,8 @@
 ---
 const year = new Date().getFullYear();
+import SiteHeader from "../../components/SiteHeader.astro";
 ---
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -36,12 +38,7 @@ footer{padding:24px 0;background:#0b1728;color:#b8c5d4;font-size:11px}footer .wr
 </style>
 </head>
 <body>
-<div class="ds-topline"><div class="ds-container ds-topline-inner"><span><strong>DEFENSE SUTRA</strong> &nbsp; Independent defence, technology and safety platform</span><span>INFORM &nbsp;·&nbsp; EDUCATE &nbsp;·&nbsp; EQUIP</span></div></div>
-<header class="ds-header"><div class="ds-container ds-nav">
-<a class="ds-brand" href="/" aria-label="Defense Sutra home"><img class="ds-brand-logo" src="/logo.svg" alt="Defense Sutra tricolour emblem" width="46" height="46" /><span>DEFENSE SUTRA</span></a>
-<nav class="ds-nav-links" aria-label="Main navigation"><a href="/insights/">Insights</a><a href="/#videos">Videos</a><a href="/store/">Store</a><a href="/#about">About</a></nav>
-<div class="ds-nav-actions"><a class="ds-button" href="/store/">Explore Store <span aria-hidden="true">↗</span></a></div>
-</div></header>
+<SiteHeader active="store" />
 <section class="hero"><div class="wrap"><div class="hero-inner"><div class="eyebrow">DEFENSE SUTRA · DIGITAL LIBRARY</div><h1>Prepare with knowledge.<br><span>Learn with confidence.</span></h1><p>Clear, carefully structured learning resources for NDA, CDS, AFCAT and other defence-exam aspirants. Choose your preferred language and build your reading list.</p><div class="hero-actions"><a class="button" href="#books">Explore books ↓</a><a class="button secondary" href="/insights/">Read free insights ↗</a></div></div></div></section>
 <main class="wrap">
 <section id="books"><div class="section-head"><div><div class="eyebrow">The collection</div><h2>Books for your preparation.</h2></div><p>Every title is offered as a complete English or Hindi edition. Select one language for each book; a single order must use one language throughout.</p></div>

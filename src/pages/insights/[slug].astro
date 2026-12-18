@@ -11,7 +11,9 @@ const allArticles = (await getCollection("insights", ({ data }) => data.status =
   .map(({ data }) => ({ ...data, slug: data.slug }));
 const related = allArticles.filter((item) => item.slug !== article.slug && item.category === article.category).slice(0, 2);
 const recommendations = related.length ? related : allArticles.filter((item) => item.slug !== article.slug).slice(0, 2);
+import SiteHeader from "../../components/SiteHeader.astro";
 ---
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -38,7 +40,7 @@ const recommendations = related.length ? related : allArticles.filter((item) => 
   </style>
 </head>
 <body>
-  <header><div class="wrap nav"><a class="brand" href="/" aria-label="Defense Sutra home"><img class="brand-logo" src="/logo.svg" alt="Defense Sutra tricolour emblem" /><span>DEFENSE SUTRA</span></a><nav class="navlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/insights/">All insights</a><a href="/#videos">Videos</a><a href="/#store">Store</a></nav></div></header>
+  <SiteHeader active="insights" />
   <nav class="wrap crumb" aria-label="Breadcrumb"><a class="back-link" href="/insights/" aria-label="Back to all insights"><span aria-hidden="true">←</span> Back to insights</a><a href="/">Home</a><span aria-hidden="true">/</span><a href="/insights/">All insights</a><span aria-hidden="true">/</span><span aria-current="page">{article.title}</span></nav>
   <main>
     <div class="wrap article-head"><div class="eyebrow">{article.category} · {article.type}</div><h1>{article.title}</h1><p class="dek">{article.excerpt}</p><div class="byline"><span>{article.published.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</span><span>{article.readTime}</span><span>Defense Sutra Editorial Desk</span></div></div>
