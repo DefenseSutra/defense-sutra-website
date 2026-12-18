@@ -44,7 +44,7 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
       const tokenMatches = retryHash.length > 0 && retryHash === prior.guest_access_token_hash;
       return json({ data: { orderId: prior.order_id, orderNumber: prior.order_number, totalMinor: prior.total_minor,
         paymentStatus: prior.payment_status, ...(tokenMatches ? { guestAccessToken: retryToken } : {}),
-        reused: true, checkoutEnabled: false } }, 200);
+        reused: true, checkoutEnabled: true } }, 200);
     }
 
     const quoteBody: Record<string, unknown> = {};
@@ -155,7 +155,7 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
     return json({ data: { orderId, orderNumber, currency: "INR", subtotalMinor, discountMinor, totalMinor,
       purchaseType: isBundle ? "bundle" : "individual", languageCode, itemCount: lines.length,
       guestAccessToken,
-      paymentStatus: "pending", orderStatus: "pending_payment", checkoutEnabled: false } }, 201);
+      paymentStatus: "pending", orderStatus: "pending_payment", checkoutEnabled: true } }, 201);
   } catch {
     // A simultaneous retry can win the unique idempotency-key insert. Re-read
     // the committed order so clients receive the same durable result.
@@ -165,7 +165,7 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
       ).bind(idempotencyKey).first<Record<string, unknown>>();
       if (prior) {
         return json({ data: { orderId: prior.order_id, orderNumber: prior.order_number, totalMinor: prior.total_minor,
-          paymentStatus: prior.payment_status, orderStatus: "pending_payment", reused: true, checkoutEnabled: false } }, 200);
+          paymentStatus: prior.payment_status, orderStatus: "pending_payment", reused: true, checkoutEnabled: true } }, 200);
       }
     } catch {
       // Preserve the generic retry response if the database is unavailable.
