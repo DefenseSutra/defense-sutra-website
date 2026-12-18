@@ -13,7 +13,6 @@ status: Draft
 published: 2026-12-18
 readTime: 12 min read
 featured: false
-cover: ""
 intro: >-
   Pakistan is facing renewed pressure from multiple internal security
   challenges. The December attacks on the Reko Diq mining project and the
