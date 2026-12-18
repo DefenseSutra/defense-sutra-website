@@ -1,4 +1,5 @@
 import { handleBookCommerce } from "./book-commerce";
+import { handleBookAdmin } from "./book-admin";
 import { handleBookOrders } from "./book-orders";
 import { handleDigitalAssets } from "./digital-assets";
 import { handleDigitalDownloads } from "./digital-downloads";
@@ -221,6 +222,27 @@ export default {
         headers.set("vary", "Origin");
       }
       return new Response(bookOrderResponse.body, { status: bookOrderResponse.status, headers });
+    }
+
+    if (url.pathname.startsWith("/api/v1/admin/books")) {
+      const admin = await requireAdmin(request, env);
+      if (!admin) return json({ error: "Administrator authentication required" }, 401, origin);
+      const bookAdminResponse = await handleBookAdmin(request, env, url.pathname, admin);
+      if (bookAdminResponse) {
+        const headers = new Headers(bookAdminResponse.headers);
+        if (origin) {
+          headers.set("access-control-allow-origin", origin);
+          headers.set("access-control-allow-methods", "GET, POST, PUT, OPTIONS");
+          headers.set("access-control-allow-headers", "content-type, x-file-name, cf-access-jwt-assertion");
+          headers.set("access-control-allow-credentials", "true");
+          headers.set("vary", "Origin");
+        }
+        return new Response(bookAdminResponse.body, { status: bookAdminResponse.status, headers });
+      }
+    }
+    if (url.pathname.startsWith("/api/v1/store/books/") && url.pathname.includes("/previews/")) {
+      const previewResponse = await handleBookAdmin(request, env, url.pathname, "");
+      if (previewResponse) return previewResponse;
     }
 
     const bookCommerceResponse = await handleBookCommerce(request, env.DB, url.pathname);
