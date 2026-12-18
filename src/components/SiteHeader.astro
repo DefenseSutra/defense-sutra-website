@@ -39,13 +39,13 @@ const { active = "home" } = Astro.props;
     const path = window.location.pathname;
     const hash = window.location.hash;
     let current = "";
-    if (path === "/") current = "home";
-    else if (path.startsWith("/insights")) current = "insights";
-    else if (hash === "#videos") current = "videos";
+    if (hash === "#videos") current = "videos";
     else if (hash === "#about") current = "about";
+    else if (path.startsWith("/insights")) current = "insights";
+    else if (path === "/") current = "home";
     document.querySelectorAll(".ds-site-links a").forEach((link) => {
       const url = new URL(link.href, window.location.origin);
-      const key = url.pathname === "/" ? "home" : url.pathname.startsWith("/insights") ? "insights" : url.hash === "#videos" ? "videos" : url.hash === "#about" ? "about" : "";
+      const key = url.hash === "#videos" ? "videos" : url.hash === "#about" ? "about" : url.pathname.startsWith("/insights") ? "insights" : url.pathname === "/" ? "home" : "";
       if (key && key === current) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
