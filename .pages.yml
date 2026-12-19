@@ -8,6 +8,15 @@ content:
     type: collection
     path: src/content/insights
     large: true
+    actions:
+      - name: make-featured
+        label: Make this article featured
+        workflow: pages-cms-feature-article.yml
+        scope: entry
+        confirm:
+          title: Make this article featured?
+          message: The selected article will become the only featured article on the website. The article currently featured will automatically be unfeatured. Review your selection before continuing.
+          button: Make this article featured
     filename: "{slug}.md"
     view:
       primary: title
