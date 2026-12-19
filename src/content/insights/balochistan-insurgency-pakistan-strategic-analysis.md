@@ -12,7 +12,7 @@ type: News analysis
 status: Published
 published: 2026-12-17
 readTime: 14 min read
-featured: false
+featured: true
 cover: /uploads/Rocky Mountain Convoy Overwatch.png
 intro: >-
   The December 15 violence in Balochistan is not an isolated security incident.
