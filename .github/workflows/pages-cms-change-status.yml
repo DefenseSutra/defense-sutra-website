@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       payload:
-        description: Pages CMS action context
+        description: Pages CMS action context as JSON
         required: true
         type: string
 
@@ -19,25 +19,38 @@ jobs:
         uses: actions/github-script@v8
         with:
           script: |
-            const payload = JSON.parse(core.getInput('payload'));
+            const raw = context.payload.inputs?.payload;
+            if (!raw) {
+              core.setFailed('Pages CMS did not provide its action payload.');
+              return;
+            }
+
+            let payload;
+            try {
+              payload = JSON.parse(raw);
+            } catch {
+              core.setFailed('The Pages CMS action payload was not valid JSON.');
+              return;
+            }
+
             const allowed = ['Draft', 'Review', 'Published'];
             const status = payload.inputs?.status;
             const owner = payload.repository?.owner;
             const repo = payload.repository?.repo;
-            const branch = (payload.repository?.ref || '').replace(/^refs\/heads\//, '');
+            const branch = payload.repository?.ref;
             const path = payload.context?.path;
 
             if (!allowed.includes(status)) {
-              core.setFailed('Invalid publishing status.');
+              core.setFailed('Select Draft, Review or Published.');
               return;
             }
             if (owner !== context.repo.owner || repo !== context.repo.repo) {
-              core.setFailed('Repository context did not match this workflow.');
+              core.setFailed('The action repository did not match this workflow.');
               return;
             }
             if (!branch || !path || payload.context?.type !== 'entry' ||
                 !path.startsWith('src/content/insights/') || !path.endsWith('.md')) {
-              core.setFailed('This action can only update an Insights article Markdown file.');
+              core.setFailed('Open an article in Insights & Articles and run this action there.');
               return;
             }
 
@@ -45,27 +58,28 @@ jobs:
               owner, repo, path, ref: branch
             });
             if (Array.isArray(file.data) || !file.data.content) {
-              core.setFailed('Could not read the selected article.');
+              core.setFailed('The selected article could not be found on branch ' + branch + '.');
               return;
             }
 
             const original = Buffer.from(file.data.content, 'base64').toString('utf8');
-            const frontmatter = original.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+            const frontmatter = original.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---/);
             if (!frontmatter) {
               core.setFailed('Article frontmatter could not be parsed; no changes were made.');
               return;
             }
 
-            const updatedFrontmatter = frontmatter[1].replace(
-              /^status:\s*.*$/m,
-              'status: ' + status
-            );
-            if (updatedFrontmatter === frontmatter[1]) {
-              core.setFailed('The article has no status field; no changes were made.');
+            if (!/^status:\\s*.*$/m.test(frontmatter[1])) {
+              core.setFailed('The selected article has no status field; no changes were made.');
               return;
             }
 
+            const updatedFrontmatter = frontmatter[1].replace(
+              /^status:\\s*.*$/m,
+              'status: ' + status
+            );
             const updated = original.replace(frontmatter[1], updatedFrontmatter);
+
             await github.rest.repos.createOrUpdateFileContents({
               owner, repo, path,
               message: 'Set article publishing status to ' + status,
@@ -73,4 +87,5 @@ jobs:
               sha: file.data.sha,
               branch
             });
+
             core.info('Updated ' + path + ' to ' + status + ' on ' + branch + '.');
