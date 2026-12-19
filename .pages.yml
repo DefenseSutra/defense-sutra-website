@@ -12,15 +12,14 @@ content:
       - name: change-publishing-status
         label: Change publishing status
         workflow: pages-cms-change-status.yml
-        ref: current
         scope: entry
         confirm:
-          title: Update article visibility?
-          message: Published makes this article public after the production branch is updated. Draft removes it from the public article listing after deployment. Review keeps it in editorial review.
-          button: Update status
+          title: Confirm publishing status change
+          message: Review the selected value below. Select Published to publish this article, Draft to unpublish it, or Review to keep it under editorial review. Press Save to apply the selected status.
+          button: Save status
         fields:
           - name: status
-            label: New publishing status
+            label: Selected publishing status
             type: select
             required: true
             default: Draft
