@@ -463,3 +463,19 @@ Security/launch gate:
 - Configure credentials only as Cloudflare Worker secrets, never repository variables or committed files.
 - Use Razorpay test mode and a test webhook before considering production.
 - The checkout must retain the guest token securely; do not expose it in URLs or analytics. A dedicated verified-email account and recovery flow remains necessary before broad customer launch.
+
+## 17. Approved promotional code — PKMKB (19 December 2026)
+
+The owner has approved **PKMKB** as the promotional code for the Defense Sutra digital-book launch. Record this as the canonical code in the store implementation and campaign configuration.
+
+- **Code:** `PKMKB` (case-insensitive input; normalize to uppercase for storage and matching).
+- **Eligible customer:** Any customer who enters the valid code and meets the server-side campaign eligibility rules. Do not restrict it to a manually pre-approved customer list unless the owner later changes this rule.
+- **Individual-book benefit:** One eligible ₹99 individual book in an order receives the ₹88 discount, making that book ₹11. Other individual books in the same order remain at ₹99. The code may discount only one eligible book per order.
+- **Bundle pricing:** The complete catalogue bundle remains ₹199. The individual-book code does not stack with bundle pricing or bundle-upgrade quotes.
+- **First-500 bundle campaign:** Customers who purchase a qualifying bundle count toward the first 500 only after successful verified payment. Pending orders, abandoned carts and failed payments do not count. The code itself does not bypass bundle eligibility or campaign capacity rules.
+- **One-year reader benefit:** Every customer who successfully purchases at least one qualifying book is eligible for new publications for one year. The period starts from the first qualifying verified payment, not account registration. A later qualifying purchase during an active period extends the benefit by one year. Guest customers may register later using and verifying the purchase email to link their purchase.
+- **Payment and fulfilment:** The promotional discount, campaign qualification and reader benefit must be calculated and recorded server-side after trusted payment verification. Never grant benefits based only on client-side code entry or a pending order.
+- **Security and abuse controls:** Validate the code against an active campaign record, enforce the one-book-per-order limit, reject stacking, and record code usage against the verified order. Keep the code out of private secrets; it is a customer-facing campaign code, not an authentication credential.
+- **Activation status:** Approved and recorded for implementation. Do not treat the campaign as live or accept paid orders until the existing Razorpay, webhook, entitlement and launch-certification gates are complete and the owner explicitly approves production activation.
+
+This section records the owner's explicit decision on the campaign code and does not change the previously approved prices or benefits.
