@@ -1,0 +1,123 @@
+name: Pages CMS — Create isolated article preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS action context as JSON
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create preview branch and pull request
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const raw = context.payload.inputs?.payload;
+            if (!raw) { core.setFailed('Pages CMS did not provide its action payload.'); return; }
+            let payload;
+            try { payload = JSON.parse(raw); }
+            catch { core.setFailed('The Pages CMS action payload was not valid JSON.'); return; }
+
+            const owner = payload.repository?.owner;
+            const repo = payload.repository?.repo;
+            const sourceBranch = payload.repository?.ref;
+            const path = payload.context?.path;
+            if (owner !== context.repo.owner || repo !== context.repo.repo ||
+                !sourceBranch || payload.context?.type !== 'entry' ||
+                payload.context?.name !== 'insights' ||
+                !path?.startsWith('src/content/insights/') || !path.endsWith('.md')) {
+              core.setFailed('Run Preview this article from an Insights & Articles entry in this repository.'); return;
+            }
+
+            const { data: sourceFile } = await github.rest.repos.getContent({
+              owner, repo, path, ref: sourceBranch
+            });
+            if (Array.isArray(sourceFile) || !sourceFile.content) {
+              core.setFailed('The selected article could not be read from ' + sourceBranch + '.'); return;
+            }
+            const original = Buffer.from(sourceFile.content, 'base64').toString('utf8');
+            const match = original.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+            if (!match) { core.setFailed('The selected article has invalid frontmatter.'); return; }
+            const fm = match[1];
+            const get = (key) => fm.match(new RegExp('^' + key + ':\\s*(.*)$', 'm'))?.[1]?.trim().replace(/^[\"']|[\"']$/g, '') || '';
+            const slug = get('slug');
+            if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || path !== 'src/content/insights/' + slug + '.md') {
+              core.setFailed('The article slug is invalid or does not match its filename.'); return;
+            }
+            const title = get('title') || slug;
+            const previewBranch = 'editorial-preview/' + slug + '-' + context.runNumber;
+
+            const { data: mainRef } = await github.rest.git.getRef({ owner, repo, ref: 'heads/main' });
+            await github.rest.git.createRef({
+              owner, repo, ref: 'refs/heads/' + previewBranch, sha: mainRef.object.sha
+            });
+
+            // Copy the selected article to an isolated branch and mark only that preview copy as Published.
+            const previewContent = original.replace(
+              match[1],
+              match[1].replace(/^status:\\s*.*$/m, 'status: Published')
+            );
+            let existingArticle;
+            try {
+              const response = await github.rest.repos.getContent({ owner, repo, path, ref: previewBranch });
+              if (!Array.isArray(response.data)) existingArticle = response.data;
+            } catch (error) { if (error.status !== 404) throw error; }
+            const articleArgs = {
+              owner, repo, path,
+              message: 'Prepare isolated preview for ' + title,
+              content: Buffer.from(previewContent, 'utf8').toString('base64'),
+              branch: previewBranch
+            };
+            if (existingArticle?.sha) articleArgs.sha = existingArticle.sha;
+            await github.rest.repos.createOrUpdateFileContents(articleArgs);
+
+            const cover = get('cover');
+            if (cover?.startsWith('/uploads/') && !cover.includes('..')) {
+              const assetPath = 'public' + cover;
+              const { data: sourceAsset } = await github.rest.repos.getContent({
+                owner, repo, path: assetPath, ref: sourceBranch
+              });
+              if (Array.isArray(sourceAsset) || !sourceAsset.content) {
+                core.setFailed('The article cover image is missing from the source branch: ' + assetPath); return;
+              }
+              let existingAsset;
+              try {
+                const response = await github.rest.repos.getContent({ owner, repo, path: assetPath, ref: previewBranch });
+                if (!Array.isArray(response.data)) existingAsset = response.data;
+              } catch (error) { if (error.status !== 404) throw error; }
+              const assetArgs = {
+                owner, repo, path: assetPath,
+                message: 'Add cover image for article preview',
+                content: sourceAsset.content,
+                branch: previewBranch
+              };
+              if (existingAsset?.sha) assetArgs.sha = existingAsset.sha;
+              await github.rest.repos.createOrUpdateFileContents(assetArgs);
+            }
+
+            const { data: pr } = await github.rest.pulls.create({
+              owner, repo,
+              title: 'Preview: ' + title,
+              head: previewBranch,
+              base: 'main',
+              body: [
+                '## Editorial preview (not for publication)',
+                '',
+                'This pull request was generated by the Pages CMS Preview this article action.',
+                'The article is marked Published only on this isolated preview branch so Astro generates its page.',
+                'The live `main` branch and production article status have not been changed.',
+                '',
+                'Review the Cloudflare Pages deployment preview, article content, images, mobile layout and metadata.',
+                'Close this pull request after review. Do not merge it to publish.'
+              ].join('\n'),
+              draft: true
+            });
+            core.info('Preview pull request created: ' + pr.html_url);
