@@ -50,7 +50,7 @@ for (const filename of files) {
     }
   }
 
-  const urls = [...frontmatter.matchAll(/^\s+url:\s*(https:\/\/\S+)\s*$/gm)];
+  const urls = [...frontmatter.matchAll(/^\s+url:\s*["']?(https:\/\/[^\s"']+)["']?\s*$/gm)];
   if (status === "Published" && urls.length === 0) {
     errors.push(`${filename}: published articles must include at least one HTTPS source URL.`);
   }
