@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-18",
+  "books": [
+    {
+      "id": "ds-book-001",
+      "slug": "understanding-indias-defence-forces",
+      "title": "Understanding India's Defence Forces",
+      "subtitle": "A Student's Guide to the Indian Army, Navy and Air Force",
+      "summary": "An independent study guide for NDA, CDS, AFCAT and other defence entrance examinations. Covers India's defence institutions, the Army, Navy, Air Force, joint capabilities and examination preparation.",
+      "coverUrl": "/books/understanding-indias-defence-forces/cover.png",
+      "pdfUrl": "/books/understanding-indias-defence-forces/Defense_Sutra_Understanding_Indias_Defence_Forces.pdf",
+      "pageCount": 42,
+      "status": "draft",
+      "editions": [
+        {
+          "editionId": "ds-book-001-en",
+          "languageCode": "en",
+          "label": "English",
+          "priceINR": 99,
+          "format": "PDF",
+          "fileUrl": "/books/understanding-indias-defence-forces/Defense_Sutra_Understanding_Indias_Defence_Forces.pdf"
+        }
+      ]
+    }
+  ]
+}
