@@ -119,7 +119,8 @@ import SiteHeader from "../../components/SiteHeader.astro";
     if(discussion){
       const slug=discussion.dataset.articleSlug,list=document.querySelector("#comment-list"),form=document.querySelector("#comment-form"),status=document.querySelector("#comment-status"),modal=document.querySelector("#comment-modal"),counter=document.querySelector("#comment-counter"),endpoint="/api/comments/"+encodeURIComponent(slug);
       document.body.append(modal);
-      const postButton=form.querySelector('button[type="submit"]');\n      form.elements.comment.addEventListener("input",()=>{const value=form.elements.comment.value;counter.textContent=value.length.toLocaleString("en-IN")+" / 1,000";postButton.disabled=!value.trim();});
+      const postButton=form.querySelector('button[type="submit"]');
+      form.elements.comment.addEventListener("input",()=>{const value=form.elements.comment.value;counter.textContent=value.length.toLocaleString("en-IN")+" / 1,000";postButton.disabled=!value.trim();});
       const visitorKey="ds-reader-visitor";let visitorToken=localStorage.getItem(visitorKey);if(!visitorToken){visitorToken=crypto.randomUUID();localStorage.setItem(visitorKey,visitorToken);}
       const make=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=String(value??"");return n;};
       const request=async(url,options={})=>{const r=await fetch(url,{...options,headers:{"content-type":"application/json",...(options.headers||{})}}),p=await r.json().catch(()=>({}));if(!r.ok)throw new Error(p.error||"Comments are temporarily unavailable.");return p;};
