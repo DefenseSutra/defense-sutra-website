@@ -60,8 +60,19 @@ jobs:
             if (status === 'Published') {
               const fm = match[1];
               const scalar = (key) => {
-                const found = fm.match(new RegExp('^' + key + ':\\s*(.*)$', 'm'));
-                return found?.[1]?.trim().replace(/^[\"']|[\"']$/g, '') || '';
+                const lines = fm.split(/\r?\n/);
+                const index = lines.findIndex((line) => new RegExp('^' + key + ':(?:\\s|$)').test(line));
+                if (index < 0) return '';
+                const raw = lines[index].slice(key.length + 1).trim();
+                if (raw === '>' || raw === '>-' || raw === '|' || raw === '|-') {
+                  const parts = [];
+                  for (let i = index + 1; i < lines.length; i++) {
+                    if (lines[i].trim() && !/^\s/.test(lines[i])) break;
+                    if (lines[i].trim()) parts.push(lines[i].trim());
+                  }
+                  return parts.join(raw.startsWith('>') ? ' ' : '\n').trim();
+                }
+                return raw.replace(/^["']|["']$/g, '');
               };
               const problems = [];
               const slug = scalar('slug');
