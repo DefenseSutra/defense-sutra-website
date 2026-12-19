@@ -7,6 +7,22 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const article = { ...entry.data, slug: entry.data.slug };
+const seoTitle = article.seoTitle || article.title;
+const seoDescription = article.seoDescription || article.excerpt;
+const canonicalUrl = new URL("/insights/" + article.slug + "/", Astro.site).toString();
+const socialImage = article.cover ? new URL(article.cover, Astro.site).toString() : new URL("/logo.svg", Astro.site).toString();
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: seoTitle,
+  description: seoDescription,
+  datePublished: article.published.toISOString(),
+  dateModified: article.published.toISOString(),
+  mainEntityOfPage: canonicalUrl,
+  image: socialImage,
+  author: { "@type": "Organization", name: "Defense Sutra Editorial Desk" },
+  publisher: { "@type": "Organization", name: "Defense Sutra", logo: { "@type": "ImageObject", url: new URL("/logo.svg", Astro.site).toString() } }
+};
 const allArticles = (await getCollection("insights", ({ data }) => data.status === "Published"))
   .map(({ data }) => ({ ...data, slug: data.slug }));
 const related = allArticles.filter((item) => item.slug !== article.slug && item.category === article.category).slice(0, 2);
@@ -23,9 +39,22 @@ import SiteHeader from "../../components/SiteHeader.astro";
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
   <link rel="shortcut icon" href="/favicon.svg?v=2" />
   <link rel="apple-touch-icon" href="/favicon.svg?v=2" />
-  <meta name="description" content={article.excerpt} />
+  <meta name="description" content={seoDescription} />
+  <link rel="canonical" href={canonicalUrl} />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Defense Sutra" />
+  <meta property="og:title" content={seoTitle} />
+  <meta property="og:description" content={seoDescription} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={socialImage} />
+  <meta property="article:published_time" content={article.published.toISOString()} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={seoTitle} />
+  <meta name="twitter:description" content={seoDescription} />
+  <meta name="twitter:image" content={socialImage} />
   <meta name="theme-color" content="#10233d" />
-  <title>{article.title} | Defense Sutra</title>
+  <title>{seoTitle} | Defense Sutra</title>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />
   <style>
     :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#19283d;background:#fff;--navy:#10233d;--blue:#245b9b;--muted:#66758a;--line:#e3e9f0;--gold:#b18a43}
     *{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}.wrap{width:min(1100px,calc(100% - 44px));margin:auto}
@@ -45,12 +74,12 @@ import SiteHeader from "../../components/SiteHeader.astro";
   <nav class="wrap crumb" aria-label="Breadcrumb"><a class="back-link" href="/insights/" aria-label="Back to all insights"><span aria-hidden="true">←</span> Back to insights</a><a href="/">Home</a><span aria-hidden="true">/</span><a href="/insights/">All insights</a><span aria-hidden="true">/</span><span aria-current="page">{article.title}</span></nav>
   <main>
     <div class="wrap article-head"><div class="eyebrow">{article.category} · {article.type}</div><h1>{article.title}</h1><p class="dek">{article.excerpt}</p><div class="byline"><span>{article.published.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</span><span>{article.readTime}</span><span>Defense Sutra Editorial Desk</span></div></div>
-    {article.cover ? <div class="wrap cover"><img class="cover-image" src={article.cover} alt={article.title} /></div> : <div class="wrap cover" role="img" aria-label="Defense Sutra editorial cover artwork">DS</div>}
+    {article.cover ? <div class="wrap cover"><img class="cover-image" src={article.cover} alt={article.coverAlt || article.title} /></div> : <div class="wrap cover" role="img" aria-label="Defense Sutra editorial cover artwork">DS</div>}
     <div class="wrap layout">
       <article class="prose">
         <p class="intro">{article.intro}</p>
         <Content />
-        <div class="note"><strong>Editorial note:</strong> This is a foundational explainer, not a live operational update. Defence capabilities, policies and official positions can change; consult the linked primary sources for the latest authoritative information.</div>
+        {article.editorialNote && <div class="note"><strong>Editorial note:</strong> {article.editorialNote}</div>}
       </article>
       <aside><div class="aside-title">Primary resources</div>{article.sources.map((source) => <a class="source" href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a>)}<button class="share" id="share-article" type="button">Share this article ↗</button></aside>
     </div>
