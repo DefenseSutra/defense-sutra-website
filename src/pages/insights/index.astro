@@ -80,7 +80,7 @@ import SiteHeader from "../../components/SiteHeader.astro";
         if (show) visible++;
       });
       filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.category === activeCategory)));
-      if (empty) empty.style.display = visible ? "none" : "block";
+      if (empty) empty.style.display = cards.length === 0 || visible ? "none" : "block";
     }
     filters.forEach((button) => button.addEventListener("click", () => { activeCategory = button.dataset.category || "All"; applyFilters(); }));
     search?.addEventListener("input", applyFilters);
