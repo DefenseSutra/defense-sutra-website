@@ -118,7 +118,8 @@ import SiteHeader from "../../components/SiteHeader.astro";
     const discussion=document.querySelector("#reader-comments");
     if(discussion){
       const slug=discussion.dataset.articleSlug,list=document.querySelector("#comment-list"),form=document.querySelector("#comment-form"),status=document.querySelector("#comment-status"),modal=document.querySelector("#comment-modal"),counter=document.querySelector("#comment-counter"),endpoint="/api/comments/"+encodeURIComponent(slug);
-      document.body.append(modal);\n      form.elements.comment.addEventListener("input",()=>{counter.textContent=form.elements.comment.value.length.toLocaleString("en-IN")+" / 1,000";});
+      document.body.append(modal);
+      form.elements.comment.addEventListener("input",()=>{counter.textContent=form.elements.comment.value.length.toLocaleString("en-IN")+" / 1,000";});
       const visitorKey="ds-reader-visitor";let visitorToken=localStorage.getItem(visitorKey);if(!visitorToken){visitorToken=crypto.randomUUID();localStorage.setItem(visitorKey,visitorToken);}
       const make=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=String(value??"");return n;};
       const request=async(url,options={})=>{const r=await fetch(url,{...options,headers:{"content-type":"application/json",...(options.headers||{})}}),p=await r.json().catch(()=>({}));if(!r.ok)throw new Error(p.error||"Comments are temporarily unavailable.");return p;};
