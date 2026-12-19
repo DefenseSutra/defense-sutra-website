@@ -12,7 +12,7 @@ type: News analysis
 status: Published
 published: 2026-12-17
 readTime: 14 min read
-featured: false
+featured: true
 cover: /uploads/Rocky Mountain Convoy Overwatch.png
 intro: >-
   The December 15 violence in Balochistan is not an isolated security incident.
@@ -22,22 +22,22 @@ intro: >-
   analysis separates confirmed reporting from claims and examines what the
   escalation could mean for Pakistan and the wider region.
 sources:
-  - label: "Reuters — December 16 reporting on the Pasni attack and Reko Diq"
-    url: "https://www.reuters.com/world/asia-pacific/militants-kill-10-civilians-soldier-pakistan-after-barrick-mine-attack-this-2026-12-16/"
-  - label: "Associated Press — Pasni coastal highway attack"
-    url: "https://apnews.com/article/73760c003f55aed2f4c22c0d48f7a90c"
-  - label: "Al Jazeera — Balochistan attack and competing accounts"
-    url: "https://www.aljazeera.com/news/2026/12/16/separatists-attack-highway-in-pakistans-balochistan-killing-10-civilians"
-  - label: "Human Rights Commission of Pakistan — Balochistan fact-finding mission"
-    url: "https://hrcp-web.org/hrcpweb/political-dialogue-human-rights-in-balochistan-to-restore-trust-resolve-conflict/"
+  - label: Reuters — December 16 reporting on the Pasni attack and Reko Diq
+    url: https://www.reuters.com/world/asia-pacific/militants-kill-10-civilians-soldier-pakistan-after-barrick-mine-attack-this-2026-12-16/
+  - label: Associated Press — Pasni coastal highway attack
+    url: https://apnews.com/article/73760c003f55aed2f4c22c0d48f7a90c
+  - label: Al Jazeera — Balochistan attack and competing accounts
+    url: https://www.aljazeera.com/news/2026/12/16/separatists-attack-highway-in-pakistans-balochistan-killing-10-civilians
+  - label: Human Rights Commission of Pakistan — Balochistan fact-finding mission
+    url: https://hrcp-web.org/hrcpweb/political-dialogue-human-rights-in-balochistan-to-restore-trust-resolve-conflict/
   - label: "Carnegie Endowment — Balochistan: The State Versus the Nation"
-    url: "https://carnegieendowment.org/research/2013/04/balochistan-the-state-versus-the-nation"
+    url: https://carnegieendowment.org/research/2013/04/balochistan-the-state-versus-the-nation
   - label: "Uppsala Conflict Data Program — Pakistan: Balochistan"
-    url: "https://ucdp.uu.se/conflict/325"
-  - label: "US Federal Register — BLA Foreign Terrorist Organization designation, 2025"
-    url: "https://www.federalregister.gov/documents/2025/08/12/2025-15292/foreign-terrorist-organization-designation-of-balochistan-liberation-army"
+    url: https://ucdp.uu.se/conflict/325
+  - label: US Federal Register — BLA Foreign Terrorist Organization designation, 2025
+    url: https://www.federalregister.gov/documents/2025/08/12/2025-15292/foreign-terrorist-organization-designation-of-balochistan-liberation-army
   - label: "UK House of Commons Library — Balochistan: Pakistan’s forgotten conflict"
-    url: "https://researchbriefings.files.parliament.uk/documents/SN06106/SN06106.pdf"
+    url: https://researchbriefings.files.parliament.uk/documents/SN06106/SN06106.pdf
 ---
 ## The latest attack: what is known
 
