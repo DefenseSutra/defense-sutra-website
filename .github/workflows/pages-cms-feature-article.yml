@@ -59,16 +59,16 @@ jobs:
             }
 
             const selectedText = Buffer.from(selectedFile.content, 'base64').toString('utf8');
-            const selectedFrontmatter = selectedText.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---/);
+            const selectedFrontmatter = selectedText.match(/^---\r?\n([\s\S]*?)\r?\n---/);
             if (!selectedFrontmatter) {
               core.setFailed('The selected article has invalid frontmatter.');
               return;
             }
-            if (!/^status:\\s*Published\\s*$/m.test(selectedFrontmatter[1])) {
+            if (!/^status:\s*Published\s*$/m.test(selectedFrontmatter[1])) {
               core.setFailed('Only a Published article can be featured. Publish the article first.');
               return;
             }
-            const titleMatch = selectedFrontmatter[1].match(/^title:\\s*(.+)$/m);
+            const titleMatch = selectedFrontmatter[1].match(/^title:\s*(.+)$/m);
             const selectedTitle = titleMatch ? titleMatch[1].replace(/^["']|["']$/g, '') : selectedPath.split('/').pop();
             const directory = 'src/content/insights';
             const { data: entries } = await github.rest.repos.getContent({
@@ -86,17 +86,17 @@ jobs:
               });
               if (Array.isArray(file) || !file.content) continue;
               const original = Buffer.from(file.content, 'base64').toString('utf8');
-              const match = original.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---/);
+              const match = original.match(/^---\r?\n([\s\S]*?)\r?\n---/);
               if (!match) continue;
               const shouldFeature = entry.path === selectedPath;
-              const current = /^featured:\\s*true\\s*$/m.test(match[1]);
-              const hasField = /^featured:\\s*.*$/m.test(match[1]);
+              const current = /^featured:\s*true\s*$/m.test(match[1]);
+              const hasField = /^featured:\s*.*$/m.test(match[1]);
               if (current === shouldFeature && hasField) continue;
               let updatedFrontmatter;
               if (hasField) {
-                updatedFrontmatter = match[1].replace(/^featured:\\s*.*$/m, 'featured: ' + shouldFeature);
+                updatedFrontmatter = match[1].replace(/^featured:\s*.*$/m, 'featured: ' + shouldFeature);
               } else {
-                updatedFrontmatter = match[1] + '\\nfeatured: ' + shouldFeature;
+                updatedFrontmatter = match[1] + '\nfeatured: ' + shouldFeature;
               }
               const updated = original.replace(match[1], updatedFrontmatter);
               await github.rest.repos.createOrUpdateFileContents({
