@@ -4,6 +4,7 @@ import { handleBookOrders } from "./book-orders";
 import { handleDigitalAssets } from "./digital-assets";
 import { handleDigitalDownloads } from "./digital-downloads";
 import { handleRazorpay } from "./razorpay";
+import { handleReaderComments } from "./reader-comments";
 
 export interface Env {
   DB: D1Database;
@@ -167,6 +168,9 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const origin = allowedOrigin(request, env);
+
+    const readerCommentsResponse = await handleReaderComments(request, env, url.pathname);
+    if (readerCommentsResponse) return readerCommentsResponse;
 
     if (request.method === "OPTIONS") {
       if (!origin) return json({ error: "Origin not allowed" }, 403);
