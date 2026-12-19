@@ -1,41 +1,47 @@
 ---
 title: >-
-  Pakistan Under Pressure: A New Wave of Attacks, Balochistan Insurgency and
-  the Growing Regional Security Challenge
+  Pakistan Under Pressure: A New Wave of Attacks, Balochistan Insurgency and the
+  Growing Regional Security Challenge
 slug: pakistan-under-pressure-balochistan-insurgency-regional-security
 excerpt: >-
   A defence analysis of the December 2026 attacks in Balochistan, Pakistan’s
-  wider militant threat, disputed allegations of foreign involvement, and
-  the risks facing regional stability and strategic investment.
+  wider militant threat, disputed allegations of foreign involvement, and the
+  risks facing regional stability and strategic investment.
 category: International Defence
 type: News analysis
-status: Draft
+status: Published
 published: 2026-12-18
 readTime: 12 min read
 featured: false
+cover: /uploads/Explosive Sunset Over Coastal Industrial Port.png
 intro: >-
   Pakistan is facing renewed pressure from multiple internal security
   challenges. The December attacks on the Reko Diq mining project and the
   coastal area around Pasni have drawn attention to Balochistan’s long-running
-  insurgency, while violence involving the Pakistani Taliban and tensions
-  with Afghanistan add a wider regional dimension. This analysis separates
-  confirmed reporting from official allegations and examines the implications
-  for Pakistan, India, Afghanistan, China and the United States.
+  insurgency, while violence involving the Pakistani Taliban and tensions with
+  Afghanistan add a wider regional dimension. This analysis separates confirmed
+  reporting from official allegations and examines the implications for
+  Pakistan, India, Afghanistan, China and the United States.
 sources:
-  - label: "Reuters — Militants kill civilians and soldier in Balochistan, 16 December 2026"
-    url: "https://www.reuters.com/world/asia-pacific/militants-kill-10-civilians-soldier-pakistan-after-barrick-mine-attack-this-2026-12-16/"
-  - label: "Reuters — Barrick evacuates remaining personnel from Reko Diq, 16 December 2026"
-    url: "https://www.reuters.com/world/asia-pacific/barrick-evacuates-all-remaining-people-reko-diq-mine-after-militant-attack-memo-2026-12-16/"
-  - label: "Reuters — Reko Diq attack and investment risks, 12 December 2026"
-    url: "https://www.reuters.com/world/asia-pacific/security-fears-then-hostage-taking-barricks-dashed-dream-mining-riches-pakistan-2026-12-12/"
-  - label: "Associated Press — Pasni coastal highway attack, 16 December 2026"
-    url: "https://apnews.com/article/73760c003f55aed2f4c22c0d48f7a90c"
-  - label: "Al Jazeera — Pakistan’s claims of Indian and Afghan support, 18 December 2026"
-    url: "https://www.aljazeera.com/news-analysis/2026/12/18/whats-behind-pakistans-claim-of-indian-afghan-support-for-baloch-rebels"
-  - label: "Al Jazeera — Pasni attack and Balochistan context, 16 December 2026"
-    url: "https://www.aljazeera.com/news/2026/12/16/separatists-attack-highway-in-pakistans-balochistan-killing-10-civilians"
+  - label: >-
+      Reuters — Militants kill civilians and soldier in Balochistan, 16 December
+      2026
+    url: https://www.reuters.com/world/asia-pacific/militants-kill-10-civilians-soldier-pakistan-after-barrick-mine-attack-this-2026-12-16/
+  - label: >-
+      Reuters — Barrick evacuates remaining personnel from Reko Diq, 16 December
+      2026
+    url: https://www.reuters.com/world/asia-pacific/barrick-evacuates-all-remaining-people-reko-diq-mine-after-militant-attack-memo-2026-12-16/
+  - label: Reuters — Reko Diq attack and investment risks, 12 December 2026
+    url: https://www.reuters.com/world/asia-pacific/security-fears-then-hostage-taking-barricks-dashed-dream-mining-riches-pakistan-2026-12-12/
+  - label: Associated Press — Pasni coastal highway attack, 16 December 2026
+    url: https://apnews.com/article/73760c003f55aed2f4c22c0d48f7a90c
+  - label: >-
+      Al Jazeera — Pakistan’s claims of Indian and Afghan support, 18 December
+      2026
+    url: https://www.aljazeera.com/news-analysis/2026/12/18/whats-behind-pakistans-claim-of-indian-afghan-support-for-baloch-rebels
+  - label: Al Jazeera — Pasni attack and Balochistan context, 16 December 2026
+    url: https://www.aljazeera.com/news/2026/12/16/separatists-attack-highway-in-pakistans-balochistan-killing-10-civilians
 ---
-
 ## Pakistan’s security situation: a renewed warning
 
 Pakistan is confronting a difficult security environment. Two high-profile attacks in Balochistan in December 2026 have highlighted the continued reach of separatist armed groups and the vulnerability of major economic projects. At the same time, Pakistan faces a separate militant challenge from the Tehreek-e-Taliban Pakistan (TTP), alongside persistent tensions with the Taliban authorities in Afghanistan.
