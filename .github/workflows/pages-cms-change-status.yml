@@ -1,4 +1,4 @@
-name: Pages CMS — Change article publishing status
+name: Pages CMS — Publish or unpublish article
 
 on:
   workflow_dispatch:
@@ -15,7 +15,8 @@ jobs:
   change-status:
     runs-on: ubuntu-latest
     steps:
-      - name: Update the selected article status
+      - name: Validate request and update the CMS branch
+        id: publish
         uses: actions/github-script@v8
         with:
           script: |
@@ -50,42 +51,97 @@ jobs:
             }
             if (!branch || !path || payload.context?.type !== 'entry' ||
                 !path.startsWith('src/content/insights/') || !path.endsWith('.md')) {
-              core.setFailed('Open an article in Insights & Articles and run this action there.');
+              core.setFailed('Run this action from an article in Insights & Articles.');
               return;
             }
 
-            const file = await github.rest.repos.getContent({
+            const sourceFile = await github.rest.repos.getContent({
               owner, repo, path, ref: branch
             });
-            if (Array.isArray(file.data) || !file.data.content) {
-              core.setFailed('The selected article could not be found on branch ' + branch + '.');
+            if (Array.isArray(sourceFile.data) || !sourceFile.data.content) {
+              core.setFailed('The selected article was not found on ' + branch + '.');
               return;
             }
 
-            const original = Buffer.from(file.data.content, 'base64').toString('utf8');
-            const frontmatter = original.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+            const original = Buffer.from(sourceFile.data.content, 'base64').toString('utf8');
+            const frontmatter = original.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---/);
             if (!frontmatter) {
               core.setFailed('Article frontmatter could not be parsed; no changes were made.');
               return;
             }
-
-            if (!/^status:\s*.*$/m.test(frontmatter[1])) {
+            if (!/^status:\\s*.*$/m.test(frontmatter[1])) {
               core.setFailed('The selected article has no status field; no changes were made.');
               return;
             }
 
             const updatedFrontmatter = frontmatter[1].replace(
-              /^status:\s*.*$/m,
+              /^status:\\s*.*$/m,
               'status: ' + status
             );
-            const updated = original.replace(frontmatter[1], updatedFrontmatter);
+            const updatedContent = original.replace(frontmatter[1], updatedFrontmatter);
+            const encodedContent = Buffer.from(updatedContent, 'utf8').toString('base64');
 
             await github.rest.repos.createOrUpdateFileContents({
               owner, repo, path,
-              message: 'Set article publishing status to ' + status,
-              content: Buffer.from(updated, 'utf8').toString('base64'),
-              sha: file.data.sha,
+              message: 'Set article status to ' + status + ' (CMS branch)',
+              content: encodedContent,
+              sha: sourceFile.data.sha,
               branch
             });
 
-            core.info('Updated ' + path + ' to ' + status + ' on ' + branch + '.');
+            core.setOutput('status', status);
+            core.setOutput('path', path);
+            core.setOutput('source_branch', branch);
+            core.setOutput('content_base64', encodedContent);
+            core.info('Saved ' + status + ' to CMS branch ' + branch + '.');
+
+      - name: Sync the selected article to production branch
+        if: success()
+        uses: actions/github-script@v8
+        env:
+          ARTICLE_PATH: ${{ steps.publish.outputs.path }}
+          ARTICLE_STATUS: ${{ steps.publish.outputs.status }}
+          SOURCE_BRANCH: ${{ steps.publish.outputs.source_branch }}
+          ARTICLE_CONTENT_BASE64: ${{ steps.publish.outputs.content_base64 }}
+        with:
+          script: |
+            const path = process.env.ARTICLE_PATH;
+            const status = process.env.ARTICLE_STATUS;
+            const sourceBranch = process.env.SOURCE_BRANCH;
+            const content = process.env.ARTICLE_CONTENT_BASE64;
+            if (!path || !status || !sourceBranch || !content) {
+              core.setFailed('The article update was saved, but production sync inputs were missing.');
+              return;
+            }
+
+            if (sourceBranch === 'main') {
+              core.info('CMS is already editing main; no separate production sync is needed.');
+              return;
+            }
+
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            let existing;
+            try {
+              const response = await github.rest.repos.getContent({
+                owner, repo, path, ref: 'main'
+              });
+              if (Array.isArray(response.data)) {
+                core.setFailed('The production path resolved to a directory, not an article.');
+                return;
+              }
+              existing = response.data;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+
+            const args = {
+              owner, repo, path,
+              message: 'Sync article status ' + status + ' from editorial CMS',
+              content,
+              branch: 'main'
+            };
+            if (existing?.sha) args.sha = existing.sha;
+
+            await github.rest.repos.createOrUpdateFileContents(args);
+            core.info('Synced ' + path + ' with status ' + status + ' to main. The production-branch push will trigger the site build/deployment integration.');
