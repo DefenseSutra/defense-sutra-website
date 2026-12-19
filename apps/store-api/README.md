@@ -74,3 +74,15 @@ Important limitations:
 - The guest access token is generated with the pending book order and is order-scoped; retain it securely in the checkout flow. A dedicated verified-email account/login and recovery flow is still required for account-based purchase history and lost-token recovery.
 - The webhook currently processes `payment.captured`. Refunds, chargebacks, failed-payment reconciliation, campaign counter qualification, coupon redemption, one-year reader-benefit activation and purchase email delivery remain outstanding.
 - Do not deploy live checkout until Razorpay test-mode end-to-end tests, webhook retry/idempotency tests, account/email verification, refunds and operational monitoring are complete.
+
+
+## Reader comments (initial public release)
+
+- `GET /api/v1/public/comments/:articleSlug` — list public comments and replies for a published article.
+- `POST /api/v1/public/comments/:articleSlug` — create a comment or reply. Required JSON fields: `name`, `email`, `comment`; optional `parentId`. The `website` field is a honeypot.
+- `POST /api/v1/public/comments/:commentId/like` — toggle a reader like using a browser-generated anonymous visitor token.
+- `POST /api/v1/public/comments/:commentId/report` — record a reader report.
+
+Migration `0005_reader_comments.sql` creates the comment, like and report tables. In this initial release comments are published immediately; no moderation queue or admin approval is enabled. The author's email and hashed request IP are not exposed by the public read endpoint. A basic limit of five comments per IP hash per hour is applied. Likes and reports use pseudonymous browser tokens; they are not identity verification and can be reset by clearing browser storage.
+
+The Pages Function at `/api/comments/*` proxies the same-origin article UI requests to the Store API. Set the Pages `STORE_API_URL` variable to the deployed Store API Worker origin. Before enabling comments on production, deploy the updated Worker and apply D1 migration 0005 using the existing manual GitHub Actions migration workflow. Reports are stored as counts and do not automatically hide comments or trigger moderation in this release.
