@@ -8,6 +8,10 @@ on:
         required: true
         type: string
 
+concurrency:
+  group: defense-sutra-featured-insight
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -15,103 +19,80 @@ jobs:
   feature-article:
     runs-on: ubuntu-latest
     steps:
-      - name: Make the selected article the only featured article
+      - name: Validate request and make one article featured
         uses: actions/github-script@v8
         with:
           script: |
             const raw = context.payload.inputs?.payload;
-            if (!raw) {
-              core.setFailed('Pages CMS did not provide its action payload.');
-              return;
-            }
+            if (!raw) core.setFailed('Pages CMS did not provide its action payload.');
+            else {
+              let payload;
+              try { payload = JSON.parse(raw); }
+              catch { core.setFailed('The Pages CMS action payload was not valid JSON.'); return; }
 
-            let payload;
-            try {
-              payload = JSON.parse(raw);
-            } catch {
-              core.setFailed('The Pages CMS action payload was not valid JSON.');
-              return;
-            }
-
-            const owner = payload.repository?.owner;
-            const repo = payload.repository?.repo;
-            const branch = payload.repository?.ref;
-            const selectedPath = payload.context?.path;
-
-            if (owner !== context.repo.owner || repo !== context.repo.repo) {
-              core.setFailed('The action repository did not match this workflow.');
-              return;
-            }
-            if (!branch || payload.context?.type !== 'entry' ||
-                payload.context?.name !== 'insights' ||
-                !selectedPath?.startsWith('src/content/insights/') ||
-                !selectedPath.endsWith('.md')) {
-              core.setFailed('Run this action from an article in Insights & Articles.');
-              return;
-            }
-
-            const { data: selectedFile } = await github.rest.repos.getContent({
-              owner, repo, path: selectedPath, ref: branch
-            });
-            if (Array.isArray(selectedFile) || !selectedFile.content) {
-              core.setFailed('The selected article could not be read.');
-              return;
-            }
-
-            const selectedText = Buffer.from(selectedFile.content, 'base64').toString('utf8');
-            const selectedFrontmatter = selectedText.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-            if (!selectedFrontmatter) {
-              core.setFailed('The selected article has invalid frontmatter.');
-              return;
-            }
-            if (!/^status:\s*Published\s*$/m.test(selectedFrontmatter[1])) {
-              core.setFailed('Only a Published article can be featured. Publish the article first.');
-              return;
-            }
-            const titleMatch = selectedFrontmatter[1].match(/^title:\s*(.+)$/m);
-            const selectedTitle = titleMatch ? titleMatch[1].replace(/^["']|["']$/g, '') : selectedPath.split('/').pop();
-            const directory = 'src/content/insights';
-            const { data: entries } = await github.rest.repos.getContent({
-              owner, repo, path: directory, ref: branch
-            });
-            if (!Array.isArray(entries)) {
-              core.setFailed('The Insights collection could not be listed.');
-              return;
-            }
-
-            const changed = [];
-            for (const entry of entries.filter(item => item.type === 'file' && item.name.endsWith('.md'))) {
-              const { data: file } = await github.rest.repos.getContent({
-                owner, repo, path: entry.path, ref: branch
-              });
-              if (Array.isArray(file) || !file.content) continue;
-              const original = Buffer.from(file.content, 'base64').toString('utf8');
-              const match = original.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-              if (!match) continue;
-              const shouldFeature = entry.path === selectedPath;
-              const current = /^featured:\s*true\s*$/m.test(match[1]);
-              const hasField = /^featured:\s*.*$/m.test(match[1]);
-              if (current === shouldFeature && hasField) continue;
-              let updatedFrontmatter;
-              if (hasField) {
-                updatedFrontmatter = match[1].replace(/^featured:\s*.*$/m, 'featured: ' + shouldFeature);
-              } else {
-                updatedFrontmatter = match[1] + '\nfeatured: ' + shouldFeature;
+              const owner = payload.repository?.owner;
+              const repo = payload.repository?.repo;
+              const branch = payload.repository?.ref;
+              const selectedPath = payload.context?.path;
+              if (owner !== context.repo.owner || repo !== context.repo.repo) {
+                core.setFailed('The action repository did not match this workflow.'); return;
               }
-              const updated = original.replace(match[1], updatedFrontmatter);
-              await github.rest.repos.createOrUpdateFileContents({
-                owner, repo, path: entry.path,
-                message: shouldFeature
-                  ? 'Feature article: ' + selectedTitle
-                  : 'Unfeature previous article',
-                content: Buffer.from(updated, 'utf8').toString('base64'),
-                sha: file.sha,
-                branch
-              });
-              changed.push({ path: entry.path, content: Buffer.from(updated, 'utf8').toString('base64') });
-            }
+              if (!branch || payload.context?.type !== 'entry' ||
+                  payload.context?.name !== 'insights' ||
+                  !selectedPath?.startsWith('src/content/insights/') ||
+                  !selectedPath.endsWith('.md')) {
+                core.setFailed('Run this action from an article in Insights & Articles.'); return;
+              }
 
-            if (branch !== 'main') {
+              const { data: selectedFile } = await github.rest.repos.getContent({
+                owner, repo, path: selectedPath, ref: branch
+              });
+              if (Array.isArray(selectedFile) || !selectedFile.content) {
+                core.setFailed('The selected article could not be read.'); return;
+              }
+              const selectedText = Buffer.from(selectedFile.content, 'base64').toString('utf8');
+              const selectedMatch = selectedText.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+              if (!selectedMatch) { core.setFailed('The selected article has invalid frontmatter.'); return; }
+              if (!/^status:\s*Published\s*$/m.test(selectedMatch[1])) {
+                core.setFailed('Only a Published article can be featured. Change its status to Published first.'); return;
+              }
+
+              const titleMatch = selectedMatch[1].match(/^title:\s*(.+)$/m);
+              const selectedTitle = titleMatch ? titleMatch[1].replace(/^[\"']|[\"']$/g, '') : selectedPath.split('/').pop();
+              const { data: entries } = await github.rest.repos.getContent({
+                owner, repo, path: 'src/content/insights', ref: branch
+              });
+              if (!Array.isArray(entries)) { core.setFailed('The Insights collection could not be listed.'); return; }
+
+              const candidates = entries.filter(item => item.type === 'file' && item.name.endsWith('.md'));
+              const changed = [];
+              for (const entry of candidates) {
+                const { data: file } = await github.rest.repos.getContent({
+                  owner, repo, path: entry.path, ref: branch
+                });
+                if (Array.isArray(file) || !file.content) continue;
+                const original = Buffer.from(file.content, 'base64').toString('utf8');
+                const match = original.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+                if (!match) continue;
+                const isSelected = entry.path === selectedPath;
+                const isPublished = /^status:\s*Published\s*$/m.test(match[1]);
+                const current = /^featured:\s*true\s*$/m.test(match[1]);
+                const hasField = /^featured:\s*.*$/m.test(match[1]);
+                const shouldFeature = isSelected;
+                if (shouldFeature && !isPublished) continue;
+                if (current === shouldFeature && hasField) continue;
+                const nextFrontmatter = hasField
+                  ? match[1].replace(/^featured:\s*.*$/m, 'featured: ' + shouldFeature)
+                  : match[1] + '\nfeatured: ' + shouldFeature;
+                changed.push({
+                  path: entry.path,
+                  content: original.replace(match[1], nextFrontmatter),
+                  shouldFeature
+                });
+              }
+
+              // Unfeature every previous selection first; set the new selection last.
+              changed.sort((a, b) => Number(a.shouldFeature) - Number(b.shouldFeature));
               for (const item of changed) {
                 let existing;
                 try {
@@ -119,19 +100,32 @@ jobs:
                     owner, repo, path: item.path, ref: 'main'
                   });
                   if (!Array.isArray(response.data)) existing = response.data;
-                } catch (error) {
-                  if (error.status !== 404) throw error;
-                }
+                } catch (error) { if (error.status !== 404) throw error; }
+
                 const args = {
                   owner, repo, path: item.path,
-                  message: 'Sync single featured article selection from editorial CMS',
-                  content: item.content,
+                  message: item.shouldFeature
+                    ? 'Feature article: ' + selectedTitle
+                    : 'Unfeature previous article',
+                  content: Buffer.from(item.content, 'utf8').toString('base64'),
                   branch: 'main'
                 };
                 if (existing?.sha) args.sha = existing.sha;
-                await github.rest.repos.createOrUpdateFileContents(args);
-              }
-            }
 
-            core.info('Featured article is now: ' + selectedTitle);
-            core.info('Updated ' + changed.length + ' article record(s). Exactly one article is featured.');
+                if (branch === 'main') {
+                  const currentOnBranch = await github.rest.repos.getContent({
+                    owner, repo, path: item.path, ref: branch
+                  });
+                  if (!Array.isArray(currentOnBranch.data)) args.sha = currentOnBranch.data.sha;
+                  await github.rest.repos.createOrUpdateFileContents(args);
+                } else {
+                  const source = await github.rest.repos.getContent({
+                    owner, repo, path: item.path, ref: branch
+                  });
+                  args.content = source.data.content;
+                  await github.rest.repos.createOrUpdateFileContents(args);
+                }
+              }
+              core.info('Featured article is now: ' + selectedTitle);
+              core.info('Updated ' + changed.length + ' article record(s). Previous selection(s) were cleared before the new selection was set.');
+            }
