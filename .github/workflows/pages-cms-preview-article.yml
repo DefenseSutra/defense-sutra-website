@@ -47,13 +47,16 @@ jobs:
             const match = original.match(/^---\r?\n([\s\S]*?)\r?\n---/);
             if (!match) { core.setFailed('The selected article has invalid frontmatter.'); return; }
             const fm = match[1];
+            if (/^status:\s*Published\s*$/m.test(fm)) {
+              core.setFailed('This article is already published. Open its live Insights URL to review it.'); return;
+            }
             const get = (key) => fm.match(new RegExp('^' + key + ':\\s*(.*)$', 'm'))?.[1]?.trim().replace(/^[\"']|[\"']$/g, '') || '';
             const slug = get('slug');
             if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || path !== 'src/content/insights/' + slug + '.md') {
               core.setFailed('The article slug is invalid or does not match its filename.'); return;
             }
             const title = get('title') || slug;
-            const previewBranch = 'editorial-preview/' + slug + '-' + context.runNumber;
+            const previewBranch = 'editorial-preview/' + slug + '-' + context.runNumber + '-' + context.runAttempt;
 
             const { data: mainRef } = await github.rest.git.getRef({ owner, repo, ref: 'heads/main' });
             await github.rest.git.createRef({
