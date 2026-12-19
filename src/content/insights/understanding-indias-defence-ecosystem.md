@@ -1,14 +1,19 @@
 ---
-title: "Understanding India's Defence Ecosystem"
+title: Understanding India's Defence Ecosystem
 slug: understanding-indias-defence-ecosystem
-excerpt: "A beginner-friendly guide to the roles of the armed forces, the Ministry of Defence, DRDO and India's defence industry."
+excerpt: >-
+  A beginner-friendly guide to the roles of the armed forces, the Ministry of
+  Defence, DRDO and India's defence industry.
 category: Indian Defence
 type: Foundational explainer
 status: Published
-published: "2026-12-16"
+published: 2026-12-16
 readTime: 6 min read
-featured: true
-intro: "India's defence ecosystem is made up of institutions with different responsibilities. Understanding how they work together makes defence news easier to follow."
+featured: false
+intro: >-
+  India's defence ecosystem is made up of institutions with different
+  responsibilities. Understanding how they work together makes defence news
+  easier to follow.
 sources:
   - label: Ministry of Defence
     url: https://mod.gov.in/
@@ -17,7 +22,6 @@ sources:
   - label: Press Information Bureau
     url: https://pib.gov.in/
 ---
-
 ## The armed forces
 
 The Indian Army, Indian Navy and Indian Air Force are the country's three military services. Each service has distinct operational responsibilities across land, maritime and air domains.
