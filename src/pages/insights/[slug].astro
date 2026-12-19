@@ -192,7 +192,7 @@ import SiteHeader from "../../components/SiteHeader.astro";
       };
       const loadComments = async () => {
         try {
-          const payload = await request(endpoint);
+          const payload = await request(endpoint + "?visitorToken=" + encodeURIComponent(visitorToken));
           list.replaceChildren();
           const comments = payload.data || [];
           if (!comments.length) { list.append(make("div", "comment-empty", "No comments yet. Start the conversation.")); return; }
