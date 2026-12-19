@@ -8,6 +8,29 @@ content:
     type: collection
     path: src/content/insights
     large: true
+    actions:
+      - name: change-publishing-status
+        label: Change publishing status
+        workflow: pages-cms-change-status.yml
+        ref: current
+        scope: entry
+        confirm:
+          title: Update article visibility?
+          message: Published makes this article public after the production branch is updated. Draft removes it from the public article listing after deployment. Review keeps it in editorial review.
+          button: Update status
+        fields:
+          - name: status
+            label: New publishing status
+            type: select
+            required: true
+            default: Draft
+            options:
+              - label: Draft — Unpublish
+                value: Draft
+              - label: Review — Editorial review
+                value: Review
+              - label: Published — Publish
+                value: Published
     filename: "{slug}.md"
     view:
       primary: title
