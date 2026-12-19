@@ -75,12 +75,14 @@ jobs:
                 return raw.replace(/^["']|["']$/g, '');
               };
               const problems = [];
+              const title = scalar('title');
               const slug = scalar('slug');
               const excerpt = scalar('excerpt');
               const seoDescription = scalar('seoDescription');
               const intro = scalar('intro');
               const cover = scalar('cover');
               const coverAlt = scalar('coverAlt');
+              if (!title || title.length < 8) problems.push('Add a descriptive article title.');
               if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) problems.push('Use a lowercase, hyphen-separated URL slug.');
               if (path !== 'src/content/insights/' + slug + '.md') problems.push('The article filename must match its URL slug.');
               if (excerpt.length < 40) problems.push('Add a meaningful short description (at least 40 characters).');
