@@ -9,7 +9,7 @@ type: Foundational explainer
 status: Published
 published: 2026-12-16
 readTime: 6 min read
-featured: true
+featured: false
 cover: /uploads/Integrated Defence Command Network.png
 intro: >-
   India's defence ecosystem is made up of institutions with different
