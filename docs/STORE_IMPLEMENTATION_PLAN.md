@@ -479,3 +479,13 @@ The owner has approved **PKMKB** as the promotional code for the Defense Sutra d
 - **Activation status:** Approved and recorded for implementation. Do not treat the campaign as live or accept paid orders until the existing Razorpay, webhook, entitlement and launch-certification gates are complete and the owner explicitly approves production activation.
 
 This section records the owner's explicit decision on the campaign code and does not change the previously approved prices or benefits.
+
+## 18. Initial catalogue ownership decision — 19 December 2026
+
+The owner approved launching the first public Store release with **Defense Sutra-owned digital books only**. Third-party products are deferred until after the initial launch.
+
+- Initial public catalogue: Defense Sutra-owned digital books and related digital learning materials only.
+- Do not publish, onboard, advertise or accept orders for third-party products in the initial release.
+- Keep the product model and data architecture extensible for third-party brands and suppliers in a later release.
+- Revisit third-party onboarding only after the own-brand store launch is stable and the owner explicitly approves the expansion.
+- This decision does not authorize public checkout; all payment, fulfilment, security, legal/tax and launch-certification gates remain in force.
