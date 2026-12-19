@@ -59,6 +59,7 @@ jobs:
               "0002_commerce_core.sql",
               "0003_digital_books_and_reader_benefits.sql",
               "0004_book_order_snapshots.sql",
+              "0005_reader_comments.sql",
           ]
           actual = [path.name for path in migrations]
           if actual != expected:
@@ -76,6 +77,9 @@ jobs:
               "store_reader_benefits",
               "store_book_order_snapshots",
               "store_book_order_snapshot_items",
+              "reader_comments",
+              "reader_comment_likes",
+              "reader_comment_reports",
           }
           present = {
               row[0] for row in db.execute(
