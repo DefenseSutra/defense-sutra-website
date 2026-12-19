@@ -116,7 +116,7 @@ jobs:
               core.info('Editorial preflight passed: metadata, sources, cover asset and all five editorial declarations are complete.');
             }
 
-            const updatedFrontmatter = match[1].replace(/^status:\\s*.*$/m, 'status: ' + status);
+            const updatedFrontmatter = match[1].replace(/^status:\s*.*$/m, 'status: ' + status);
             if (updatedFrontmatter === match[1]) {
               core.setFailed('The selected article has no status field; no changes were made.'); return;
             }
