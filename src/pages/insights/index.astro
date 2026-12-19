@@ -5,8 +5,8 @@ const articles = (await getCollection("insights"))
   .filter(({ data }) => data.status === "Published")
   .map(({ data }) => ({ ...data, slug: data.slug }))
   .sort((a, b) => b.published.getTime() - a.published.getTime());
-const featured = articles.find((article) => article.featured) ?? articles[0];
-const latest = articles.filter((article) => article.slug !== featured.slug);
+const featured = articles.find((article) => article.featured) ?? articles[0] ?? null;
+const latest = featured ? articles.filter((article) => article.slug !== featured.slug) : articles;
 import SiteHeader from "../../components/SiteHeader.astro";
 ---
 
@@ -20,6 +20,12 @@ import SiteHeader from "../../components/SiteHeader.astro";
   <link rel="shortcut icon" href="/favicon.svg?v=2" />
   <link rel="apple-touch-icon" href="/favicon.svg?v=2" />
   <meta name="description" content="Explore Defense Sutra explainers and articles on Indian defence, military technology, aerospace and preparedness." />
+  <link rel="canonical" href={new URL("/insights/", Astro.site).toString()} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Insights & Explainers | Defense Sutra" />
+  <meta property="og:description" content="Clear explainers and useful context on India's defence ecosystem, emerging technologies, aerospace and preparedness." />
+  <meta property="og:url" content={new URL("/insights/", Astro.site).toString()} />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#10233d" />
   <title>Insights & Explainers | Defense Sutra</title>
   <style>
@@ -42,11 +48,12 @@ import SiteHeader from "../../components/SiteHeader.astro";
     <div class="filters" role="group" aria-label="Filter articles by category">
       {categories.map((category) => <button class="filter" type="button" data-category={category} aria-pressed={category === "All" ? "true" : "false"}>{category}</button>)}
     </div>
-    <div class="searchrow"><h2>Featured insight</h2><input class="search" id="article-search" type="search" placeholder="Search articles..." aria-label="Search articles" /></div>
-    <article class="featured article-item" data-category={featured.category} data-search={(featured.title + " " + featured.excerpt + " " + featured.category).toLowerCase()}>
-      <a class="featured-visual" href={"/insights/" + featured.slug + "/"} aria-label={"Read " + featured.title}>{featured.cover && <img class="featured-cover" src={featured.cover} alt="" loading="lazy" />}<small>FEATURED EXPLAINER</small></a>
+    <div class="searchrow"><h2>{featured ? "Featured insight" : "Explore articles"}</h2><input class="search" id="article-search" type="search" placeholder="Search articles..." aria-label="Search articles" /></div>
+    {featured && <article class="featured article-item" data-category={featured.category} data-search={(featured.title + " " + featured.excerpt + " " + featured.category).toLowerCase()}>
+      <a class="featured-visual" href={"/insights/" + featured.slug + "/"} aria-label={"Read " + featured.title}>{featured.cover && <img class="featured-cover" src={featured.cover} alt={featured.coverAlt || featured.title} loading="lazy" />}<small>FEATURED EXPLAINER</small></a>
       <div class="featured-copy"><div class="meta">{featured.category} · {featured.readTime}</div><h2>{featured.title}</h2><p>{featured.excerpt}</p><a class="read" href={"/insights/" + featured.slug + "/"}>READ THE EXPLAINER ↗</a></div>
-    </article>
+    </article>}
+    {!featured && <p class="empty" style="display:block">New articles are being prepared. Please check back soon.</p>}
     <div class="searchrow"><h2>Latest articles</h2><span style="color:#7b8797;font-size:11px">{latest.length} articles</span></div>
     <div class="grid" id="article-grid">
       {latest.map((article) => <article class="card article-item" data-category={article.category} data-search={(article.title + " " + article.excerpt + " " + article.category).toLowerCase()}>
@@ -73,7 +80,7 @@ import SiteHeader from "../../components/SiteHeader.astro";
         if (show) visible++;
       });
       filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.category === activeCategory)));
-      if (empty) empty.style.display = visible ? "none" : "block";
+      if (empty) empty.style.display = cards.length === 0 || visible ? "none" : "block";
     }
     filters.forEach((button) => button.addEventListener("click", () => { activeCategory = button.dataset.category || "All"; applyFilters(); }));
     search?.addEventListener("input", applyFilters);

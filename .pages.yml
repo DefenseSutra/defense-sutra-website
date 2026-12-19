@@ -1,6 +1,9 @@
 media:
   input: public/uploads
   output: /uploads
+  rename: random
+  maxsize: 5MB
+  extensions: [jpg, jpeg, png, webp, avif]
 
 content:
   - name: insights
@@ -10,18 +13,48 @@ content:
     large: true
     actions:
       - name: make-featured
-        label: Make this article featured
+        label: Feature this article
         workflow: pages-cms-feature-article.yml
         scope: entry
         confirm:
-          title: Make this article featured?
-          message: The selected article will become the only featured article on the website. The article currently featured will automatically be unfeatured. Review your selection before continuing.
-          button: Make this article featured
+          title: Feature this article?
+          message: This article will become the only featured article on the website. The current featured article will automatically be unfeatured.
+          button: Feature article
+      - name: change-status
+        label: Change publishing status
+        workflow: pages-cms-change-status.yml
+        scope: entry
+        fields:
+          - name: status
+            label: New status
+            type: select
+            required: true
+            default: Review
+            options:
+              - label: Draft
+                value: Draft
+              - label: Review
+                value: Review
+              - label: Published
+                value: Published
+        confirm:
+          title: Update article status?
+          message: Publishing runs the editorial preflight checks and makes the article public after the production build succeeds. Draft and Review remove it from public article listings.
+          button: Update status
+      - name: preview-article
+        label: Preview this article
+        workflow: pages-cms-preview-article.yml
+        scope: entry
+        confirm:
+          title: Create article preview?
+          message: This creates an isolated preview branch and pull request. It does not publish the article to the live website.
+          button: Create preview
     filename: "{slug}.md"
     view:
       primary: title
       fields: [title, category, status, published, featured]
       sort: [published]
+      search: [title, excerpt, category, status]
       default:
         sort: published
         order: desc
@@ -34,11 +67,21 @@ content:
         label: URL slug
         type: string
         required: true
-        description: "Use lowercase words separated by hyphens. Keep existing slugs unchanged when editing published articles."
+        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        description: "Lowercase words separated by hyphens. Keep existing slugs unchanged after publication."
       - name: excerpt
         label: Short description
         type: text
         required: true
+        description: "Write a useful search and social summary. Aim for 140–160 characters."
+      - name: seoTitle
+        label: SEO title
+        type: string
+        description: "Optional custom search title. If blank, the article title is used."
+      - name: seoDescription
+        label: SEO meta description
+        type: text
+        description: "Recommended 140–160 characters. Required by the publishing preflight."
       - name: category
         label: Category
         type: select
@@ -64,11 +107,12 @@ content:
             - Practical guide
             - Opinion
       - name: status
-        label: Publish / Unpublish
+        label: Publishing status
         type: select
+        readonly: true
         required: true
         default: Draft
-        description: "Choose Published to make this article public. Choose Draft to unpublish it. Review keeps it in editorial review."
+        description: "Read-only by design. Use the Change publishing status action so editorial checks run before publication."
         options:
           values: [Draft, Review, Published]
       - name: published
@@ -80,12 +124,22 @@ content:
         type: string
         default: 5 min read
       - name: featured
-        label: Feature on Insights page
+        label: Featured article
         type: boolean
+        readonly: true
         default: false
+        description: "Managed by the Feature this article action. Only one published article can be featured."
       - name: cover
         label: Cover image
         type: image
+        options:
+          extensions: [jpg, jpeg, png, webp, avif]
+          maxsize: 5MB
+          rename: random
+      - name: coverAlt
+        label: Cover image alternative text
+        type: string
+        description: "Describe the meaningful content of the image for screen readers. Required when a cover is used."
       - name: intro
         label: Opening paragraph
         type: text
@@ -103,12 +157,41 @@ content:
             label: Source URL
             type: string
             required: true
+      - name: factChecked
+        label: Fact-check completed
+        type: boolean
+        default: false
+        description: "Tick only after checking names, dates, figures, quotations and technical claims against reliable sources."
+      - name: sourcesVerified
+        label: Sources verified
+        type: boolean
+        default: false
+        description: "Tick only after opening each cited source and confirming it supports the relevant claim."
+      - name: rightsReviewed
+        label: Image and copyright review completed
+        type: boolean
+        default: false
+        description: "Tick only after confirming image permissions/licensing and that the article does not reproduce protected material improperly."
+      - name: safetyReviewed
+        label: Responsible reporting review completed
+        type: boolean
+        default: false
+        description: "Tick only after checking for graphic imagery, operationally sensitive detail, sensationalism and glorification of violence."
+      - name: editorApproved
+        label: Editor approval
+        type: boolean
+        default: false
+        description: "Final editor sign-off. Required before an article can be published."
+      - name: editorialNote
+        label: Editorial note
+        type: text
+        description: "Optional context, corrections note or scope clarification shown at the end of the article."
       - name: body
         label: Article body
         type: rich-text
         required: true
-        description: "Write with headings, paragraphs, lists, quotations and images. Add a Sources & Verification list above with primary references."
-
+        description: "Use clear headings, paragraphs, lists and quotations. Add primary references in Sources & verification."
+      
 settings:
   cache: true
   content:
