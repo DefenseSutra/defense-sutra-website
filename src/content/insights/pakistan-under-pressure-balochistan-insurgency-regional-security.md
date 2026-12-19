@@ -9,7 +9,7 @@ excerpt: >-
   risks facing regional stability and strategic investment.
 category: International Defence
 type: News analysis
-status: Draft
+status: Published
 published: 2026-12-18
 readTime: 12 min read
 featured: false
