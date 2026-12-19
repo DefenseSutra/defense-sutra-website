@@ -12,7 +12,7 @@ type: News analysis
 status: Published
 published: 2026-12-18
 readTime: 12 min read
-featured: false
+featured: true
 cover: /uploads/Explosive Sunset Over Coastal Industrial Port.png
 intro: >-
   Pakistan is facing renewed pressure from multiple internal security
