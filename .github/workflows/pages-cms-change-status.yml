@@ -63,19 +63,19 @@ jobs:
             }
 
             const original = Buffer.from(file.data.content, 'base64').toString('utf8');
-            const frontmatter = original.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---/);
+            const frontmatter = original.match(/^---\r?\n([\s\S]*?)\r?\n---/);
             if (!frontmatter) {
               core.setFailed('Article frontmatter could not be parsed; no changes were made.');
               return;
             }
 
-            if (!/^status:\\s*.*$/m.test(frontmatter[1])) {
+            if (!/^status:\s*.*$/m.test(frontmatter[1])) {
               core.setFailed('The selected article has no status field; no changes were made.');
               return;
             }
 
             const updatedFrontmatter = frontmatter[1].replace(
-              /^status:\\s*.*$/m,
+              /^status:\s*.*$/m,
               'status: ' + status
             );
             const updated = original.replace(frontmatter[1], updatedFrontmatter);
