@@ -28,6 +28,8 @@ export async function handleReaderComments(request: Request, env: CommentsEnv, p
   if (collection && !validSlug(collection[1])) return response({ error: "Invalid article." }, 400);
   if (collection && request.method === "GET") {
     const slug = collection[1];
+    const visitorToken = text(new URL(request.url).searchParams.get("visitorToken"), 100);
+    const visitorHash = visitorToken ? await digest("defense-sutra-reader:" + visitorToken) : "";
     try {
       const result = await env.DB.prepare(`
         SELECT c.id, c.parent_id, c.author_name, c.body, c.like_count, c.report_count, c.created_at,
@@ -36,7 +38,7 @@ export async function handleReaderComments(request: Request, env: CommentsEnv, p
         WHERE c.article_slug = ? AND c.status = 'published'
         ORDER BY c.created_at ASC
         LIMIT 300
-      `).bind(await digest("anonymous-reader-session"), slug).all();
+      `).bind(visitorHash, slug).all();
       const rows = (result.results ?? []) as Array<Record<string, unknown>>;
       const byId = new Map<string, Record<string, unknown>>();
       const roots: Array<Record<string, unknown>> = [];
