@@ -8,6 +8,10 @@ on:
         required: true
         type: string
 
+concurrency:
+  group: defense-sutra-editorial-status
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -15,24 +19,17 @@ jobs:
   change-status:
     runs-on: ubuntu-latest
     steps:
-      - name: Validate request and update the CMS branch
+      - name: Validate request and run publishing preflight
         id: publish
         uses: actions/github-script@v8
         with:
           script: |
             const raw = context.payload.inputs?.payload;
-            if (!raw) {
-              core.setFailed('Pages CMS did not provide its action payload.');
-              return;
-            }
+            if (!raw) { core.setFailed('Pages CMS did not provide its action payload.'); return; }
 
             let payload;
-            try {
-              payload = JSON.parse(raw);
-            } catch {
-              core.setFailed('The Pages CMS action payload was not valid JSON.');
-              return;
-            }
+            try { payload = JSON.parse(raw); }
+            catch { core.setFailed('The Pages CMS action payload was not valid JSON.'); return; }
 
             const allowed = ['Draft', 'Review', 'Published'];
             const status = payload.inputs?.status;
@@ -41,44 +38,78 @@ jobs:
             const branch = payload.repository?.ref;
             const path = payload.context?.path;
 
-            if (!allowed.includes(status)) {
-              core.setFailed('Select Draft, Review or Published.');
-              return;
-            }
+            if (!allowed.includes(status)) { core.setFailed('Select Draft, Review or Published.'); return; }
             if (owner !== context.repo.owner || repo !== context.repo.repo) {
-              core.setFailed('The action repository did not match this workflow.');
-              return;
+              core.setFailed('The action repository did not match this workflow.'); return;
             }
             if (!branch || !path || payload.context?.type !== 'entry' ||
+                payload.context?.name !== 'insights' ||
                 !path.startsWith('src/content/insights/') || !path.endsWith('.md')) {
-              core.setFailed('Run this action from an article in Insights & Articles.');
-              return;
+              core.setFailed('Run this action from an article in Insights & Articles.'); return;
             }
 
-            const sourceFile = await github.rest.repos.getContent({
-              owner, repo, path, ref: branch
-            });
+            const sourceFile = await github.rest.repos.getContent({ owner, repo, path, ref: branch });
             if (Array.isArray(sourceFile.data) || !sourceFile.data.content) {
-              core.setFailed('The selected article was not found on ' + branch + '.');
-              return;
+              core.setFailed('The selected article was not found on ' + branch + '.'); return;
             }
 
             const original = Buffer.from(sourceFile.data.content, 'base64').toString('utf8');
-            const frontmatter = original.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-            if (!frontmatter) {
-              core.setFailed('Article frontmatter could not be parsed; no changes were made.');
-              return;
-            }
-            if (!/^status:\s*.*$/m.test(frontmatter[1])) {
-              core.setFailed('The selected article has no status field; no changes were made.');
-              return;
+            const match = original.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+            if (!match) { core.setFailed('Article frontmatter could not be parsed; no changes were made.'); return; }
+
+            if (status === 'Published') {
+              const fm = match[1];
+              const scalar = (key) => {
+                const found = fm.match(new RegExp('^' + key + ':\\s*(.*)$', 'm'));
+                return found?.[1]?.trim().replace(/^[\"']|[\"']$/g, '') || '';
+              };
+              const problems = [];
+              const slug = scalar('slug');
+              const excerpt = scalar('excerpt');
+              const seoDescription = scalar('seoDescription');
+              const intro = scalar('intro');
+              const cover = scalar('cover');
+              const coverAlt = scalar('coverAlt');
+              if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) problems.push('Use a lowercase, hyphen-separated URL slug.');
+              if (path !== 'src/content/insights/' + slug + '.md') problems.push('The article filename must match its URL slug.');
+              if (excerpt.length < 40) problems.push('Add a meaningful short description (at least 40 characters).');
+              if (seoDescription.length < 50 || seoDescription.length > 200) problems.push('Add an SEO description between 50 and 200 characters.');
+              if (intro.length < 40) problems.push('Add an opening paragraph of at least 40 characters.');
+              if (cover && !coverAlt) problems.push('Add alternative text for the cover image.');
+              const checks = ['factChecked', 'sourcesVerified', 'rightsReviewed', 'safetyReviewed', 'editorApproved'];
+              for (const key of checks) {
+                if (!new RegExp('^' + key + ':\\s*true\\s*$', 'm').test(fm)) {
+                  problems.push('Complete the CMS review declaration: ' + key + '.');
+                }
+              }
+              const urls = [...fm.matchAll(/^\s+url:\s*[\"']?(https:\/\/[^\s\"']+)[\"']?\s*$/gm)];
+              if (urls.length < 2) problems.push('Add at least two direct HTTPS source references.');
+              if (cover) {
+                if (!cover.startsWith('/uploads/') || cover.includes('..')) {
+                  problems.push('The cover must use a safe /uploads/... public path.');
+                } else {
+                  const assetPath = 'public' + cover;
+                  try {
+                    const asset = await github.rest.repos.getContent({ owner, repo, path: assetPath, ref: branch });
+                    if (Array.isArray(asset.data) || !asset.data.content) problems.push('The selected cover image could not be found: ' + assetPath);
+                  } catch (error) {
+                    if (error.status === 404) problems.push('The selected cover image is missing from the CMS branch: ' + assetPath);
+                    else throw error;
+                  }
+                }
+              }
+              if (problems.length) {
+                core.setFailed('Publishing preflight failed:\\n- ' + problems.join('\\n- ') + '\\nNo production changes were made.');
+                return;
+              }
+              core.info('Editorial preflight passed: metadata, sources, cover asset and all five editorial declarations are complete.');
             }
 
-            const updatedFrontmatter = frontmatter[1].replace(
-              /^status:\s*.*$/m,
-              'status: ' + status
-            );
-            const updatedContent = original.replace(frontmatter[1], updatedFrontmatter);
+            const updatedFrontmatter = match[1].replace(/^status:\\s*.*$/m, 'status: ' + status);
+            if (updatedFrontmatter === match[1]) {
+              core.setFailed('The selected article has no status field; no changes were made.'); return;
+            }
+            const updatedContent = original.replace(match[1], updatedFrontmatter);
             const encodedContent = Buffer.from(updatedContent, 'utf8').toString('base64');
 
             await github.rest.repos.createOrUpdateFileContents({
@@ -95,7 +126,7 @@ jobs:
             core.setOutput('content_base64', encodedContent);
             core.info('Saved ' + status + ' to CMS branch ' + branch + '.');
 
-      - name: Sync the selected article to production branch
+      - name: Sync cover asset and article to production branch
         if: success()
         uses: actions/github-script@v8
         env:
@@ -110,10 +141,8 @@ jobs:
             const sourceBranch = process.env.SOURCE_BRANCH;
             const content = process.env.ARTICLE_CONTENT_BASE64;
             if (!path || !status || !sourceBranch || !content) {
-              core.setFailed('The article update was saved, but production sync inputs were missing.');
-              return;
+              core.setFailed('The article update was saved, but production sync inputs were missing.'); return;
             }
-
             if (sourceBranch === 'main') {
               core.info('CMS is already editing main; no separate production sync is needed.');
               return;
@@ -121,35 +150,23 @@ jobs:
 
             const owner = context.repo.owner;
             const repo = context.repo.repo;
-
-            // Copy the article's cover asset from the editorial branch before publishing its Markdown.
             const articleText = Buffer.from(content, 'base64').toString('utf8');
-            const articleFrontmatter = articleText.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-            const coverMatch = articleFrontmatter?.[1].match(/^cover:\s*(.+)$/m);
+            const fm = articleText.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] || '';
+            const coverMatch = fm.match(/^cover:\\s*(.+)$/m);
             if (coverMatch) {
-              const coverValue = coverMatch[1].trim().replace(/^["']|["']$/g, '');
+              const coverValue = coverMatch[1].trim().replace(/^[\"']|[\"']$/g, '');
               if (coverValue.startsWith('/uploads/') && !coverValue.includes('..')) {
                 const assetPath = 'public' + coverValue;
-                const sourceAsset = await github.rest.repos.getContent({
-                  owner, repo, path: assetPath, ref: sourceBranch
-                });
+                const sourceAsset = await github.rest.repos.getContent({ owner, repo, path: assetPath, ref: sourceBranch });
                 if (Array.isArray(sourceAsset.data) || !sourceAsset.data.content) {
-                  core.setFailed('The article cover asset was not found on ' + sourceBranch + ': ' + assetPath);
-                  return;
+                  core.setFailed('The article cover asset was not found on ' + sourceBranch + ': ' + assetPath); return;
                 }
                 let productionAsset;
                 try {
-                  const response = await github.rest.repos.getContent({
-                    owner, repo, path: assetPath, ref: 'main'
-                  });
-                  if (Array.isArray(response.data)) {
-                    core.setFailed('The production cover path resolved to a directory: ' + assetPath);
-                    return;
-                  }
+                  const response = await github.rest.repos.getContent({ owner, repo, path: assetPath, ref: 'main' });
+                  if (Array.isArray(response.data)) { core.setFailed('The production cover path resolved to a directory: ' + assetPath); return; }
                   productionAsset = response.data;
-                } catch (error) {
-                  if (error.status !== 404) throw error;
-                }
+                } catch (error) { if (error.status !== 404) throw error; }
                 const assetArgs = {
                   owner, repo, path: assetPath,
                   message: 'Sync article cover asset from editorial CMS',
@@ -164,17 +181,10 @@ jobs:
 
             let existing;
             try {
-              const response = await github.rest.repos.getContent({
-                owner, repo, path, ref: 'main'
-              });
-              if (Array.isArray(response.data)) {
-                core.setFailed('The production path resolved to a directory, not an article.');
-                return;
-              }
+              const response = await github.rest.repos.getContent({ owner, repo, path, ref: 'main' });
+              if (Array.isArray(response.data)) { core.setFailed('The production path resolved to a directory, not an article.'); return; }
               existing = response.data;
-            } catch (error) {
-              if (error.status !== 404) throw error;
-            }
+            } catch (error) { if (error.status !== 404) throw error; }
 
             const args = {
               owner, repo, path,
@@ -183,6 +193,5 @@ jobs:
               branch: 'main'
             };
             if (existing?.sha) args.sha = existing.sha;
-
             await github.rest.repos.createOrUpdateFileContents(args);
-            core.info('Synced ' + path + ' with status ' + status + ' to main. The production-branch push will trigger the site build/deployment integration.');
+            core.info('Synced ' + path + ' with status ' + status + ' to main.');
