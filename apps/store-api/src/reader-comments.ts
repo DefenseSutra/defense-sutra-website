@@ -61,12 +61,15 @@ export async function handleReaderComments(request: Request, env: CommentsEnv, p
     try { body = await request.json(); } catch { return response({ error: "Invalid request body." }, 400); }
     if (!record(body)) return response({ error: "Invalid request body." }, 400);
     if (typeof body.website === "string" && body.website.trim()) return response({ data: { accepted: true } }, 202);
-    const name = text(body.name, MAX_NAME_LENGTH);
-    const email = text(body.email, MAX_EMAIL_LENGTH)?.toLowerCase();
+    const anonymous = body.anonymous === true;
+    const submittedName = text(body.name, MAX_NAME_LENGTH);
+    const submittedEmail = text(body.email, MAX_EMAIL_LENGTH)?.toLowerCase();
+    const name = anonymous ? "Anonymous" : submittedName;
+    const email = anonymous ? "" : submittedEmail;
     const comment = text(body.comment, MAX_COMMENT_LENGTH);
     const parentId = body.parentId === null || body.parentId === undefined || body.parentId === "" ? null : text(body.parentId, 36);
-    if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !comment) {
-      return response({ error: "Enter your name, a valid email address and a comment (up to 2,000 characters)." }, 400);
+    if (!name || (!anonymous && (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) || !comment) {
+      return response({ error: "Choose anonymous posting or enter your name and a valid email address, along with your comment." }, 400);
     }
     if (parentId && !/^[0-9a-f-]{36}$/i.test(parentId)) return response({ error: "Invalid reply target." }, 400);
     const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
