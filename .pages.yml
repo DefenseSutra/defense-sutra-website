@@ -122,5 +122,6 @@ content:
         description: "Write with headings, paragraphs, lists, quotations and images. Add a Sources & Verification list above with primary references."
 
 settings:
+  cache: true
   content:
     merge: true
