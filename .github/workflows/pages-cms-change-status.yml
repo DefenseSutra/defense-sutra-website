@@ -124,8 +124,8 @@ jobs:
 
             // Copy the article's cover asset from the editorial branch before publishing its Markdown.
             const articleText = Buffer.from(content, 'base64').toString('utf8');
-            const articleFrontmatter = articleText.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---/);
-            const coverMatch = articleFrontmatter?.[1].match(/^cover:\\s*(.+)$/m);
+            const articleFrontmatter = articleText.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+            const coverMatch = articleFrontmatter?.[1].match(/^cover:\s*(.+)$/m);
             if (coverMatch) {
               const coverValue = coverMatch[1].trim().replace(/^["']|["']$/g, '');
               if (coverValue.startsWith('/uploads/') && !coverValue.includes('..')) {
