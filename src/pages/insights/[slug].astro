@@ -79,12 +79,141 @@ import SiteHeader from "../../components/SiteHeader.astro";
         <p class="intro">{article.intro}</p>
         <Content />
         {article.editorialNote && <div class="note"><strong>Editorial note:</strong> {article.editorialNote}</div>}
+        <section class="comments" id="reader-comments" aria-labelledby="comments-title" data-article-slug={article.slug}>
+          <h2 id="comments-title">Join the discussion</h2>
+          <p class="comments-intro">Share your perspective on this article. Keep the discussion informative and respectful. Comments appear immediately after submission.</p>
+          <form class="comment-form" id="comment-form">
+            <div class="comment-fields">
+              <label>Your name<input name="name" maxlength="60" autocomplete="name" placeholder="Enter your name" required /></label>
+              <label>Email address<input name="email" type="email" maxlength="254" autocomplete="email" placeholder="Your email (not shown publicly)" required /></label>
+            </div>
+            <label>Your comment<textarea name="comment" maxlength="2000" placeholder="What are your thoughts on this article?" required></textarea></label>
+            <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px" />
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <small>Your email is kept private and is never displayed with your comment.</small>
+              <button type="submit">Post comment</button>
+            </div>
+            <div class="comment-status" id="comment-status" role="status" aria-live="polite"></div>
+          </form>
+          <div class="comment-list" id="comment-list" aria-live="polite"><div class="comment-empty">Loading discussion…</div></div>
+        </section>
       </article>
       <aside><div class="aside-title">Primary resources</div>{article.sources.map((source) => <a class="source" href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a>)}<button class="share" id="share-article" type="button">Share this article ↗</button></aside>
     </div>
   </main>
   <section class="related"><div class="wrap"><h2>Continue exploring</h2><div class="related-grid">{recommendations.map((item) => <article class="related-card"><small>{item.category}</small><h3>{item.title}</h3><p>{item.excerpt}</p><a href={"/insights/" + item.slug + "/"}>READ ARTICLE ↗</a></article>)}</div></div></section>
   <footer><div class="wrap"><strong>DEFENSE SUTRA</strong><span>Inform · Educate · Equip</span><span>© {new Date().getFullYear()} Defense Sutra</span></div></footer>
+  <script>
+    const discussion = document.querySelector("#reader-comments");
+    if (discussion) {
+      const slug = discussion.dataset.articleSlug;
+      const list = document.querySelector("#comment-list");
+      const form = document.querySelector("#comment-form");
+      const status = document.querySelector("#comment-status");
+      const endpoint = "/api/comments/" + encodeURIComponent(slug);
+      const visitorKey = "ds-reader-visitor";
+      let visitorToken = localStorage.getItem(visitorKey);
+      if (!visitorToken) {
+        visitorToken = crypto.randomUUID();
+        localStorage.setItem(visitorKey, visitorToken);
+      }
+      const escapeText = (value) => String(value ?? "");
+      const dateLabel = (value) => {
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+      };
+      const make = (tag, className, value) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (value !== undefined) node.textContent = escapeText(value);
+        return node;
+      };
+      const request = async (url, options = {}) => {
+        const result = await fetch(url, { ...options, headers: { "content-type": "application/json", ...(options.headers || {}) } });
+        const payload = await result.json().catch(() => ({}));
+        if (!result.ok) throw new Error(payload.error || "Something went wrong.");
+        return payload;
+      };
+      const buildComment = (comment) => {
+        const item = make("article", "comment-item");
+        const meta = make("div", "comment-meta");
+        const avatar = make("span", "comment-avatar", escapeText(comment.author_name || comment.name).trim().charAt(0).toUpperCase() || "R");
+        const author = make("strong", "", comment.author_name || comment.name || "Reader");
+        const date = make("span", "comment-date", dateLabel(comment.created_at || comment.createdAt));
+        meta.append(avatar, author, date);
+        const body = make("p", "comment-body", comment.body || comment.comment);
+        const tools = make("div", "comment-tools");
+        const like = make("button", "", "♥ " + Number(comment.like_count ?? comment.likeCount ?? 0) + " · Like");
+        like.type = "button";
+        like.addEventListener("click", async () => {
+          like.disabled = true;
+          try { await request("/api/comments/" + comment.id + "/like", { method: "POST", body: JSON.stringify({ visitorToken }) }); await loadComments(); }
+          catch (error) { status.textContent = error.message; like.disabled = false; }
+        });
+        const reply = make("button", "", "Reply");
+        reply.type = "button";
+        reply.addEventListener("click", () => showReply(item, comment.id));
+        const report = make("button", "", "Report");
+        report.type = "button";
+        report.addEventListener("click", async () => {
+          if (!confirm("Report this comment as inappropriate?")) return;
+          try { await request("/api/comments/" + comment.id + "/report", { method: "POST", body: JSON.stringify({ visitorToken, reason: "other" }) }); status.textContent = "Thanks. Your report has been recorded."; }
+          catch (error) { status.textContent = error.message; }
+        });
+        tools.append(like, reply, report);
+        item.append(meta, body, tools);
+        if (Array.isArray(comment.replies) && comment.replies.length) {
+          const replies = make("div", "comment-replies");
+          comment.replies.forEach((entry) => replies.append(buildComment(entry)));
+          item.append(replies);
+        }
+        return item;
+      };
+      const showReply = (container, parentId) => {
+        document.querySelectorAll(".reply-form").forEach((node) => node.remove());
+        const replyForm = make("form", "reply-form");
+        const name = document.createElement("input"); name.name = "name"; name.placeholder = "Your name"; name.maxLength = 60; name.required = true;
+        const email = document.createElement("input"); email.name = "email"; email.type = "email"; email.placeholder = "Email (private)"; email.maxLength = 254; email.required = true;
+        const message = document.createElement("textarea"); message.name = "comment"; message.placeholder = "Write a reply…"; message.maxLength = 2000; message.required = true;
+        const submit = make("button", "", "Post reply"); submit.type = "submit";
+        const cancel = make("button", "cancel-reply", "Cancel"); cancel.type = "button"; cancel.addEventListener("click", () => replyForm.remove());
+        replyForm.append(name, email, message, submit, cancel);
+        replyForm.addEventListener("submit", async (event) => {
+          event.preventDefault(); submit.disabled = true;
+          const data = new FormData(replyForm);
+          try {
+            await request(endpoint, { method: "POST", body: JSON.stringify({ name: data.get("name"), email: data.get("email"), comment: data.get("comment"), parentId }) });
+            status.textContent = "Your reply has been posted.";
+            await loadComments();
+          } catch (error) { status.textContent = error.message; submit.disabled = false; }
+        });
+        container.append(replyForm);
+        name.focus();
+      };
+      const loadComments = async () => {
+        try {
+          const payload = await request(endpoint);
+          list.replaceChildren();
+          const comments = payload.data || [];
+          if (!comments.length) { list.append(make("div", "comment-empty", "No comments yet. Start the conversation.")); return; }
+          comments.forEach((comment) => list.append(buildComment(comment)));
+        } catch (error) { list.replaceChildren(make("div", "comment-empty", error.message)); }
+      };
+      form?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const submit = form.querySelector('button[type="submit"]');
+        submit.disabled = true; status.textContent = "Posting your comment…";
+        const data = new FormData(form);
+        try {
+          await request(endpoint, { method: "POST", body: JSON.stringify({ name: data.get("name"), email: data.get("email"), comment: data.get("comment"), website: data.get("website") }) });
+          form.reset(); status.textContent = "Your comment has been posted. Thank you for joining the discussion.";
+          await loadComments();
+        } catch (error) { status.textContent = error.message; }
+        finally { submit.disabled = false; }
+      });
+      loadComments();
+    }
+  </script>
   <script>
     const shareButton = document.querySelector("#share-article");
     shareButton?.addEventListener("click", async () => {
