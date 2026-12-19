@@ -13,6 +13,14 @@ content:
         label: Change publishing status
         workflow: pages-cms-change-status.yml
         scope: entry
+      - name: make-featured
+        label: Make this article featured
+        workflow: pages-cms-feature-article.yml
+        scope: entry
+        confirm:
+          title: Make this article featured?
+          message: The selected article will become the only featured article on the website. The article currently featured will automatically be unfeatured. Review your selection before continuing.
+          button: Make this article featured
         confirm:
           title: Confirm publishing status change
           message: Review the selected value below. Select Published to publish this article, Draft to unpublish it, or Review to keep it under editorial review. Press Save to apply the selected status.
