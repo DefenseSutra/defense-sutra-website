@@ -73,15 +73,13 @@ async function refreshQuote(){
  const cart=readCart();quote=null;currentBundle=null;
  if(!cart.length){["subtotal","discount","total"].forEach(id=>document.getElementById(id).textContent="—");quoteStatus.textContent="Add a book to calculate your price.";return;}
  if(cart.some(x=>x.type==="bundle")){quoteStatus.textContent="Bundle selected. A bundle quote must be revalidated before payment.";return;}
- if(!cartLanguage(cart)){quoteStatus.textContent="Your cart contains both English and Hindi editions. Use one language per order.";document.getElementById("upgrade").hidden=true;return;}
+ if(!cartLanguage(cart)){quoteStatus.textContent="Only the English edition is available in this first release.";return;}
  quoteStatus.textContent="Rechecking prices…";
  try{
   quote=await postQuote({items:cart.map(x=>({editionId:x.editionId,quantity:x.quantity})),});
   showTotals(quote);
-  const eligible=quote.bundleUpgradeEligible===true;
-  document.getElementById("upgrade").hidden=!eligible;
-  if(eligible)await refreshBundleQuote();
- }catch(e){quoteStatus.textContent=e.message;document.getElementById("upgrade").hidden=true;["subtotal","discount","total"].forEach(id=>document.getElementById(id).textContent="—");}
+
+ }catch(e){quoteStatus.textContent=e.message;["subtotal","discount","total"].forEach(id=>document.getElementById(id).textContent="—");}
  finally{}
 }
 async function refreshBundleQuote(){
