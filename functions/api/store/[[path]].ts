@@ -25,17 +25,19 @@ export const onRequest = async (context: {
   headers.set("x-forwarded-host", incoming.host);
   headers.set("x-forwarded-proto", incoming.protocol.replace(":", ""));
 
-  const init: RequestInit = {
-    method: request.method,
-    headers,
+  // Reuse the incoming Request as the init source so streamed POST bodies
+  // are forwarded without dropping the body or triggering a duplex error.
+  const forwardedRequest = new Request(upstream.toString(), request);
+  const forwardedHeaders = new Headers(forwardedRequest.headers);
+  forwardedHeaders.set("x-forwarded-host", incoming.host);
+  forwardedHeaders.set("x-forwarded-proto", incoming.protocol.replace(":", ""));
+  const proxyRequest = new Request(forwardedRequest, {
+    headers: forwardedHeaders,
     redirect: "manual",
-  };
-  if (request.method !== "GET" && request.method !== "HEAD") {
-    init.body = request.body;
-  }
+  });
 
   try {
-    const response = await fetch(new Request(upstream.toString(), init));
+    const response = await fetch(proxyRequest);
     const responseHeaders = new Headers(response.headers);
     responseHeaders.set("cache-control", "no-store");
     responseHeaders.set("x-content-type-options", "nosniff");
