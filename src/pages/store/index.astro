@@ -56,11 +56,10 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const grid=document.getElementById("book-grid");
 let books=[];
 function render(){
- const term=search.value.trim().toLowerCase(),lang=filter.value;
- const visible=books.filter(b=>(b.title+" "+b.summary).toLowerCase().includes(term)&&(lang==="all"||b.editions.some(e=>e.languageCode===lang)));
+ const visible=books.filter(b=>b.title.trim().toLowerCase()==="understanding india's defence forces").map(b=>({...b,editions:b.editions.filter(e=>e.languageCode==="en")}));
  if(!visible.length){grid.innerHTML='<div class="empty">No published books match this search yet. New titles will appear here after editorial approval.</div>';return;}
  grid.innerHTML=visible.map((b,i)=>{
-  const editions=b.editions.filter(e=>lang==="all"||e.languageCode===lang);
+  const editions=b.editions;
   const options=editions.map(e=>'<option value="'+esc(e.editionId)+'">'+(e.languageCode==="hi"?"हिन्दी":"English")+'</option>').join("");
   return '<article class="book-card"><div class="cover">'+(b.coverUrl?'<img src="'+esc(b.coverUrl)+'" alt="Cover of '+esc(b.title)+'" loading="lazy">' : '<div><small>DEFENSE SUTRA · STUDY EDITION</small><strong>'+esc(b.title)+'</strong></div>')+'</div><div class="book-copy"><h3><a href="/store/book/?slug='+encodeURIComponent(b.slug)+'">'+esc(b.title)+'</a></h3><p>'+esc(b.summary||"A structured Defense Sutra learning resource.")+'</p><div class="edition-row"><label for="edition-'+i+'">EDITION</label><select id="edition-'+i+'" data-edition>'+options+'</select></div><div class="book-price">₹99</div><button class="add" type="button" data-add="'+i+'">Add to reading list</button></div></article>';
  }).join("");
