@@ -33,10 +33,10 @@ import SiteHeader from "../../components/SiteHeader.astro";
 </head>
 <body>
 <SiteHeader active="store" />
-<main class="wrap"><h1>Your reading list</h1><p class="intro">Review your selected books, apply an eligible campaign code and compare the complete catalogue bundle. Prices are recalculated by the Store API.</p>
+<main class="wrap"><h1>Your reading list</h1><p class="intro">Purchase the English edition of Understanding India’s Defence Forces for ₹99. The final amount is revalidated by the Store API before payment.</p>
 <div class="layout">
-<section class="panel"><h2>Selected books</h2><div id="cart-lines"><div class="empty">Loading your reading list…</div></div><div id="upgrade" class="upgrade" hidden><h3>Get the complete catalogue</h3><p>Two or more individual book units qualify for a bundle upgrade. Choose one language for the complete bundle. Your selected books will be replaced by the bundle.</p><div class="field"><label for="bundle-language">BUNDLE LANGUAGE</label><select id="bundle-language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div><strong id="upgrade-difference">Checking bundle price…</strong><button id="upgrade-button" type="button" disabled>Upgrade to ₹199 bundle</button><div class="status" id="bundle-status"></div></div></section>
-<aside class="panel"><h2>Price summary</h2><div class="field"><label for="promo-code">PROMOTIONAL CODE (OPTIONAL)</label><input id="promo-code" type="text" maxlength="80" placeholder="Enter campaign code" autocomplete="off"><button id="apply-promo" class="apply" type="button">Apply code</button></div><div class="totals"><div class="total-row"><span>Subtotal</span><strong id="subtotal">—</strong></div><div class="total-row"><span>Discount</span><strong id="discount">—</strong></div><div class="total-row grand"><span>Total</span><strong id="total">—</strong></div></div><div class="status" id="quote-status" role="status">Your server-calculated quote will appear here.</div><div class="order-box"><div class="field"><label for="purchase-email">PURCHASE EMAIL</label><input id="purchase-email" type="email" maxlength="254" placeholder="you@example.com" autocomplete="email" required></div><button id="create-order" type="button" disabled>Continue to secure payment</button><div class="order-result" id="order-result" role="status">Enter your email to continue to secure Razorpay checkout.</div></div><div class="notice"><strong>Razorpay Test Mode.</strong><br>Checkout is being tested with test credentials. No real-money payment should be made. Digital downloads unlock only after the server receives and verifies Razorpay’s payment-captured webhook.</div></aside>
+<section class="panel"><h2>Selected books</h2><div id="cart-lines"><div class="empty">Loading your reading list…</div></div></section>
+<aside class="panel"><h2>Price summary</h2><div class="totals"><div class="total-row"><span>Subtotal</span><strong id="subtotal">—</strong></div><div class="total-row"><span>Discount</span><strong id="discount">—</strong></div><div class="total-row grand"><span>Total</span><strong id="total">—</strong></div></div><div class="status" id="quote-status" role="status">Your server-calculated quote will appear here.</div><div class="order-box"><div class="field"><label for="purchase-email">PURCHASE EMAIL</label><input id="purchase-email" type="email" maxlength="254" placeholder="you@example.com" autocomplete="email" required></div><button id="create-order" type="button" disabled>Continue to secure payment</button><div class="order-result" id="order-result" role="status">Enter your email to continue to secure Razorpay checkout.</div></div><div class="notice"><strong>Secure online payment.</strong><br>Payment confirmation is verified server-side. Your digital download becomes available only after Razorpay’s signed payment notification is validated.</div></aside>
 </div>
 </main>
 <footer><div class="wrap"><strong>DEFENSE SUTRA</strong><span>Inform · Educate · Equip</span><span>© 2026 Defense Sutra</span></div></footer>
@@ -50,7 +50,7 @@ const linesEl=document.getElementById("cart-lines"),quoteStatus=document.getElem
 let quote=null,bundles=[],currentBundle=null,orderIdempotencyKey=crypto.randomUUID();
 function resetOrderButton(){
  const button=document.getElementById("create-order");
- button.textContent="Create unpaid order";
+ button.textContent="Continue to secure payment";
  button.disabled=!document.getElementById("purchase-email").value.trim();
 }
 function cartLanguage(cart){const set=new Set(cart.map(x=>x.languageCode));return set.size===1?[...set][0]:null;}
@@ -74,15 +74,15 @@ async function refreshQuote(){
  if(!cart.length){["subtotal","discount","total"].forEach(id=>document.getElementById(id).textContent="—");quoteStatus.textContent="Add a book to calculate your price.";return;}
  if(cart.some(x=>x.type==="bundle")){quoteStatus.textContent="Bundle selected. A bundle quote must be revalidated before payment.";return;}
  if(!cartLanguage(cart)){quoteStatus.textContent="Your cart contains both English and Hindi editions. Use one language per order.";document.getElementById("upgrade").hidden=true;return;}
- document.getElementById("apply-promo").disabled=true;quoteStatus.textContent="Rechecking prices…";
+ quoteStatus.textContent="Rechecking prices…";
  try{
-  quote=await postQuote({items:cart.map(x=>({editionId:x.editionId,quantity:x.quantity})),promoCode:document.getElementById("promo-code").value.trim()||undefined});
+  quote=await postQuote({items:cart.map(x=>({editionId:x.editionId,quantity:x.quantity})),});
   showTotals(quote);
   const eligible=quote.bundleUpgradeEligible===true;
   document.getElementById("upgrade").hidden=!eligible;
   if(eligible)await refreshBundleQuote();
  }catch(e){quoteStatus.textContent=e.message;document.getElementById("upgrade").hidden=true;["subtotal","discount","total"].forEach(id=>document.getElementById(id).textContent="—");}
- finally{document.getElementById("apply-promo").disabled=false;}
+ finally{}
 }
 async function refreshBundleQuote(){
  const lang=document.getElementById("bundle-language").value;
@@ -106,9 +106,9 @@ linesEl.addEventListener("click",e=>{
  if(b.dataset.minus!==undefined){const i=Number(b.dataset.minus);cart[i].quantity-=1;if(cart[i].quantity<1)cart.splice(i,1);}
  saveCart(cart);orderIdempotencyKey=crypto.randomUUID();resetOrderButton();renderLines();refreshQuote();
 });
-document.getElementById("apply-promo").addEventListener("click",()=>{orderIdempotencyKey=crypto.randomUUID();refreshQuote();});
-document.getElementById("bundle-language").addEventListener("change",refreshBundleQuote);
-document.getElementById("upgrade-button").addEventListener("click",()=>{
+
+
+document.getElementById("upgrade-button")?.addEventListener("click",()=>{
  if(!currentBundle)return;
  saveCart([{type:"bundle",bundleId:currentBundle.bundleId,title:"Complete Defense Sutra catalogue",languageCode:currentBundle.languageCode,quantity:1,priceMinor:19900}]);orderIdempotencyKey=crypto.randomUUID();resetOrderButton();
  renderLines();quoteStatus.textContent="Bundle selected. This is a price preview only; checkout is not active.";
@@ -230,7 +230,7 @@ document.getElementById("create-order").addEventListener("click",async()=>{
   await startCheckout();
  }catch(e){result.textContent=e.message||"Checkout could not be started.";button.disabled=false;button.textContent=activeOrder?"Retry payment":"Continue to secure payment";}
 });
-async function loadBundles(){try{const res=await fetch("/api/store/bundles");const data=await res.json();if(res.ok)bundles=Array.isArray(data.data)?data.data:[];}catch{}}
+async function loadBundles(){bundles=[];}
 async function init(){
  await loadBundles();renderLines();
  const cart=readCart();
