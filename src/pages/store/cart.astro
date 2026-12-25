@@ -42,7 +42,7 @@ import SiteHeader from "../../components/SiteHeader.astro";
 <footer><div class="wrap"><strong>DEFENSE SUTRA</strong><span>Inform · Educate · Equip</span><span>© 2026 Defense Sutra</span></div></footer>
 <script>
 const KEY="defense-sutra-book-cart-v1";
-const readCart=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(x)?x:[]}catch{return []}};
+const readCart=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(x))return [];const item=x.find(v=>v&&v.type!=="bundle"&&v.languageCode==="en"&&String(v.title||"").trim().toLowerCase()==="understanding india's defence forces");return item?[{...item,quantity:1}]:[]}catch{return []}};
 const saveCart=x=>localStorage.setItem(KEY,JSON.stringify(x));
 const fmt=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(Number(n||0)/100);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -220,7 +220,7 @@ document.getElementById("create-order").addEventListener("click",async()=>{
   result.textContent="Revalidating your price and creating your order…";
   const payload={email,idempotencyKey:orderIdempotencyKey};
   if(cart.some(x=>x.type==="bundle")){payload.bundleId=cart[0].bundleId;payload.languageCode=cart[0].languageCode;}
-  else{payload.items=cart.map(x=>({editionId:x.editionId,quantity:x.quantity}));payload.promoCode=document.getElementById("promo-code").value.trim()||undefined;}
+  else{payload.items=cart.map(x=>({editionId:x.editionId,quantity:1}));}
   const res=await fetch("/api/store/book-orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
   const data=await res.json();if(!res.ok)throw new Error(data.error||"Unable to create the order.");
   const order=data.data;
