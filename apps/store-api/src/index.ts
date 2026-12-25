@@ -228,12 +228,20 @@ export default {
       return new Response(bookOrderResponse.body, { status: bookOrderResponse.status, headers });
     }
 
-    if (url.pathname.startsWith("/api/v1/admin/books")) {
+    // All publishing operations must pass the same Cloudflare Access admin check.
+    // PDF uploads live under /admin/products/:productId/assets, while draft,
+    // thumbnail and publish operations live under /admin/books.
+    if (url.pathname.startsWith("/api/v1/admin/books") ||
+        url.pathname.startsWith("/api/v1/admin/products/")) {
       const admin = await requireAdmin(request, env);
       if (!admin) return json({ error: "Administrator authentication required" }, 401, origin);
-      const bookAdminResponse = await handleBookAdmin(request, env, url.pathname, admin);
-      if (bookAdminResponse) {
-        const headers = new Headers(bookAdminResponse.headers);
+
+      const adminResponse = url.pathname.startsWith("/api/v1/admin/products/")
+        ? await handleDigitalAssets(request, env, url.pathname, admin)
+        : await handleBookAdmin(request, env, url.pathname, admin);
+
+      if (adminResponse) {
+        const headers = new Headers(adminResponse.headers);
         if (origin) {
           headers.set("access-control-allow-origin", origin);
           headers.set("access-control-allow-methods", "GET, POST, PUT, OPTIONS");
@@ -241,7 +249,7 @@ export default {
           headers.set("access-control-allow-credentials", "true");
           headers.set("vary", "Origin");
         }
-        return new Response(bookAdminResponse.body, { status: bookAdminResponse.status, headers });
+        return new Response(adminResponse.body, { status: adminResponse.status, headers });
       }
     }
     if (url.pathname.startsWith("/api/v1/store/books/") && url.pathname.includes("/previews/")) {
