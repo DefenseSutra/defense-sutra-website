@@ -27,7 +27,7 @@ export async function handleBookCommerce(request: Request, db: D1Database, pathn
         JOIN store_book_editions e ON e.book_id = b.id
         JOIN store_products p ON p.id = e.product_id
         JOIN store_product_variants v ON v.product_id = p.id AND v.is_active = 1
-        WHERE b.status = 'published' AND e.status = 'published' AND p.status = 'published'
+        WHERE b.status = 'published' AND e.status = 'published' AND p.status = 'published' AND lower(b.title) = 'understanding india''s defence forces' AND e.language_code = 'en'
         ORDER BY b.published_at DESC, b.title ASC, e.language_code ASC
       `).all();
       const grouped = new Map<string, Record<string, unknown>>();
@@ -116,6 +116,7 @@ export async function handleBookCommerce(request: Request, db: D1Database, pathn
 
     // A bundle is a complete catalogue purchase. Promo codes never stack with it.
     if (typeof body.bundleId === "string") {
+      return response({ error: "The initial launch is limited to one English book at ₹99." }, 403);
       if (body.promoCode) return response({ error: "Promo codes cannot be combined with the catalogue bundle." }, 400);
       if (body.languageCode !== "en" && body.languageCode !== "hi") return response({ error: "Choose English or Hindi for the bundle." }, 400);
       try {
@@ -149,7 +150,7 @@ export async function handleBookCommerce(request: Request, db: D1Database, pathn
       }
     }
 
-    if (!Array.isArray(body.items) || body.items.length < 1 || body.items.length > 20) {
+    if (!Array.isArray(body.items) || body.items.length !== 1) {
       return response({ error: "Choose between 1 and 20 book editions." }, 400);
     }
     const requested = new Map<string, number>();
@@ -174,7 +175,7 @@ export async function handleBookCommerce(request: Request, db: D1Database, pathn
           JOIN store_product_variants v ON v.product_id = p.id AND v.is_active = 1
           WHERE e.id = ? AND e.status = 'published'
         `).bind(editionId).first<Record<string, unknown>>();
-        if (!row || Number(row.price_minor) !== 9900 || row.currency !== "INR") {
+        if (!row || String(row.book_title).trim().toLowerCase() !== "understanding india's defence forces" || row.language_code !== "en" || quantity !== 1 || Number(row.price_minor) !== 9900 || row.currency !== "INR") {
           return response({ error: "A selected book edition is unavailable or has an invalid configured price." }, 409);
         }
         const lineTotalMinor = 9900 * quantity;
@@ -186,6 +187,7 @@ export async function handleBookCommerce(request: Request, db: D1Database, pathn
       if (languages.size > 1) return response({ error: "Choose one language for all books in this order." }, 400);
 
       let discountMinor = 0;
+      if (body.promoCode) return response({ error: "Promotional codes are not enabled for this first-release book." }, 403);
       let promoApplied = false;
       if (typeof body.promoCode === "string" && body.promoCode.trim()) {
         const code = body.promoCode.trim().toUpperCase();

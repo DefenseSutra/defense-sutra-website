@@ -42,11 +42,9 @@ footer{padding:24px 0;background:#0b1728;color:#b8c5d4;font-size:11px}footer .wr
 <SiteHeader active="store" />
 <section class="hero"><div class="wrap"><div class="hero-inner"><a class="back-link" href="/" aria-label="Back to Defense Sutra homepage"><span aria-hidden="true">←</span> Back to homepage</a><div class="eyebrow">DEFENSE SUTRA · DIGITAL LIBRARY</div><h1>Prepare with knowledge.<br><span>Learn with confidence.</span></h1><p>Clear, carefully structured learning resources for NDA, CDS, AFCAT and other defence-exam aspirants. Choose your preferred language and build your reading list.</p><div class="hero-actions"><a class="button" href="#books">Explore books ↓</a><a class="button secondary" href="/insights/">Read free insights ↗</a></div></div></div></section>
 <main class="wrap">
-<section id="books"><div class="section-head"><div><div class="eyebrow">The collection</div><h2>Books for your preparation.</h2></div><p>Every title is offered as a complete English or Hindi edition. Select one language for each book; a single order must use one language throughout.</p></div>
-<div class="toolbar"><input id="book-search" type="search" placeholder="Search books…" aria-label="Search books"><select id="language-filter" aria-label="Filter by language"><option value="all">All available languages</option><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
+<section id="books"><div class="section-head"><div><div class="eyebrow">First release</div><h2>Understanding India’s Defence Forces</h2></div><p>Complete 30-chapter English edition for defence-exam aspirants.</p></div>
 <div id="book-grid" class="book-grid" aria-live="polite"><div class="empty">Loading the published book catalogue…</div></div>
 </section>
-<section class="bundle"><div><div class="eyebrow">Catalogue bundle · First 500 purchases</div><h2>Build your complete library.</h2><p>Get the published catalogue in one language for a one-time ₹199. The bundle campaign is limited to the first 500 successful purchases. Your cart will confirm current availability.</p></div><div class="bundle-price">₹199<small>Complete catalogue bundle</small><a class="button" style="margin-top:12px" href="/store/cart/">View bundle options ↗</a></div></section>
 <section class="promise"><div><strong>Separate language editions</strong><span>Complete English and Hindi editions, edited independently.</span></div><div><strong>Structured learning</strong><span>Clear hierarchy, summaries, references and useful diagrams.</span></div><div><strong>Reader benefit</strong><span>Qualifying purchases include one year of access to eligible new publications after verified payment.</span></div></section>
 </main>
 <footer><div class="wrap"><strong>DEFENSE SUTRA</strong><span>Inform · Educate · Equip</span><span>© {year} Defense Sutra</span></div></footer>
@@ -55,14 +53,13 @@ const KEY="defense-sutra-book-cart-v1";
 const readCart=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(v)?v:[]}catch{return []}};
 const saveCart=v=>localStorage.setItem(KEY,JSON.stringify(v));
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const grid=document.getElementById("book-grid"),search=document.getElementById("book-search"),filter=document.getElementById("language-filter");
+const grid=document.getElementById("book-grid");
 let books=[];
 function render(){
- const term=search.value.trim().toLowerCase(),lang=filter.value;
- const visible=books.filter(b=>(b.title+" "+b.summary).toLowerCase().includes(term)&&(lang==="all"||b.editions.some(e=>e.languageCode===lang)));
+ const visible=books.filter(b=>b.title.trim().toLowerCase()==="understanding india's defence forces").map(b=>({...b,editions:b.editions.filter(e=>e.languageCode==="en")}));
  if(!visible.length){grid.innerHTML='<div class="empty">No published books match this search yet. New titles will appear here after editorial approval.</div>';return;}
  grid.innerHTML=visible.map((b,i)=>{
-  const editions=b.editions.filter(e=>lang==="all"||e.languageCode===lang);
+  const editions=b.editions;
   const options=editions.map(e=>'<option value="'+esc(e.editionId)+'">'+(e.languageCode==="hi"?"हिन्दी":"English")+'</option>').join("");
   return '<article class="book-card"><div class="cover">'+(b.coverUrl?'<img src="'+esc(b.coverUrl)+'" alt="Cover of '+esc(b.title)+'" loading="lazy">' : '<div><small>DEFENSE SUTRA · STUDY EDITION</small><strong>'+esc(b.title)+'</strong></div>')+'</div><div class="book-copy"><h3><a href="/store/book/?slug='+encodeURIComponent(b.slug)+'">'+esc(b.title)+'</a></h3><p>'+esc(b.summary||"A structured Defense Sutra learning resource.")+'</p><div class="edition-row"><label for="edition-'+i+'">EDITION</label><select id="edition-'+i+'" data-edition>'+options+'</select></div><div class="book-price">₹99</div><button class="add" type="button" data-add="'+i+'">Add to reading list</button></div></article>';
  }).join("");
@@ -82,7 +79,7 @@ async function load(){
  try{const res=await fetch("/api/store/books");const data=await res.json();if(!res.ok)throw new Error(data.error||"Book catalogue unavailable.");books=Array.isArray(data.data)?data.data:[];if(!books.length)grid.innerHTML='<div class="empty">The digital library is being prepared. Published books will appear here soon.</div>';else render();}
  catch(e){grid.innerHTML='<div class="empty">'+esc(e.message||"The book catalogue is temporarily unavailable.")+'</div>';}
 }
-search.addEventListener("input",render);filter.addEventListener("change",render);updateCount();load();
+updateCount();load();
 </script>
 </body>
 </html>

@@ -18,7 +18,7 @@ Cloudflare Access-protected admin endpoints:
 
 The admin API validates the Cloudflare Access JWT signature against the team's JWKS, validates issuer/audience/expiry and checks the email against `ADMIN_EMAILS`. The Cloudflare Access application must also have an allow policy limited to the same administrator email(s). The admin API is not intended to be deployed until these controls are configured and tested.
 
-The digital-book storefront now connects the browser cart to Razorpay Checkout. The server creates provider orders from pending D1 order snapshots; the browser never marks an order paid. The checkout UI polls a guest-authenticated payment-status endpoint, and only a verified `payment.captured` webhook can mark the order paid and create digital entitlements. Paid downloads are streamed from private R2 through the authenticated download API.
+The digital-book storefront connects the browser cart to Razorpay Checkout. The first-release storefront and server quote/order APIs are restricted to the English edition of “Understanding India’s Defence Forces” at ₹99; bundles, other books, Hindi editions and promotional codes are not available in this launch phase. The server creates provider orders from pending D1 order snapshots; the browser never marks an order paid. The checkout UI polls a guest-authenticated payment-status endpoint, and only a verified `payment.captured` webhook can mark the order paid and create digital entitlements. Paid downloads are streamed from private R2 through the authenticated download API.
 
 Book checkout endpoints:
 - `POST /api/v1/store/book-orders` — creates a price-revalidated guest book order and returns a one-time 96-character guest access token.
@@ -70,7 +70,8 @@ The Worker now includes:
 Configure `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET` as Worker secrets (not `[vars]`). Use Razorpay test-mode credentials and a test webhook endpoint for staging. The checked-in `.dev.vars.example` contains placeholders only.
 
 Important limitations:
-- The storefront checkout UI is not yet wired to this API, and no live credentials have been configured.
+- The single-book launch restriction is enforced in the public catalogue, quote API and order-creation API. Before adding another book, update the launch allowlist intentionally and retest checkout.
+- The storefront checkout UI is wired to this API. Production live credentials and Cloudflare bindings still require account-side configuration and end-to-end verification.
 - The guest access token is generated with the pending book order and is order-scoped; retain it securely in the checkout flow. A dedicated verified-email account/login and recovery flow is still required for account-based purchase history and lost-token recovery.
 - The webhook currently processes `payment.captured`. Refunds, chargebacks, failed-payment reconciliation, campaign counter qualification, coupon redemption, one-year reader-benefit activation and purchase email delivery remain outstanding.
 - Do not deploy live checkout until Razorpay test-mode end-to-end tests, webhook retry/idempotency tests, account/email verification, refunds and operational monitoring are complete.

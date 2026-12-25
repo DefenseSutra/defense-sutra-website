@@ -47,6 +47,9 @@ export async function handleBookOrders(request: Request, env: OrderEnv, pathname
         reused: true, checkoutEnabled: true } }, 200);
     }
 
+    if (typeof body.bundleId === "string" || !Array.isArray(body.items) || body.items.length !== 1 || !body.items[0] || typeof body.items[0] !== "object" || body.items[0].quantity !== 1 || body.promoCode) {
+      return json({ error: "The initial launch is limited to one English book at ₹99, with no bundle or promotional code." }, 403);
+    }
     const quoteBody: Record<string, unknown> = {};
     if (typeof body.bundleId === "string") {
       quoteBody.bundleId = body.bundleId;

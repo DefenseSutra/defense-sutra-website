@@ -17,6 +17,6 @@ bucket_name = "defense-sutra-store-private"
 
 [vars]
 STOREFRONT_ORIGIN = "https://defensesutra.com"
-ACCESS_TEAM_DOMAIN = "https://YOUR-TEAM.cloudflareaccess.com"
-ACCESS_AUD = "SET_AFTER_CREATING_CLOUDFLARE_ACCESS_APPLICATION"
-ADMIN_EMAILS = "SET_ADMIN_EMAILS_COMMA_SEPARATED"
+ACCESS_TEAM_DOMAIN = "https://lively-hat-c121.cloudflareaccess.com"
+ACCESS_AUD = "03586aa916d8e65575f1a941659e8e4354d6ee7f63ee1c90ccc82524025bdde0"
+ADMIN_EMAILS = "defensesutra@gmail.com"
