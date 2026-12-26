@@ -48,6 +48,55 @@ footer{padding:24px 0;background:#0b1728;color:#b8c5d4;font-size:11px}footer .wr
 
 @media(max-width:850px){#books.featured-layout{grid-template-columns:160px minmax(0,1fr)!important;gap:18px!important}#books .featured-cover{width:160px!important;height:240px!important;max-width:160px!important}#books .featured-cover img{width:140px!important;height:220px!important;max-width:140px!important;max-height:220px!important}#books .purchase-panel{grid-column:1/-1}}
 @media(max-width:560px){#books.featured-layout{grid-template-columns:minmax(0,1fr)!important}#books .featured-cover{width:100%!important;max-width:100%!important;height:240px!important}#books .featured-cover img{width:auto!important;max-width:100%!important;height:220px!important;max-height:220px!important}}
+
+/* Final storefront refinement: editorial hierarchy, controlled cover scale and calmer spacing. */
+.hero{background:linear-gradient(112deg,#f7f9fc 0%,#fff 62%,#f1f5fa 100%)}
+.hero-inner{max-width:780px;padding:38px 0 48px}
+.hero h1{font-size:clamp(39px,5vw,58px);line-height:1.04;letter-spacing:-.055em;margin:15px 0}
+.hero p{max-width:630px;margin:14px 0 0;font-size:14px;line-height:1.8}
+.hero-actions{margin-top:20px}
+main.wrap{padding-top:34px}
+#books.featured-layout{display:grid;grid-template-columns:minmax(0,165px) minmax(0,1fr) minmax(205px,220px);gap:26px;align-items:center;padding:34px 0 38px}
+#books .featured-cover{width:165px;height:240px;min-height:0;max-width:165px;padding:6px;overflow:hidden}
+#books .featured-cover img{display:block;width:150px;height:228px;max-width:150px;max-height:228px;object-fit:contain;object-position:center;filter:drop-shadow(0 10px 13px rgba(16,35,61,.16))}
+#books .featured-copy h2{font-size:clamp(23px,2.4vw,30px);line-height:1.15;margin:11px 0 5px}
+#books .featured-copy>p{font-size:12px;line-height:1.75;margin:10px 0}
+#books .featured-facts{gap:8px;margin-top:14px}
+#books .featured-facts span{display:flex;align-items:center;line-height:1.5}
+#books .purchase-panel{padding:17px 15px;border-radius:10px;box-shadow:0 6px 22px rgba(16,35,61,.045)}
+#books .purchase-price{font-size:27px}
+.bundle{margin-top:24px;padding:18px 22px;grid-template-columns:150px minmax(0,1fr) auto;gap:18px}
+.bundle-art{height:90px}
+.bundle h2{font-size:22px;margin:7px 0 4px}
+.bundle-points{line-height:1.8}
+.series-section{margin-top:28px}
+.series-grid{gap:12px}
+.series-grid article{min-height:118px;padding:10px 12px;gap:12px}
+.series-cover{flex-basis:68px;height:98px;font-size:15px}
+.promise{margin-top:34px;gap:12px}
+.promise div{padding:16px}
+@media(max-width:850px){
+ #books.featured-layout{grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:20px}
+ #books .featured-cover{width:150px;height:225px;max-width:150px}
+ #books .featured-cover img{width:138px;height:212px;max-width:138px;max-height:212px}
+ #books .purchase-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+ #books .purchase-panel .edition-planned{grid-column:1/-1}
+ .bundle{grid-template-columns:120px minmax(0,1fr) auto}
+}
+@media(max-width:560px){
+ .hero-inner{padding:32px 0 38px}
+ .hero h1{font-size:clamp(35px,10vw,46px)}
+ main.wrap{padding-top:20px}
+ #books.featured-layout{grid-template-columns:minmax(0,1fr);gap:12px;padding:24px 0 28px}
+ #books .featured-cover{width:100%;max-width:100%;height:220px}
+ #books .featured-cover img{width:auto;max-width:100%;height:210px;max-height:210px}
+ #books .purchase-panel{display:block}
+ .bundle{grid-template-columns:1fr;padding:17px}
+ .bundle-art{justify-content:flex-start}
+ .bundle-price{text-align:left}
+ .series-grid{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -68,16 +117,15 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const grid=document.getElementById("books");
 let books=[];
 function render(){
- grid.style.display='grid';grid.style.gridTemplateColumns='190px minmax(0,1fr) 230px';grid.style.alignItems='center';grid.style.gap='26px';grid.style.minWidth='0';
  const featured=books.find(b=>String(b.title||"").normalize("NFKC").replace(/[’‘]/g,"'").trim().toLowerCase()==="understanding india's defence forces")||books[0];
  if(!featured){grid.innerHTML='<div class="empty">The digital library is being prepared. Published books will appear here soon.</div>';return;}
  const editions=Array.isArray(featured.editions)?featured.editions:[];
  const english=editions.find(e=>e.languageCode==="en")||editions[0];
  const price=Number(english?.priceMinor??featured.priceMinor??9900)/100;
  const money=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(price);
- const cover=featured.coverUrl?'<img style="display:block;width:170px;height:260px;max-width:170px;max-height:260px;object-fit:contain;flex:0 0 auto" src="'+esc(featured.coverUrl)+'" alt="Cover of '+esc(featured.title)+'">':'<div class="series-cover">'+esc(featured.title)+'</div>';
+ const cover=featured.coverUrl?'<img src="'+esc(featured.coverUrl)+'" alt="Cover of '+esc(featured.title)+'">':'<div class="series-cover">'+esc(featured.title)+'</div>';
  const editionText=english?.languageCode==="hi"?"Hindi edition":"English edition";
- grid.innerHTML='<div class="featured-cover" style="width:190px;height:280px;min-height:0;max-width:190px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box">'+cover+'</div><div class="featured-copy"><span class="book-kicker">★ Featured book</span><h2>'+esc(featured.title)+'</h2><div class="featured-subtitle">A Student’s Guide to the Indian Army, Navy and Air Force</div><p>A comprehensive and easy-to-understand introduction to India’s defence institutions, the structure and roles of the three services, joint capabilities and examination preparation. Designed for NDA, CDS and AFCAT aspirants.</p><div class="featured-facts"><span>30 chapters · Structured learning</span><span>'+esc(editionText)+' · Hindi edition planned separately</span><span>For NDA, CDS, AFCAT and similar exams</span><span>Concepts · Diagrams · Organised summaries</span></div></div><aside class="purchase-panel"><div class="purchase-price">'+money+'</div><div class="launch-note">◇ Planned launch offer: use code <strong>PKMKB</strong> for the eligible first book at ₹11, subject to campaign terms.</div><button class="coming-cta" type="button" disabled>Coming soon · Not for sale yet</button><small>Purchase and checkout will open after secure payment and digital delivery testing.</small><div class="edition-planned">Edition planned<div class="edition-options"><span>English</span><span>हिन्दी · Planned</span></div></div></aside>';
+ grid.innerHTML='<div class="featured-cover">'+cover+'</div><div class="featured-copy"><span class="book-kicker">★ Featured book</span><h2>'+esc(featured.title)+'</h2><div class="featured-subtitle">A Student’s Guide to the Indian Army, Navy and Air Force</div><p>A comprehensive and easy-to-understand introduction to India’s defence institutions, the structure and roles of the three services, joint capabilities and examination preparation. Designed for NDA, CDS and AFCAT aspirants.</p><div class="featured-facts"><span>30 chapters · Structured learning</span><span>'+esc(editionText)+' · Hindi edition planned separately</span><span>For NDA, CDS, AFCAT and similar exams</span><span>Concepts · Diagrams · Organised summaries</span></div></div><aside class="purchase-panel"><div class="purchase-price">'+money+'</div><div class="launch-note">◇ Planned launch offer: use code <strong>PKMKB</strong> for the eligible first book at ₹11, subject to campaign terms.</div><button class="coming-cta" type="button" disabled>Coming soon · Not for sale yet</button><small>Purchase and checkout will open after secure payment and digital delivery testing.</small><div class="edition-planned">Edition planned<div class="edition-options"><span>English</span><span>हिन्दी · Planned</span></div></div></aside>';
 }function updateCount(){const count=document.getElementById("cart-count");if(!count)return;count.textContent=readCart().reduce((n,x)=>n+Number(x.quantity||0),0);}
 async function load(){
  try{const res=await fetch("/api/store/books");const data=await res.json();if(!res.ok)throw new Error(data.error||"Book catalogue unavailable.");books=Array.isArray(data.data)?data.data:[];if(!books.length)grid.innerHTML='<div class="empty">The digital library is being prepared. Published books will appear here soon.</div>';else render();}
