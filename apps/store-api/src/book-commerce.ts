@@ -27,7 +27,7 @@ export async function handleBookCommerce(request: Request, db: D1Database, pathn
         JOIN store_book_editions e ON e.book_id = b.id
         JOIN store_products p ON p.id = e.product_id
         JOIN store_product_variants v ON v.product_id = p.id AND v.is_active = 1
-        WHERE b.status = 'published' AND e.status = 'published' AND p.status = 'published' AND lower(b.title) = 'understanding india''s defence forces' AND e.language_code = 'en'
+        WHERE b.status = 'published' AND e.status = 'published' AND p.status = 'published' AND lower(replace(replace(b.title, '’', char(39)), '‘', char(39))) = 'understanding india''s defence forces' AND e.language_code = 'en'
         ORDER BY b.published_at DESC, b.title ASC, e.language_code ASC
       `).all();
       const grouped = new Map<string, Record<string, unknown>>();

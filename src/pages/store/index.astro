@@ -56,7 +56,8 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const grid=document.getElementById("book-grid");
 let books=[];
 function render(){
- const visible=books.filter(b=>b.title.trim().toLowerCase()==="understanding india's defence forces").map(b=>({...b,editions:b.editions.filter(e=>e.languageCode==="en")}));
+ const normalizeTitle=v=>String(v??"").normalize("NFKC").replace(/[’‘]/g,"'").trim().toLowerCase();
+ const visible=books.filter(b=>normalizeTitle(b.title)==="understanding india's defence forces").map(b=>({...b,editions:b.editions.filter(e=>e.languageCode==="en")}));
  if(!visible.length){grid.innerHTML='<div class="empty">No published books match this search yet. New titles will appear here after editorial approval.</div>';return;}
  grid.innerHTML=visible.map((b,i)=>{
   const editions=b.editions;
