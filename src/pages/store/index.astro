@@ -195,6 +195,49 @@ main.wrap{padding-top:22px;padding-bottom:58px}
  .bundle-art{justify-content:flex-start}
 }
 
+
+/* Featured book layout aligned to the approved reference */
+#books.featured-layout{display:grid!important;grid-template-columns:165px minmax(0,1fr) 320px!important;align-items:center!important;gap:30px!important;min-width:0!important;padding:28px 0 30px!important}
+#books .featured-cover{display:flex!important;width:165px!important;height:240px!important;min-height:0!important;max-width:165px!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;padding:0!important}
+#books .featured-cover img{display:block!important;width:160px!important;height:235px!important;max-width:160px!important;max-height:235px!important;object-fit:contain!important;object-position:center!important;filter:drop-shadow(0 8px 12px rgba(16,35,61,.16))}
+#books .featured-copy h2{margin:10px 0 4px!important;font-size:clamp(23px,2.3vw,30px)!important;line-height:1.14!important}
+#books .featured-subtitle{margin:0 0 12px!important;font-size:13px!important}
+#books .featured-copy>p{font-size:12px!important;line-height:1.65!important;margin:0!important}
+#books .featured-facts{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:0!important;margin-top:24px!important;font-size:11px!important}
+#books .featured-facts span{display:inline-flex!important;align-items:center!important;gap:8px!important;padding:0 11px!important;border-right:1px solid #e3eaf2!important;white-space:nowrap!important}
+#books .featured-facts span:first-child{padding-left:0!important}
+#books .featured-facts span:last-child{border-right:0!important}
+#books .featured-facts span:before{content:none!important;display:none!important}
+#books .featured-facts i{display:inline-grid!important;place-items:center!important;flex:0 0 26px!important;width:26px!important;height:26px!important;margin:0!important;border-radius:50%!important;background:#eef5fc!important;color:#1d5a9a!important;font-style:normal!important;font-size:13px!important;font-weight:800!important}
+#books .purchase-panel{width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:16px 18px!important;border:1px solid #d9e1ea!important;border-radius:11px!important;box-shadow:0 4px 16px rgba(16,35,61,.045)!important}
+#books .purchase-price{font-size:34px!important;line-height:1.1!important}
+#books .launch-note{margin:10px 0!important;padding:10px 11px!important;font-size:10px!important;line-height:1.45!important}
+#books .coming-cta{padding:10px!important;font-size:11px!important}
+#books .purchase-panel small{font-size:9px!important;line-height:1.5!important;margin:8px 0!important}
+#books .edition-planned{margin-top:10px!important;padding-top:0!important;border:0!important;font-size:11px!important}
+#books .edition-options{gap:8px!important;margin-top:8px!important}
+#books .edition-options span{padding:7px 5px!important;font-size:10px!important}
+#books .buy-now-cta{display:block!important;width:100%!important;margin-top:11px!important;padding:11px 14px!important;border:0!important;border-radius:7px!important;background:#164f96!important;color:#fff!important;font:inherit!important;font-size:12px!important;font-weight:850!important;letter-spacing:.01em!important;opacity:.62!important;cursor:not-allowed!important}
+@media(max-width:1000px){
+ #books.featured-layout{grid-template-columns:145px minmax(0,1fr) 280px!important;gap:20px!important}
+ #books .featured-cover{width:145px!important;height:220px!important;max-width:145px!important}
+ #books .featured-cover img{width:140px!important;height:215px!important;max-width:140px!important;max-height:215px!important}
+ #books .featured-facts span{padding:0 7px!important;font-size:10px!important}
+}
+@media(max-width:760px){
+ #books.featured-layout{grid-template-columns:145px minmax(0,1fr)!important;gap:18px!important}
+ #books .featured-cover{width:145px!important;height:220px!important;max-width:145px!important}
+ #books .featured-cover img{width:140px!important;height:215px!important;max-width:140px!important;max-height:215px!important}
+ #books .purchase-panel{grid-column:1/-1!important}
+}
+@media(max-width:560px){
+ #books.featured-layout{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:22px 0!important}
+ #books .featured-cover{width:100%!important;height:220px!important;max-width:100%!important}
+ #books .featured-cover img{width:auto!important;height:215px!important;max-width:100%!important;max-height:215px!important}
+ #books .featured-facts{gap:9px!important}
+ #books .featured-facts span{border:0!important;padding:0!important}
+}
+
 </style>
 </head>
 <body>
@@ -223,8 +266,8 @@ function render(){
  const money=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(price);
  const cover=featured.coverUrl?'<img src="'+esc(featured.coverUrl)+'" alt="Cover of '+esc(featured.title)+'">':'<div class="series-cover">'+esc(featured.title)+'</div>';
  const editionText=english?.languageCode==="hi"?"Hindi edition":"English edition";
- grid.style.display="grid";grid.style.gridTemplateColumns="165px minmax(0,1fr) 220px";grid.style.alignItems="center";grid.style.gap="26px";grid.style.minWidth="0";
- grid.innerHTML='<div class="featured-cover" style="width:165px;height:240px;min-width:0;max-width:165px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px;box-sizing:border-box">'+(featured.coverUrl?'<img src="'+esc(featured.coverUrl)+'" alt="Cover of '+esc(featured.title)+'" style="display:block;width:150px;height:228px;max-width:150px;max-height:228px;object-fit:contain;object-position:center;flex:0 0 150px">':cover)+'</div><div class="featured-copy"><span class="book-kicker">★ Featured book</span><h2>'+esc(featured.title)+'</h2><div class="featured-subtitle">A Student’s Guide to the Indian Army, Navy and Air Force</div><p>A comprehensive and easy-to-understand introduction to India’s defence institutions, the structure and roles of the three services, joint capabilities and examination preparation. Designed for NDA, CDS and AFCAT aspirants.</p><div class="featured-facts"><span><i>▤</i>30 chapters</span><span><i>◇</i>Structured learning</span><span><i>▧</i>Diagrams & visuals</span><span><i>✓</i>Organised summaries</span></div></div><aside class="purchase-panel"><div class="purchase-price">'+money+'</div><div class="launch-note">◇ Planned launch offer: use code <strong>PKMKB</strong> for the eligible first book at ₹11, subject to campaign terms.</div><button class="coming-cta" type="button" disabled>Coming soon · Not for sale yet</button><small>Purchase and checkout will open after secure payment and digital delivery testing.</small><div class="edition-planned">Edition planned<div class="edition-options"><span>English</span><span>हिन्दी · Planned</span></div></div></aside>';
+ grid.style.display="";grid.style.gridTemplateColumns="";grid.style.alignItems="";grid.style.gap="";grid.style.minWidth="";
+ grid.innerHTML='<div class="featured-cover">'+(featured.coverUrl?'<img src="'+esc(featured.coverUrl)+'" alt="Cover of '+esc(featured.title)+'">':cover)+'</div><div class="featured-copy"><span class="book-kicker">★ Featured book</span><h2>'+esc(featured.title)+'</h2><div class="featured-subtitle">A Student’s Guide to the Indian Army, Navy and Air Force</div><p>A comprehensive and easy-to-understand introduction to India’s defence institutions, the structure and roles of the three services, joint capabilities and examination preparation. Designed for NDA, CDS and AFCAT aspirants.</p><div class="featured-facts"><span><i>▤</i>30 chapters</span><span><i>◇</i>Structured learning</span><span><i>▧</i>Diagrams & visuals</span><span><i>✓</i>Organised summaries</span></div></div><aside class="purchase-panel"><div class="purchase-price">'+money+'</div><div class="launch-note">◇ Planned launch offer: use code <strong>PKMKB</strong> for the eligible first book at ₹11, subject to campaign terms.</div><button class="coming-cta" type="button" disabled>Coming soon · Not for sale yet</button><small>Purchase and checkout will open after secure payment and digital delivery testing.</small><div class="edition-planned">Edition planned<div class="edition-options"><span>English</span><span>हिन्दी · Planned</span></div><button class="buy-now-cta" type="button" disabled aria-disabled="true" title="Purchases will open after payment and digital delivery testing">Buy Now</button></div></aside>';
 }function updateCount(){const count=document.getElementById("cart-count");if(!count)return;count.textContent=readCart().reduce((n,x)=>n+Number(x.quantity||0),0);}
 async function load(){
  try{const res=await fetch("/api/store/books");const data=await res.json();if(!res.ok)throw new Error(data.error||"Book catalogue unavailable.");books=Array.isArray(data.data)?data.data:[];if(!books.length)grid.innerHTML='<div class="empty">The digital library is being prepared. Published books will appear here soon.</div>';else render();}
