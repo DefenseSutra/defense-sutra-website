@@ -53,7 +53,7 @@ const KEY="defense-sutra-book-cart-v1";
 const readCart=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(v)?v:[]}catch{return []}};
 const saveCart=v=>localStorage.setItem(KEY,JSON.stringify(v));
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const grid=document.getElementById("book-grid");
+const grid=document.getElementById("books");
 let books=[];
 function render(){
  const featured=books.find(b=>String(b.title||"").normalize("NFKC").replace(/[’‘]/g,"'").trim().toLowerCase()==="understanding india's defence forces")||books[0];
