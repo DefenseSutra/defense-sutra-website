@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="Illustration of Indian defence personnel, mountains, aircraft and the Indian flag">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#edf5ff"/><stop offset="1" stop-color="#c7def5"/></linearGradient>
+ <linearGradient id="mount" x2="0" y2="1"><stop stop-color="#b8d2ed"/><stop offset="1" stop-color="#7ea7d0"/></linearGradient>
+ <linearGradient id="flag" x2="0" y2="1"><stop stop-color="#f28a35"/><stop offset=".34" stop-color="#f28a35"/><stop offset=".34" stop-color="#fff"/><stop offset=".68" stop-color="#fff"/><stop offset=".68" stop-color="#19854a"/><stop offset="1" stop-color="#19854a"/></linearGradient>
+ <g id="person" fill="#356b9c"><circle cx="0" cy="-72" r="13"/><path d="M-12 -56 Q0 -64 12 -56 L17 -14 10 -10 9 26 1 26 0 -8 -3 26 -11 26 -10 -10 -17 -14Z"/><path d="M-13 -51 L-27 -20 -21 -16 -8 -38 M13 -51 L27 -20 21 -16 8 -38" fill="none" stroke="#356b9c" stroke-width="8" stroke-linecap="round"/></g>
+</defs>
+<rect width="1200" height="360" fill="url(#sky)"/>
+<g fill="#fff" opacity=".35"><ellipse cx="180" cy="75" rx="160" ry="24"/><ellipse cx="390" cy="125" rx="110" ry="18"/><ellipse cx="1020" cy="70" rx="170" ry="25"/></g>
+<path d="M0 280 L145 190 235 240 365 150 475 230 615 145 750 230 900 145 1035 220 1120 160 1200 210 1200 360 0 360Z" fill="#d2e3f4"/>
+<path d="M0 315 L180 220 310 285 470 195 625 290 780 205 940 282 1080 190 1200 260 1200 360 0 360Z" fill="url(#mount)" opacity=".75"/>
+<path d="M0 330 Q200 295 390 320 T760 315 T1200 310 V360 H0Z" fill="#91b6d9"/>
+<g fill="#477aa9" opacity=".95">
+ <path d="M175 92 l45 -11 28 3 -22 9 -31 4 -13 8 -4 -4 10 -8 -13 1Z"/>
+ <path d="M330 54 l54 -13 35 4 -27 10 -36 4 -16 10 -5 -5 12 -9 -17 2Z"/>
+</g>
+<g transform="translate(930 24)">
+ <path d="M0 0 V262" stroke="#506d87" stroke-width="5"/>
+ <path d="M4 8 H130 V78 H4Z" fill="url(#flag)" stroke="#d8e2ec" stroke-width="1"/>
+ <circle cx="67" cy="43" r="12" fill="none" stroke="#245b9b" stroke-width="2"/>
+ <circle cx="67" cy="43" r="2.5" fill="#245b9b"/>
+</g>
+<g transform="translate(650 260) scale(1.05)"><use href="#person"/></g>
+<g transform="translate(725 278) scale(.82)"><use href="#person"/></g>
+<g transform="translate(805 247) scale(1.2)"><use href="#person"/></g>
+<g transform="translate(885 278) scale(.86)"><use href="#person"/></g>
+<g transform="translate(1010 270) scale(.92)"><use href="#person"/></g>
+<g transform="translate(1100 285) scale(.75)"><use href="#person"/></g>
+<path d="M0 344 Q240 330 450 344 T900 340 T1200 344 V360 H0Z" fill="#6e9bc4"/>
+</svg>
