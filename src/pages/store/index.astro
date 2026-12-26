@@ -75,7 +75,7 @@ function render(){
   setTimeout(()=>{button.textContent="Add to reading list";button.disabled=false;},1000);
  }));
 }
-function updateCount(){document.getElementById("cart-count").textContent=readCart().reduce((n,x)=>n+Number(x.quantity||0),0);}
+function updateCount(){const count=document.getElementById("cart-count");if(!count)return;count.textContent=readCart().reduce((n,x)=>n+Number(x.quantity||0),0);}
 async function load(){
  try{const res=await fetch("/api/store/books");const data=await res.json();if(!res.ok)throw new Error(data.error||"Book catalogue unavailable.");books=Array.isArray(data.data)?data.data:[];if(!books.length)grid.innerHTML='<div class="empty">The digital library is being prepared. Published books will appear here soon.</div>';else render();}
  catch(e){grid.innerHTML='<div class="empty">'+esc(e.message||"The book catalogue is temporarily unavailable.")+'</div>';}
