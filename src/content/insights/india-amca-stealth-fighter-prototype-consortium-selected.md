@@ -1,23 +1,35 @@
 ---
 title: >-
-  India's AMCA Stealth Fighter Moves Closer to Reality: Bharat Forge-Led Consortium Selected to Build Prototypes
+  India's AMCA Stealth Fighter Moves Closer to Reality: Bharat Forge-Led
+  Consortium Selected to Build Prototypes
 slug: india-amca-stealth-fighter-prototype-consortium-selected
 excerpt: >-
-  India's AMCA programme reaches a major milestone as a Bharat Forge-led consortium is selected for prototype development. Here's what the decision means and what comes next.
+  India's AMCA programme reaches a major milestone as a Bharat Forge-led
+  consortium is selected for prototype development. Here's what the decision
+  means and what comes next.
 category: Indian Defence
 type: News analysis
 status: Draft
+published: 2026-12-27
 readTime: 8 min read
 featured: false
+cover: /uploads/water 12.jpg
 intro: >-
-  India's ambition to develop an indigenous fifth-generation fighter aircraft has reached an important development milestone. A Bharat Forge-led consortium has been formally informed of its selection as the lowest bidder for the AMCA prototype-development programme.
+  India's ambition to develop an indigenous fifth-generation fighter aircraft
+  has reached an important development milestone. A Bharat Forge-led consortium
+  has been formally informed of its selection as the lowest bidder for the AMCA
+  prototype-development programme.
 sources:
-  - label: "Bharat Forge regulatory filing — 25 December 2026"
-    url: "https://nsearchives.nseindia.in/corporate/ANILSHINDE_25122026142813_SEIntimationAMCA_2026-12-25-final_sd.pdf"
-  - label: "Ministry of Defence / PIB — AMCA industry partnership execution model, 27 May 2025"
-    url: "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2131528&lang=2&reg=48"
-  - label: "ThePrint — AMCA consortium selection and programme details, 25 December 2026"
-    url: "https://theprint.in/defence/exclusive-bharat-forge-led-consortium-formally-told-of-amca-win-purchase-order-likely-by-march-end/3136222/"
+  - label: Bharat Forge regulatory filing — 25 December 2026
+    url: https://nsearchives.nseindia.in/corporate/ANILSHINDE_25122026142813_SEIntimationAMCA_2026-12-25-final_sd.pdf
+  - label: >-
+      Ministry of Defence / PIB — AMCA industry partnership execution model, 27
+      May 2025
+    url: https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2131528&lang=2&reg=48
+  - label: >-
+      ThePrint — AMCA consortium selection and programme details, 25 December
+      2026
+    url: https://theprint.in/defence/exclusive-bharat-forge-led-consortium-formally-told-of-amca-win-purchase-order-likely-by-march-end/3136222/
 ---
 ## The next chapter in India's indigenous fighter aircraft programme
 
