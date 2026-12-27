@@ -1,31 +1,36 @@
 ---
-title: "India's AMCA Stealth Fighter Moves Closer to Reality: Bharat Forge-Led Consortium Selected to Build Prototypes"
-slug: "india-amca-stealth-fighter-prototype-consortium-selected"
-excerpt: "India's AMCA programme reaches a major milestone as a Bharat Forge-led consortium is selected for prototype development. Here's what the decision means and what comes next."
-seoTitle: "India's AMCA Stealth Fighter: Consortium Selected for Prototypes"
-seoDescription: "India's AMCA programme advances as a Bharat Forge-led consortium is selected for prototype development. Understand the milestone, partners and next steps."
-category: "Aerospace & Aviation"
-type: "News analysis"
-status: "Draft"
+title: >-
+  India's AMCA Stealth Fighter Moves Closer to Reality: Bharat Forge-Led
+  Consortium Selected to Build Prototypes
+slug: india-amca-stealth-fighter-prototype-consortium-selected
+excerpt: >-
+  India's AMCA programme reaches a major milestone as a Bharat Forge-led
+  consortium is selected for prototype development. Here's what the decision
+  means and what comes next.
+category: Indian Defence
+type: News analysis
+status: Published
 published: 2026-12-27
-readTime: "8 min read"
+readTime: 8 min read
 featured: false
-intro: "India's ambition to develop an indigenous fifth-generation fighter aircraft has reached an important development milestone. A Bharat Forge-led consortium has been formally informed of its selection as the lowest bidder for the AMCA prototype-development programme."
-factChecked: true
-sourcesVerified: true
-rightsReviewed: false
-safetyReviewed: false
-editorApproved: false
-editorialNote: "EDITOR REVIEW REQUIRED: The reported ₹15,000-crore programme scope and indicative timeline are attributed to ThePrint, not treated as confirmed contract terms. Recheck purchase-order status and timeline immediately before publication. Hero image concepts: (1) realistic artist's impression of an AMCA-inspired stealth fighter in flight; (2) aerospace development hangar showing a fighter prototype under assembly with engineers. Do not imply either is an actual photograph of the AMCA or consortium facilities."
+cover: /uploads/water 12.jpg
+intro: >-
+  India's ambition to develop an indigenous fifth-generation fighter aircraft
+  has reached an important development milestone. A Bharat Forge-led consortium
+  has been formally informed of its selection as the lowest bidder for the AMCA
+  prototype-development programme.
 sources:
-  - label: "Bharat Forge regulatory filing — 25 December 2026"
-    url: "https://nsearchives.nseindia.in/corporate/ANILSHINDE_25122026142813_SEIntimationAMCA_2026-12-25-final_sd.pdf"
-  - label: "Ministry of Defence / PIB — AMCA industry partnership execution model, 27 May 2025"
-    url: "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2131528&lang=2&reg=48"
-  - label: "ThePrint — AMCA consortium selection and programme details, 25 December 2026"
-    url: "https://theprint.in/defence/exclusive-bharat-forge-led-consortium-formally-told-of-amca-win-purchase-order-likely-by-march-end/3136222/"
+  - label: Bharat Forge regulatory filing — 25 December 2026
+    url: https://nsearchives.nseindia.in/corporate/ANILSHINDE_25122026142813_SEIntimationAMCA_2026-12-25-final_sd.pdf
+  - label: >-
+      Ministry of Defence / PIB — AMCA industry partnership execution model, 27
+      May 2025
+    url: https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2131528&lang=2&reg=48
+  - label: >-
+      ThePrint — AMCA consortium selection and programme details, 25 December
+      2026
+    url: https://theprint.in/defence/exclusive-bharat-forge-led-consortium-formally-told-of-amca-win-purchase-order-likely-by-march-end/3136222/
 ---
-
 ## The next chapter in India's indigenous fighter aircraft programme
 
 India's ambition to develop an indigenous fifth-generation fighter aircraft has reached an important development milestone. On 25 December 2026, Bharat Forge announced that a consortium led by the company had been formally informed of its selection as the lowest bidder for the Advanced Medium Combat Aircraft (AMCA) prototype-development programme.
@@ -111,9 +116,14 @@ The selection of the Bharat Forge-led consortium is an important step in that di
 
 For India, the AMCA journey is not just about building a new fighter. It is also about developing the industrial and technological capabilities required to design and manufacture advanced combat aircraft at home.
 
----
+## Key takeaways
 
-**EDITOR-ONLY IMAGE BRIEFS — REMOVE BEFORE PUBLICATION**
+- ADA formally informed the Bharat Forge-led consortium of its L1 selection for AMCA prototype development.
+- The consortium includes Bharat Forge, BEML Limited and Data Patterns (India) Limited.
+- The reported programme scope includes five flying prototypes and a structural test specimen; final contract terms should be checked against the purchase order.
+- Prototype development, flight testing, certification and series production are separate stages.
+- AMCA is a long-term capability programme, not an aircraft already inducted into the Indian Air Force.
 
-1. **The future Indian stealth fighter:** a realistic artist's impression of an AMCA-inspired aircraft flying above Indian terrain, with restrained Indian Air Force visual cues. Do not portray it as an actual prototype photograph.
-2. **Building India's next fighter:** an aerospace development hangar with an advanced fighter prototype under assembly and engineers inspecting the structure. Do not imply the scene depicts the selected consortium's actual facility.
+## Editorial note
+
+This draft reflects public reporting and the Bharat Forge regulatory filing available at the time of preparation. The reported programme value, prototype scope and indicative schedule are attributed to ThePrint and should be rechecked against the executed purchase order before publication. Any cover image must be labelled as an artist's impression, not an actual AMCA prototype photograph.
