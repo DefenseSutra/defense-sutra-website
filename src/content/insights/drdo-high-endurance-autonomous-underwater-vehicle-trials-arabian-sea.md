@@ -1,22 +1,16 @@
 ---
-title: "DRDO Tests India's High-Endurance Autonomous Underwater Vehicle in the Arabian Sea: What the HEAUV Can Do"
-slug: "drdo-high-endurance-autonomous-underwater-vehicle-trials-arabian-sea"
-excerpt: "DRDO completes deep-dive trials of India's High Endurance Autonomous Underwater Vehicle, demonstrating autonomous navigation and indigenous sonar capabilities."
-seoTitle: "DRDO HEAUV Trials: India's Autonomous Underwater Vehicle Explained"
-seoDescription: "DRDO's HEAUV completes deep-dive trials in the Arabian Sea. Learn what the underwater vehicle demonstrated and what its next tests will examine."
-category: "DRDO & Research"
-type: "Technology explainer"
-status: "Draft"
-published: 2026-12-27
-readTime: "8 min read"
+title: >-
+  DRDO Tests India's High-Endurance Autonomous Underwater Vehicle in the Arabian Sea: What the HEAUV Can Do
+slug: drdo-high-endurance-autonomous-underwater-vehicle-trials-arabian-sea
+excerpt: >-
+  DRDO completes deep-dive trials of India's High Endurance Autonomous Underwater Vehicle, demonstrating autonomous navigation and indigenous sonar capabilities.
+category: Military Technology
+type: Technology explainer
+status: Draft
+readTime: 8 min read
 featured: false
-intro: "India's underwater technology development has reached a new milestone. DRDO's High Endurance Autonomous Underwater Vehicle has completed deep-dive trials in the Arabian Sea, demonstrating autonomous navigation, an indigenous autopilot and sonar-based target detection and seabed mapping."
-factChecked: true
-sourcesVerified: true
-rightsReviewed: false
-safetyReviewed: false
-editorApproved: false
-editorialNote: "EDITOR REVIEW REQUIRED: DRDO's public announcement does not disclose maximum depth, endurance, dimensions, speed, range or a complete operational mission profile. Do not add estimates for these. Hero image concepts: (1) generic AUV moving through deep blue water above the seabed; (2) naval research vessel preparing an underwater robotic vehicle for deployment. Label any generated visuals as illustrative, not authenticated photographs of DRDO's HEAUV."
+intro: >-
+  India's underwater technology development has reached a new milestone. DRDO's High Endurance Autonomous Underwater Vehicle has completed deep-dive trials in the Arabian Sea, demonstrating autonomous navigation, an indigenous autopilot and sonar-based target detection and seabed mapping.
 sources:
   - label: "Ministry of Defence / PIB — DRDO HEAUV deep-dive trials, 25 December 2026"
     url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355199&lang=1&reg=48"
@@ -25,7 +19,6 @@ sources:
   - label: "DD India — DRDO HEAUV deep-dive trials, 25 December 2026"
     url: "https://ddindia.co.in/2026/12/drdo-successfully-completes-deep-dive-trials-of-indigenous-autonomous-underwater-vehicle-in-arabian-sea/"
 ---
-
 ## India's underwater technology takes another step forward
 
 India's defence technology development is not limited to fighter aircraft, missiles and drones operating in the sky. Maritime security also depends on what happens beneath the ocean's surface.
@@ -144,9 +137,14 @@ The achievement is not simply that an underwater vehicle completed a series of d
 
 The next challenge will be to demonstrate greater depth capability, longer-range communication and more advanced autonomy. The Arabian Sea trials are therefore an important development milestone, while the vehicle's future operational role will depend on further testing and evaluation.
 
----
+## Key takeaways
 
-**EDITOR-ONLY IMAGE BRIEFS — REMOVE BEFORE PUBLICATION**
+- DRDO's NSTL completed deep-dive trials of HEAUV in the Arabian Sea during December 2026.
+- The trials demonstrated autonomous navigation, guidance and control, and an indigenous autopilot.
+- Indigenous sonar systems detected underwater targets and mapped the seabed.
+- Further trials are planned at greater depths and with greater autonomy, including long-range communication.
+- DRDO has not publicly disclosed maximum depth, endurance, speed, dimensions or a complete operational mission profile.
 
-1. **India's underwater explorer:** a generic autonomous underwater vehicle travelling through deep blue Arabian Sea water, with the seabed visible below. Do not present it as an authenticated photograph of DRDO's HEAUV.
-2. **From research to sea trials:** a naval research vessel at sea with an underwater robotic vehicle being prepared for deployment. Use an illustrative documentary style, not a fabricated official photograph.
+## Editorial note
+
+This draft is based primarily on the Ministry of Defence announcement and corroborating reporting available at the time of preparation. The public announcement does not disclose maximum operating depth, endurance, dimensions, speed, range or a complete operational mission profile; do not add estimates or present general AUV applications as confirmed HEAUV capabilities. Any cover image must be labelled as illustrative, not an authenticated photograph of DRDO's HEAUV.
