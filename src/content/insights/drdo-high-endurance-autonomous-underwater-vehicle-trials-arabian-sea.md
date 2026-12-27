@@ -1,23 +1,31 @@
 ---
 title: >-
-  DRDO Tests India's High-Endurance Autonomous Underwater Vehicle in the Arabian Sea: What the HEAUV Can Do
+  DRDO Tests India's High-Endurance Autonomous Underwater Vehicle in the Arabian
+  Sea: What the HEAUV Can Do
 slug: drdo-high-endurance-autonomous-underwater-vehicle-trials-arabian-sea
 excerpt: >-
-  DRDO completes deep-dive trials of India's High Endurance Autonomous Underwater Vehicle, demonstrating autonomous navigation and indigenous sonar capabilities.
+  DRDO completes deep-dive trials of India's High Endurance Autonomous
+  Underwater Vehicle, demonstrating autonomous navigation and indigenous sonar
+  capabilities.
 category: Military Technology
 type: Technology explainer
 status: Draft
+published: 2026-12-27
 readTime: 8 min read
 featured: false
+cover: /uploads/plane 1.jpg
 intro: >-
-  India's underwater technology development has reached a new milestone. DRDO's High Endurance Autonomous Underwater Vehicle has completed deep-dive trials in the Arabian Sea, demonstrating autonomous navigation, an indigenous autopilot and sonar-based target detection and seabed mapping.
+  India's underwater technology development has reached a new milestone. DRDO's
+  High Endurance Autonomous Underwater Vehicle has completed deep-dive trials in
+  the Arabian Sea, demonstrating autonomous navigation, an indigenous autopilot
+  and sonar-based target detection and seabed mapping.
 sources:
-  - label: "Ministry of Defence / PIB — DRDO HEAUV deep-dive trials, 25 December 2026"
-    url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355199&lang=1&reg=48"
-  - label: "Business Standard — DRDO HEAUV trials in the Arabian Sea, 25 December 2026"
-    url: "https://www.business-standard.com/external-affairs-defence-security/news/drdo-heauv-deep-dive-trials-indigenous-autonomous-underwater-vehicle-arabian-sea-126122500356_1.html"
-  - label: "DD India — DRDO HEAUV deep-dive trials, 25 December 2026"
-    url: "https://ddindia.co.in/2026/12/drdo-successfully-completes-deep-dive-trials-of-indigenous-autonomous-underwater-vehicle-in-arabian-sea/"
+  - label: Ministry of Defence / PIB — DRDO HEAUV deep-dive trials, 25 December 2026
+    url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355199&lang=1&reg=48
+  - label: Business Standard — DRDO HEAUV trials in the Arabian Sea, 25 December 2026
+    url: https://www.business-standard.com/external-affairs-defence-security/news/drdo-heauv-deep-dive-trials-indigenous-autonomous-underwater-vehicle-arabian-sea-126122500356_1.html
+  - label: DD India — DRDO HEAUV deep-dive trials, 25 December 2026
+    url: https://ddindia.co.in/2026/12/drdo-successfully-completes-deep-dive-trials-of-indigenous-autonomous-underwater-vehicle-in-arabian-sea/
 ---
 ## India's underwater technology takes another step forward
 
