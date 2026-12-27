@@ -238,6 +238,13 @@ main.wrap{padding-top:22px;padding-bottom:58px}
  #books .featured-facts span{border:0!important;padding:0!important}
 }
 
+
+/* Illustrated covers for the planned Army, Navy and Air Force titles. */
+.series-cover{color:transparent;font-size:0;background-image:url('/images/series-covers-strip.webp');background-repeat:no-repeat;background-size:auto 100%;}
+.series-cover-army{background-position:left center;}
+.series-cover-navy{background-position:50% center;}
+.series-cover-air-force{background-position:right center;}
+@media(max-width:560px){.series-cover{flex-basis:78px;height:112px;}}
 </style>
 </head>
 <body>
@@ -246,7 +253,7 @@ main.wrap{padding-top:22px;padding-bottom:58px}
 <main class="wrap">
 <section id="books" class="featured-layout" aria-live="polite"><div class="empty">Loading the published book catalogue…</div></section>
 <section class="bundle" aria-label="Complete catalogue bundle"><div class="bundle-art"><span>DS</span><span>DS</span><span>DS</span></div><div><span class="book-kicker">Complete catalogue bundle</span><h2>Get the Complete Book Set</h2><p>All current published Defense Sutra books in one language, at one special price.</p><div class="bundle-points">✓ All published books　 ✓ First 500 purchase campaign　 ✓ New-publication benefit for one year</div></div><div class="bundle-price"><small>Catalogue value varies</small>₹199<span>Bundle checkout coming at launch</span></div></section>
-<section class="series-section"><div class="section-head"><h2>More in the Series</h2><span class="eyebrow">Planned publications</span></div><div class="series-grid"><article><div class="series-cover">The<br>Indian<br>Army</div><div><strong>The Indian Army</strong><p>Organisation, roles, capabilities and key operations.</p><span>Coming soon</span></div></article><article><div class="series-cover">The<br>Indian<br>Navy</div><div><strong>The Indian Navy</strong><p>Fleet, maritime power, operations and future capabilities.</p><span>Coming soon</span></div></article><article><div class="series-cover">The<br>Indian<br>Air Force</div><div><strong>The Indian Air Force</strong><p>Structure, aircraft, roles and leading operations.</p><span>Coming soon</span></div></article></div></section>
+<section class="series-section"><div class="section-head"><h2>More in the Series</h2><span class="eyebrow">Planned publications</span></div><div class="series-grid"><article><div class="series-cover series-cover-army" role="img" aria-label="Illustrated cover: The Indian Army"></div><div><strong>The Indian Army</strong><p>Organisation, roles, capabilities and key operations.</p><span>Coming soon</span></div></article><article><div class="series-cover series-cover-navy" role="img" aria-label="Illustrated cover: The Indian Navy"></div><div><strong>The Indian Navy</strong><p>Fleet, maritime power, operations and future capabilities.</p><span>Coming soon</span></div></article><article><div class="series-cover series-cover-air-force" role="img" aria-label="Illustrated cover: The Indian Air Force"></div><div><strong>The Indian Air Force</strong><p>Structure, aircraft, roles and leading operations.</p><span>Coming soon</span></div></article></div></section>
 <section class="promise"><div><strong>Separate language editions</strong><span>Complete English and Hindi editions, edited independently.</span></div><div><strong>Structured learning</strong><span>Clear hierarchy, summaries, references and useful diagrams.</span></div><div><strong>Reader benefit</strong><span>Qualifying purchases include one year of access to eligible new publications after verified payment.</span></div></section>
 </main>
 <footer><div class="wrap"><strong>DEFENSE SUTRA</strong><span>Inform · Educate · Equip</span><span>© {year} Defense Sutra</span></div></footer>
