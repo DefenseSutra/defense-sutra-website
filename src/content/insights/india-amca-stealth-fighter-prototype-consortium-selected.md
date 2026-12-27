@@ -9,7 +9,7 @@ excerpt: >-
   means and what comes next.
 category: Indian Defence
 type: News analysis
-status: Draft
+status: Published
 published: 2026-12-27
 readTime: 8 min read
 featured: false
