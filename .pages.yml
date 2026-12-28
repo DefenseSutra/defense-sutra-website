@@ -15,23 +15,13 @@ content:
         scope: entry
         confirm: false
       - name: change-publishing-status
-        label: Set publishing status
+        label: Apply status to website
         workflow: pages-cms-change-status.yml
         scope: entry
         confirm:
-          title: Set article publishing status
-          message: Choose the new status for this article. The current saved status is shown in the Publishing status field in the editor. Draft keeps the article off the public website; Published makes it public.
-          button: Save status
-        fields:
-          - name: status
-            label: New publishing status
-            type: select
-            required: true
-            options:
-              - label: Draft
-                value: Draft
-              - label: Publish
-                value: Published
+          title: Apply article status
+          message: This copies the article and cover image to the production branch using the status already saved in the editor. Draft stays off the public website; Published is made public.
+          button: Apply saved status
       - name: make-featured
         label: Make this article featured
         workflow: pages-cms-feature-article.yml
@@ -91,6 +81,7 @@ content:
         type: select
         required: true
         default: Draft
+        description: The saved status is shown here when you open an article. Choose Draft to keep it private or Published to make it public.
         options:
           values: [Draft, Published]
       - name: published
