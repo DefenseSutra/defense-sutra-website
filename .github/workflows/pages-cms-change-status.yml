@@ -61,12 +61,12 @@ jobs:
             // Read the saved status from the article itself. The action has no
             // second status selector, so it cannot accidentally default to Draft.
             const original = Buffer.from(sourceFile.data.content, 'base64').toString('utf8');
-            const frontmatter = original.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---/);
+            const frontmatter = original.match(/^---\r?\n([\s\S]*?)\r?\n---/);
             if (!frontmatter) {
               core.setFailed('Article frontmatter could not be parsed; no changes were made.');
               return;
             }
-            const statusMatch = frontmatter[1].match(/^status:\\s*["']?([^"'\\r\\n#]+)["']?\\s*(?:#.*)?$/m);
+            const statusMatch = frontmatter[1].match(/^status:\s*["']?([^"'\r\n#]+)["']?\s*(?:#.*)?$/m);
             const status = statusMatch?.[1]?.trim();
             if (!allowed.includes(status)) {
               core.setFailed('The article must be saved with status Draft or Published before applying it to the website.');
