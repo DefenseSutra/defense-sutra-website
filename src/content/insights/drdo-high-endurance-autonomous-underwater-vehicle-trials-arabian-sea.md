@@ -9,7 +9,7 @@ excerpt: >-
   capabilities.
 category: Military Technology
 type: Technology explainer
-status: Published
+status: Review
 published: 2026-12-27
 readTime: 8 min read
 featured: false
