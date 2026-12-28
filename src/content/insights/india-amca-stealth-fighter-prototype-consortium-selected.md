@@ -13,7 +13,7 @@ status: Published
 published: 2026-12-27
 readTime: 8 min read
 featured: false
-cover: /uploads/water 12.jpg
+cover: /uploads/plane 1.jpg
 intro: >-
   India's ambition to develop an indigenous fifth-generation fighter aircraft
   has reached an important development milestone. A Bharat Forge-led consortium
