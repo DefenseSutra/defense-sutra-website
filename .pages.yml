@@ -41,7 +41,7 @@ content:
     filename: "{slug}.md"
     view:
       primary: title
-      fields: [title, category, status, published, featured]
+      fields: [cover, title, category, status, published, featured]
       sort: [published]
       default:
         sort: published
