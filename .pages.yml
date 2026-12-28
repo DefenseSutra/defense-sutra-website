@@ -9,26 +9,29 @@ content:
     path: src/content/insights
     large: true
     actions:
+      - name: preview-article
+        label: Preview article
+        icon: View
+        workflow: pages-cms-preview-article.yml
+        scope: entry
+        confirm: false
       - name: change-publishing-status
-        label: Change publishing status
+        label: Set publishing status
         workflow: pages-cms-change-status.yml
         scope: entry
         confirm:
-          title: Confirm publishing status change
-          message: Review the selected value below. Select Published to publish this article, Draft to unpublish it, or Review to keep it under editorial review. Press Save to apply the selected status.
+          title: Set article publishing status
+          message: Choose the new status for this article. The current saved status is shown in the Publishing status field in the editor. Draft keeps the article off the public website; Published makes it public.
           button: Save status
         fields:
           - name: status
-            label: Selected publishing status
+            label: New publishing status
             type: select
             required: true
-            default: Draft
             options:
-              - label: Draft — Unpublish
+              - label: Draft
                 value: Draft
-              - label: Review — Editorial review
-                value: Review
-              - label: Published — Publish
+              - label: Publish
                 value: Published
       - name: make-featured
         label: Make this article featured
