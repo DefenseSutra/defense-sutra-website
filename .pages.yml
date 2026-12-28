@@ -92,7 +92,7 @@ content:
         required: true
         default: Draft
         options:
-          values: [Draft, Review, Published]
+          values: [Draft, Published]
       - name: published
         label: Publication date
         type: date
