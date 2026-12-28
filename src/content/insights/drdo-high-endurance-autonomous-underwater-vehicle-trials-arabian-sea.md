@@ -13,7 +13,7 @@ status: Published
 published: 2026-12-27
 readTime: 8 min read
 featured: false
-cover: /uploads/plane 1.jpg
+cover: /uploads/water 12.jpg
 intro: >-
   India's underwater technology development has reached a new milestone. DRDO's
   High Endurance Autonomous Underwater Vehicle has completed deep-dive trials in
