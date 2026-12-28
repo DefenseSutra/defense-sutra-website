@@ -34,7 +34,7 @@ jobs:
               return;
             }
 
-            const allowed = ['Draft', 'Review', 'Published'];
+            const allowed = ['Draft', 'Published'];
             const status = payload.inputs?.status;
             const owner = payload.repository?.owner;
             const repo = payload.repository?.repo;
@@ -42,7 +42,7 @@ jobs:
             const path = payload.context?.path;
 
             if (!allowed.includes(status)) {
-              core.setFailed('Select Draft, Review or Published.');
+              core.setFailed('Select Draft or Published.');
               return;
             }
             if (owner !== context.repo.owner || repo !== context.repo.repo) {
