@@ -133,8 +133,18 @@ jobs:
                 const sourceAsset = await github.rest.repos.getContent({
                   owner, repo, path: assetPath, ref: sourceBranch
                 });
-                if (Array.isArray(sourceAsset.data) || !sourceAsset.data.content) {
+                if (Array.isArray(sourceAsset.data) || !sourceAsset.data.sha) {
                   core.setFailed('The article cover asset was not found on ' + sourceBranch + ': ' + assetPath);
+                  return;
+                }
+
+                // GitHub's Contents API omits the file body for larger binary assets.
+                // Fetch the Git blob by SHA so image uploads above 1 MB can be synced.
+                const sourceBlob = await github.rest.git.getBlob({
+                  owner, repo, file_sha: sourceAsset.data.sha
+                });
+                if (!sourceBlob.data?.content || sourceBlob.data.encoding !== 'base64') {
+                  core.setFailed('Could not read the binary cover asset from GitHub: ' + assetPath);
                   return;
                 }
                 let productionAsset;
@@ -153,7 +163,7 @@ jobs:
                 const assetArgs = {
                   owner, repo, path: assetPath,
                   message: 'Sync article cover asset from editorial CMS',
-                  content: sourceAsset.data.content,
+                  content: sourceBlob.data.content,
                   branch: 'main'
                 };
                 if (productionAsset?.sha) assetArgs.sha = productionAsset.sha;
