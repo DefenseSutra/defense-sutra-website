@@ -130,18 +130,29 @@ jobs:
               const coverValue = coverMatch[1].trim().replace(/^["']|["']$/g, '');
               if (coverValue.startsWith('/uploads/') && !coverValue.includes('..')) {
                 const assetPath = 'public' + coverValue;
-                const sourceAsset = await github.rest.repos.getContent({
-                  owner, repo, path: assetPath, ref: sourceBranch
+                // Resolve the asset through the branch tree. This avoids Contents API
+                // path-resolution issues for uploaded filenames containing spaces.
+                const branchRef = await github.rest.git.getRef({
+                  owner, repo, ref: 'heads/' + sourceBranch
                 });
-                if (Array.isArray(sourceAsset.data) || !sourceAsset.data.sha) {
+                const branchCommit = await github.rest.git.getCommit({
+                  owner, repo, commit_sha: branchRef.data.object.sha
+                });
+                const branchTree = await github.rest.git.getTree({
+                  owner, repo, tree_sha: branchCommit.data.tree.sha,
+                  recursive: '1'
+                });
+                const sourceAsset = branchTree.data.tree.find(
+                  entry => entry.path === assetPath && entry.type === 'blob'
+                );
+                if (!sourceAsset) {
                   core.setFailed('The article cover asset was not found on ' + sourceBranch + ': ' + assetPath);
                   return;
                 }
 
-                // GitHub's Contents API omits the file body for larger binary assets.
-                // Fetch the Git blob by SHA so image uploads above 1 MB can be synced.
+                // Fetch the Git blob directly so large binary images are preserved.
                 const sourceBlob = await github.rest.git.getBlob({
-                  owner, repo, file_sha: sourceAsset.data.sha
+                  owner, repo, file_sha: sourceAsset.sha
                 });
                 if (!sourceBlob.data?.content || sourceBlob.data.encoding !== 'base64') {
                   core.setFailed('Could not read the binary cover asset from GitHub: ' + assetPath);
