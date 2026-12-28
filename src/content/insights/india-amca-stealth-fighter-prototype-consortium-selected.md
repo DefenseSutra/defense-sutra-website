@@ -12,7 +12,7 @@ type: News analysis
 status: Published
 published: 2026-12-27
 readTime: 8 min read
-featured: true
+featured: false
 cover: /uploads/AMCA Fighter Over Snowy Peaks.png
 intro: >-
   India's ambition to develop an indigenous fifth-generation fighter aircraft
