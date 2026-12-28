@@ -13,6 +13,7 @@ status: Published
 published: 2026-12-16
 readTime: 12 min read
 featured: false
+cover: /uploads/Golden-Hour Indian Airbase Drone Lineup.png
 intro: >-
   Drones have become an essential part of modern land warfare. The Indian Army
   uses a layered mix of long-endurance surveillance aircraft, compact tactical
