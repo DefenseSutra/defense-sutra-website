@@ -60,6 +60,7 @@ jobs:
               "0003_digital_books_and_reader_benefits.sql",
               "0004_book_order_snapshots.sql",
               "0005_reader_comments.sql",
+    "0006_correct_first_book_metadata.sql",
           ]
           actual = [path.name for path in migrations]
           if actual != expected:
