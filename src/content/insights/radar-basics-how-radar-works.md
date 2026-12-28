@@ -1,21 +1,26 @@
 ---
 title: "Radar Basics: How Radar Systems Work"
 slug: radar-basics-how-radar-works
-excerpt: "Learn the basic principles behind radio detection and ranging, from transmitted signals to target information."
+excerpt: >-
+  Learn the basic principles behind radio detection and ranging, from
+  transmitted signals to target information.
 category: Military Technology
 type: Technology explainer
 status: Published
-published: "2026-12-16"
+published: 2026-12-16
 readTime: 5 min read
 featured: false
-intro: "Radar is a sensing technology used to detect objects and estimate information such as their range, direction and movement. It is used in defence, aviation, weather observation and maritime safety."
+cover: /uploads/S-400 Air Defense Command Center.png
+intro: >-
+  Radar is a sensing technology used to detect objects and estimate information
+  such as their range, direction and movement. It is used in defence, aviation,
+  weather observation and maritime safety.
 sources:
   - label: DRDO
     url: https://www.drdo.gov.in/
   - label: Indian Space Research Organisation
     url: https://www.isro.gov.in/
 ---
-
 ## What does radar mean?
 
 Radar stands for Radio Detection and Ranging. A radar system transmits electromagnetic energy and analyses the signals that return after interacting with objects in the environment.
