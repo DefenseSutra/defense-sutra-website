@@ -1,0 +1,101 @@
+name: Pages CMS — Preview article
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS action context as JSON
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve article preview URL
+        id: preview
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const raw = context.payload.inputs?.payload;
+            if (!raw) {
+              core.setFailed('Pages CMS did not provide its action payload.');
+              return;
+            }
+
+            let payload;
+            try {
+              payload = JSON.parse(raw);
+            } catch {
+              core.setFailed('The Pages CMS action payload was not valid JSON.');
+              return;
+            }
+
+            const owner = payload.repository?.owner;
+            const repo = payload.repository?.repo;
+            const branch = payload.repository?.ref;
+            const path = payload.context?.path;
+
+            if (owner !== context.repo.owner || repo !== context.repo.repo ||
+                !branch || !path || payload.context?.type !== 'entry' ||
+                !path.startsWith('src/content/insights/') || !path.endsWith('.md')) {
+              core.setFailed('Run Preview article from an entry in Insights & Articles.');
+              return;
+            }
+
+            const file = await github.rest.repos.getContent({
+              owner, repo, path, ref: branch
+            });
+            if (Array.isArray(file.data) || !file.data.content) {
+              core.setFailed('The article could not be read from the selected CMS branch.');
+              return;
+            }
+
+            const markdown = Buffer.from(file.data.content, 'base64').toString('utf8');
+            const slugMatch = markdown.match(/^slug:\s*["']?([^\r\n"']+)["']?\s*$/m);
+            if (!slugMatch) {
+              core.setFailed('The article has no readable slug field.');
+              return;
+            }
+
+            // Cloudflare Pages assigns a stable alias to each preview branch.
+            const branchAlias = branch.toLowerCase()
+              .replace(/[^a-z0-9]+/g, '-')
+              .replace(/^-|-$/g, '');
+            const url = 'https://' + branchAlias + '.' + repo + '.pages.dev/insights/' +
+              encodeURIComponent(slugMatch[1].trim()) + '/';
+
+            core.setOutput('url', url);
+            core.setOutput('branch', branch);
+            core.info('Article preview: ' + url);
+
+      - name: Check preview deployment and provide link
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.url }}
+          CMS_BRANCH: ${{ steps.preview.outputs.branch }}
+        run: |
+          if [ -z "$PREVIEW_URL" ]; then
+            echo "The preview URL could not be resolved." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          echo "## Defense Sutra article preview" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Branch: `$CMS_BRANCH`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Preview: [$PREVIEW_URL]($PREVIEW_URL)" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "This is a Cloudflare Pages preview deployment. It does not publish the article to the production domain." >> "$GITHUB_STEP_SUMMARY"
+
+          for attempt in $(seq 1 12); do
+            if curl --silent --show-error --location --fail --output /dev/null "$PREVIEW_URL"; then
+              echo "Preview deployment is responding." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+
+          echo "The preview URL did not respond after 120 seconds. Check Cloudflare Pages preview deployments for this branch; no production content was changed by this preview action." >> "$GITHUB_STEP_SUMMARY"
+          exit 1
