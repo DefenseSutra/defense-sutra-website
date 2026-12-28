@@ -18,7 +18,7 @@ const insights = defineCollection({
       "Safety & Preparedness",
     ]),
     type: z.string().default("Explainer"),
-    status: z.enum(["Draft", "Review", "Published"]).default("Draft"),
+    status: z.enum(["Draft", "Published"]).default("Draft"),
     published: z.coerce.date(),
     readTime: z.string().default("5 min read"),
     featured: z.boolean().default(false),
