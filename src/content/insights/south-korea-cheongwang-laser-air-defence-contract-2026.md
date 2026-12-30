@@ -1,32 +1,55 @@
 ---
-title: "South Korea Orders More Cheongwang Laser Systems: Can Lasers Help Defeat Drones?"
+seoTitle: South Korea Orders More Cheongwang Laser Weapons | Defense Sutra
+seoDescription: >-
+  South Korea has awarded a KRW165.3 billion contract for more Cheongwang laser
+  air-defence systems. Discover how laser weapons can counter small drones.
+coverAlt: >-
+  Illustrative artwork of a ground-based high-energy laser air-defence system
+  tracking a small drone at dusk.
+factChecked: false
+sourcesVerified: false
+rightsReviewed: false
+safetyReviewed: false
+editorApproved: false
+editorialNote: >-
+  Editorial verification pending. The approximately US$124 million conversion
+  and KRW2,000 (about US$1.50) per-shot electricity estimate are reported
+  figures and should be dated/attributed. The per-shot figure is not the full
+  operating cost. Hanwha has not confirmed whether the latest batch will use the
+  domestically developed oscillator. Cover artwork still needs to be uploaded in
+  Pages CMS.
+title: >-
+  South Korea Orders More Cheongwang Laser Systems: Can Lasers Help Defeat
+  Drones?
 slug: south-korea-cheongwang-laser-air-defence-contract-2026
-excerpt: "Hanwha Systems has secured a KRW165.3 billion follow-on contract for South Korea's Cheongwang laser air-defence system. Learn how directed-energy weapons counter drones."
-seoTitle: "South Korea Orders More Cheongwang Laser Weapons | Defense Sutra"
-seoDescription: "South Korea has awarded a KRW165.3 billion contract for more Cheongwang laser air-defence systems. Discover how laser weapons can counter small drones."
+excerpt: >-
+  Hanwha Systems has secured a KRW165.3 billion follow-on contract for South
+  Korea's Cheongwang laser air-defence system. Learn how directed-energy weapons
+  counter drones.
 category: Military Technology
 type: Technology explainer
 status: Draft
 published: 2026-12-30
 readTime: 8 min read
 featured: false
-coverAlt: "Illustrative artwork of a ground-based high-energy laser air-defence system tracking a small drone at dusk."
-intro: "South Korea is expanding production of its Cheongwang laser air-defence system. Hanwha Systems disclosed a KRW165.3 billion follow-on production contract on 23 December 2026, covering additional Block-I systems for delivery by the end of 2029."
+cover: /uploads/South Korean Laser Defense at Sunset.png
+intro: >-
+  South Korea is expanding production of its Cheongwang laser air-defence
+  system. Hanwha Systems disclosed a KRW165.3 billion follow-on production
+  contract on 23 December 2026, covering additional Block-I systems for delivery
+  by the end of 2029.
 sources:
-  - label: "Janes — Hanwha Systems wins follow-on production contract for Cheongwang laser weapon, 23 December 2026"
-    url: "https://www.janes.com/defence-intelligence-insights/defence-news/industry/hanwha-systems-wins-follow-on-production-contract-for-cheongwang-laser-weapon"
-  - label: "Yonhap — South Korea develops key component for laser-based anti-drone system, June 2026"
-    url: "https://en.yna.co.kr/view/AEN20260601003000315"
-  - label: "Hanwha Systems — Company information"
-    url: "https://www.hanwhasystems.com/en/"
-factChecked: false
-sourcesVerified: false
-rightsReviewed: false
-safetyReviewed: false
-editorApproved: false
-editorialNote: "Editorial verification pending. The approximately US$124 million conversion and KRW2,000 (about US$1.50) per-shot electricity estimate are reported figures and should be dated/attributed. The per-shot figure is not the full operating cost. Hanwha has not confirmed whether the latest batch will use the domestically developed oscillator. Cover artwork still needs to be uploaded in Pages CMS."
+  - label: >-
+      Janes — Hanwha Systems wins follow-on production contract for Cheongwang
+      laser weapon, 23 December 2026
+    url: https://www.janes.com/defence-intelligence-insights/defence-news/industry/hanwha-systems-wins-follow-on-production-contract-for-cheongwang-laser-weapon
+  - label: >-
+      Yonhap — South Korea develops key component for laser-based anti-drone
+      system, June 2026
+    url: https://en.yna.co.kr/view/AEN20260601003000315
+  - label: Hanwha Systems — Company information
+    url: https://www.hanwhasystems.com/en/
 ---
-
 # South Korea Orders More Cheongwang Laser Systems: Can Lasers Help Defeat Drones?
 
 Imagine an air-defence weapon that does not fire a conventional missile or bullet. Instead, it directs a powerful beam of energy towards an incoming drone.
