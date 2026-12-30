@@ -155,3 +155,16 @@ The future of naval technology will not be shaped only by aircraft carriers and 
 - [Daily Excelsior / PTI: EyeROV completes ₹47 crore underwater robot order for Indian Navy](https://www.dailyexcelsior.com/eyerov-completes-rs-47-cr-underwater-robot-order-for-indian-navy/)
 - [EyeROV: TROUT product specifications](https://eyerov.com/products/sagara)
 - [EyeROV: Swavlamban 2026 and Indian Navy collaboration](https://eyerov.com/events/swavlamban-2026)
+
+## Key takeaways
+
+- Kochi-based EyeROV said on 29 December 2026 that it had completed delivery of its TROUT remotely operated underwater vehicles to the Indian Navy.
+- The reported value of the overall order is approximately ₹47 crore; this is not the confirmed price of one vehicle.
+- TROUT is an ROV controlled by an operator from a surface station, commonly through a tether. It should not be described as an autonomous underwater vehicle (AUV).
+- EyeROV's published product specifications include a depth rating of up to 300 metres, camera and lighting features, six degrees of freedom and a stated tether length; these are manufacturer-published figures and may not describe every delivered configuration.
+- ROVs can support underwater inspection, observation and selected recovery tasks, potentially reducing the need to send divers into some situations.
+- The long-term value of the delivery will depend on reliability, operator training, maintenance and integration into naval procedures.
+
+## Editorial note
+
+This article draws on Daily Excelsior/PTI reporting and EyeROV's own TROUT product and programme information. The ₹47 crore figure is described as the reported overall order value, not an individual vehicle price. Technical specifications are attributed to the manufacturer; a complete configuration sheet for every vehicle delivered to the Navy has not been publicly provided in the sources cited. General ROV applications are presented as potential uses, not as a confirmed list of missions assigned to the delivered vehicles. The cover artwork is illustrative, not an authenticated photograph of the Navy's delivered TROUT systems.
