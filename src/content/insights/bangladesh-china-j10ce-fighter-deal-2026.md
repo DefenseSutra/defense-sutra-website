@@ -1,32 +1,55 @@
 ---
-title: "Bangladesh Signs Agreement for Chinese J-10CE Fighters: What It Means for South Asia"
+seoTitle: Bangladesh Signs J-10CE Fighter Agreement with China | Defense Sutra
+seoDescription: >-
+  Bangladesh has signed an agreement with China for J-10CE multirole fighters.
+  Learn what is confirmed, what remains undisclosed and why it matters to South
+  Asia.
+coverAlt: >-
+  Illustrative artwork of a J-10CE-style multirole fighter aircraft flying over
+  a South Asian city at sunset.
+factChecked: false
+sourcesVerified: false
+rightsReviewed: false
+safetyReviewed: false
+editorApproved: false
+editorialNote: >-
+  Editorial verification pending. The official agreement announcement confirms
+  the G2G agreement but does not disclose the aircraft quantity, contract value
+  or delivery schedule. The 20-aircraft quantity is reported by Janes and
+  Bangladeshi media. Avoid presenting reported cost figures as officially
+  confirmed. Cover artwork still needs to be uploaded in Pages CMS.
+title: >-
+  Bangladesh Signs Agreement for Chinese J-10CE Fighters: What It Means for
+  South Asia
 slug: bangladesh-china-j10ce-fighter-deal-2026
-excerpt: "Bangladesh has signed a government-to-government agreement with China for J-10CE fighters. Explore the aircraft, the reported 20-jet purchase and regional implications."
-seoTitle: "Bangladesh Signs J-10CE Fighter Agreement with China | Defense Sutra"
-seoDescription: "Bangladesh has signed an agreement with China for J-10CE multirole fighters. Learn what is confirmed, what remains undisclosed and why it matters to South Asia."
+excerpt: >-
+  Bangladesh has signed a government-to-government agreement with China for
+  J-10CE fighters. Explore the aircraft, the reported 20-jet purchase and
+  regional implications.
 category: International Defence
 type: News analysis
 status: Draft
 published: 2026-12-30
 readTime: 9 min read
 featured: false
-coverAlt: "Illustrative artwork of a J-10CE-style multirole fighter aircraft flying over a South Asian city at sunset."
-intro: "Bangladesh and China's CATIC signed a government-to-government agreement on 24 December 2026 for J-10CE multirole combat aircraft. Local reporting and Janes identify the planned acquisition as 20 aircraft, while the official announcement did not disclose the contract value or delivery schedule."
+cover: /uploads/J-10CE Defense Formation at Sunset.png
+intro: >-
+  Bangladesh and China's CATIC signed a government-to-government agreement on 24
+  December 2026 for J-10CE multirole combat aircraft. Local reporting and Janes
+  identify the planned acquisition as 20 aircraft, while the official
+  announcement did not disclose the contract value or delivery schedule.
 sources:
-  - label: "Bangladesh Sangbad Sangstha — Bangladesh Air Force signs G2G agreement with China for J-10CE fighters, 24 December 2026"
-    url: "https://www.bssnews.net/news-flash/460000"
-  - label: "Janes — Bangladesh signs agreement for J-10CE fighters, 24 December 2026"
-    url: "https://www.janes.com/defence-intelligence-insights/defence-news/defence/bangladesh-signs-agreement-for-j-10ce-fighters"
-  - label: "The Daily Star — Bangladesh signs deal with China to buy 20 J-10CE fighter jets, 24 December 2026"
-    url: "https://www.thedailystar.net/news/news/bangladesh-signs-deal-china-buy-20-j-10ce-fighter-jets-4368501"
-factChecked: false
-sourcesVerified: false
-rightsReviewed: false
-safetyReviewed: false
-editorApproved: false
-editorialNote: "Editorial verification pending. The official agreement announcement confirms the G2G agreement but does not disclose the aircraft quantity, contract value or delivery schedule. The 20-aircraft quantity is reported by Janes and Bangladeshi media. Avoid presenting reported cost figures as officially confirmed. Cover artwork still needs to be uploaded in Pages CMS."
+  - label: >-
+      Bangladesh Sangbad Sangstha — Bangladesh Air Force signs G2G agreement
+      with China for J-10CE fighters, 24 December 2026
+    url: https://www.bssnews.net/news-flash/460000
+  - label: Janes — Bangladesh signs agreement for J-10CE fighters, 24 December 2026
+    url: https://www.janes.com/defence-intelligence-insights/defence-news/defence/bangladesh-signs-agreement-for-j-10ce-fighters
+  - label: >-
+      The Daily Star — Bangladesh signs deal with China to buy 20 J-10CE fighter
+      jets, 24 December 2026
+    url: https://www.thedailystar.net/news/news/bangladesh-signs-deal-china-buy-20-j-10ce-fighter-jets-4368501
 ---
-
 # Bangladesh Signs Agreement for Chinese J-10CE Fighters: What It Means for South Asia
 
 A new fighter aircraft agreement is drawing attention across South Asia. Bangladesh and China have signed a government-to-government agreement for the procurement of J-10CE multirole combat aircraft for the Bangladesh Air Force.
