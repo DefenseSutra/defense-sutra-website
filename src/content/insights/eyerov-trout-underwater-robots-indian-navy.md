@@ -1,32 +1,52 @@
 ---
-title: "EyeROV Delivers Indigenous TROUT Underwater Robots to the Indian Navy: What Can They Do?"
+seoTitle: EyeROV TROUT Underwater Robots Delivered to Indian Navy | Defense Sutra
+seoDescription: >-
+  EyeROV has completed a reported ₹47 crore TROUT underwater robot order for the
+  Indian Navy. Explore the ROV's capabilities and its role in maritime
+  operations.
+coverAlt: >-
+  Illustrative artwork of a yellow remotely operated underwater vehicle
+  inspecting a rocky seabed beneath a naval vessel.
+factChecked: false
+sourcesVerified: false
+rightsReviewed: false
+safetyReviewed: false
+editorApproved: false
+editorialNote: >-
+  Editorial verification pending. ₹47 crore is the reported order value, not the
+  price of one vehicle. Product specifications are manufacturer-published and
+  should be attributed to EyeROV. Cover artwork still needs to be uploaded in
+  Pages CMS.
+title: >-
+  EyeROV Delivers Indigenous TROUT Underwater Robots to the Indian Navy: What
+  Can They Do?
 slug: eyerov-trout-underwater-robots-indian-navy
-excerpt: "Kochi-based EyeROV says it has completed a ₹47 crore order for TROUT underwater robots for the Indian Navy. Learn how these remotely operated vehicles work."
-seoTitle: "EyeROV TROUT Underwater Robots Delivered to Indian Navy | Defense Sutra"
-seoDescription: "EyeROV has completed a reported ₹47 crore TROUT underwater robot order for the Indian Navy. Explore the ROV's capabilities and its role in maritime operations."
+excerpt: >-
+  Kochi-based EyeROV says it has completed a ₹47 crore order for TROUT
+  underwater robots for the Indian Navy. Learn how these remotely operated
+  vehicles work.
 category: Military Technology
 type: Technology explainer
 status: Draft
 published: 2026-12-30
 readTime: 7 min read
 featured: false
-coverAlt: "Illustrative artwork of a yellow remotely operated underwater vehicle inspecting a rocky seabed beneath a naval vessel."
-intro: "Kochi-based deep-tech company EyeROV says it has completed delivery of its military-grade TROUT remotely operated underwater vehicles to the Indian Navy, fulfilling an order worth around ₹47 crore. The development highlights the growing role of Indian companies in specialised underwater robotics."
+cover: /uploads/Kerala’s Underwater Defense Frontier.png
+intro: >-
+  Kochi-based deep-tech company EyeROV says it has completed delivery of its
+  military-grade TROUT remotely operated underwater vehicles to the Indian Navy,
+  fulfilling an order worth around ₹47 crore. The development highlights the
+  growing role of Indian companies in specialised underwater robotics.
 sources:
-  - label: "Daily Excelsior / PTI — EyeROV completes ₹47 crore underwater robot order for Indian Navy, 29 December 2026"
-    url: "https://www.dailyexcelsior.com/eyerov-completes-rs-47-cr-underwater-robot-order-for-indian-navy/"
-  - label: "EyeROV — TROUT military-grade ROV product specifications"
-    url: "https://eyerov.com/products/sagara"
-  - label: "EyeROV — Swavlamban 2026 and its Indian Navy ROV programme"
-    url: "https://eyerov.com/events/swavlamban-2026"
-factChecked: false
-sourcesVerified: false
-rightsReviewed: false
-safetyReviewed: false
-editorApproved: false
-editorialNote: "Editorial verification pending. ₹47 crore is the reported order value, not the price of one vehicle. Product specifications are manufacturer-published and should be attributed to EyeROV. Cover artwork still needs to be uploaded in Pages CMS."
+  - label: >-
+      Daily Excelsior / PTI — EyeROV completes ₹47 crore underwater robot order
+      for Indian Navy, 29 December 2026
+    url: https://www.dailyexcelsior.com/eyerov-completes-rs-47-cr-underwater-robot-order-for-indian-navy/
+  - label: EyeROV — TROUT military-grade ROV product specifications
+    url: https://eyerov.com/products/sagara
+  - label: EyeROV — Swavlamban 2026 and its Indian Navy ROV programme
+    url: https://eyerov.com/events/swavlamban-2026
 ---
-
 # EyeROV Delivers Indigenous TROUT Underwater Robots to the Indian Navy: What Can They Do?
 
 Some of the most important naval operations happen beneath the ocean surface, where visibility is limited and sending human divers can be difficult or hazardous.
