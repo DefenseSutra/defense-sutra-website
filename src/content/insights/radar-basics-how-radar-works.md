@@ -43,3 +43,16 @@ By analysing the time taken for the signal to return, a radar can estimate range
 Radar can support air surveillance, air defence, maritime awareness, weapon-system support and battlefield monitoring. Different radar designs are optimised for different tasks and operating environments.
 
 No radar is perfect. Performance can be affected by terrain, weather, clutter, interference, target characteristics and system design. A radar detection should be understood in the context of the complete sensor and command network.
+
+## Key takeaways
+
+- RADAR stands for Radio Detection and Ranging and works by transmitting radio-frequency energy and analysing signals reflected by objects.
+- The time taken for a reflected signal to return helps a radar estimate an object's range.
+- Antenna direction and signal processing help estimate direction, while Doppler-capable systems can measure radial velocity.
+- Radar supports several applications, including air surveillance, air defence, maritime awareness, aviation and weather observation.
+- Radar performance is affected by factors such as terrain, weather, clutter, interference, target characteristics and system design.
+- A radar detection is one part of a wider sensing and command network; it should not be treated as a complete picture without context.
+
+## Editorial note
+
+This foundational explainer uses the basic radar principles described in public educational and institutional material from DRDO and ISRO. It explains general operating concepts rather than the classified or proprietary design of any specific Indian radar system. Performance varies significantly across radar types, frequency bands, antennas, processing methods and operating environments; no single range or capability should be assumed for all systems. Any cover artwork is illustrative and is not a photograph or technical diagram of a specific operational radar.
