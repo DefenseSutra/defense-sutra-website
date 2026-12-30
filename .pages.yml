@@ -9,6 +9,14 @@ content:
     path: src/content/insights
     large: true
     actions:
+      - name: toggle-publishing-status
+        label: Publish / Make Draft
+        workflow: pages-cms-toggle-publishing-status.yml
+        scope: entry
+        confirm:
+          title: Change article status?
+          message: This action switches the saved article status. Draft becomes Published; Published becomes Draft. The live website will update automatically after the change.
+          button: Confirm status change
       - name: make-featured
         label: Feature this article
         workflow: pages-cms-feature-article.yml
@@ -34,8 +42,9 @@ content:
         label: Current status
         type: select
         required: true
+        readonly: true
         default: Draft
-        description: Draft keeps this article off the public website. Published makes it eligible for the live Insights page after saving.
+        description: Status is changed using the Publish / Make Draft action.
         options:
           values: [Draft, Published]
       - name: slug
