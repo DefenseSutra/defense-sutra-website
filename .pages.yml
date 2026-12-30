@@ -9,27 +9,14 @@ content:
     path: src/content/insights
     large: true
     actions:
-      - name: preview-article
-        label: Preview article
-        workflow: pages-cms-preview-article.yml
-        scope: entry
-        confirm: false
-      - name: change-publishing-status
-        label: Apply status to website
-        workflow: pages-cms-change-status.yml
-        scope: entry
-        confirm:
-          title: Apply article status
-          message: This copies the article and cover image to the production branch using the status already saved in the editor. Draft stays off the public website; Published is made public.
-          button: Apply saved status
       - name: make-featured
-        label: Make this article featured
+        label: Feature this article
         workflow: pages-cms-feature-article.yml
         scope: entry
         confirm:
-          title: Make this article featured?
-          message: The selected article will become the only featured article on the website. The article currently featured will automatically be unfeatured. Review your selection before continuing.
-          button: Make this article featured
+          title: Feature this article?
+          message: You are about to feature the article currently open in the editor. Continue? The article currently featured will automatically be unfeatured.
+          button: Yes, feature this article
     filename: "{slug}.md"
     view:
       primary: title
@@ -43,6 +30,14 @@ content:
         label: Article title
         type: string
         required: true
+      - name: status
+        label: Current status
+        type: select
+        required: true
+        default: Draft
+        description: Draft keeps this article off the public website. Published makes it eligible for the live Insights page after saving.
+        options:
+          values: [Draft, Published]
       - name: slug
         label: URL slug
         type: string
@@ -76,14 +71,6 @@ content:
             - Defence update
             - Practical guide
             - Opinion
-      - name: status
-        label: Publishing status
-        type: select
-        required: true
-        default: Draft
-        description: The saved status is shown here when you open an article. Choose Draft to keep it private or Published to make it public.
-        options:
-          values: [Draft, Published]
       - name: published
         label: Publication date
         type: date
