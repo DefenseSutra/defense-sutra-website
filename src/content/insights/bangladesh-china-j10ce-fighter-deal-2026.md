@@ -28,7 +28,7 @@ excerpt: >-
   regional implications.
 category: International Defence
 type: News analysis
-status: Published
+status: Draft
 published: 2026-12-30
 readTime: 9 min read
 featured: false
