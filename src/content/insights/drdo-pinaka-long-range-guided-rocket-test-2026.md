@@ -1,32 +1,58 @@
 ---
-title: "DRDO Tests Advanced Pinaka Long Range Guided Rocket: What It Means for the Indian Army"
+seoTitle: DRDO Tests Advanced Pinaka Long Range Guided Rocket | Defense Sutra
+seoDescription: >-
+  DRDO has flight-tested an advanced Pinaka Long Range Guided Rocket at
+  Chandipur. Learn how guided rockets work and why the trial matters for India's
+  Army.
+coverAlt: >-
+  Illustrative artwork of an Indian multiple-launch rocket system firing a
+  rocket at a coastal test range.
+factChecked: false
+sourcesVerified: false
+rightsReviewed: false
+safetyReviewed: false
+editorApproved: false
+editorialNote: >-
+  Editorial verification pending. The Ministry of Defence has not published the
+  exact range achieved in the 29 December 2026 trial. A 120 km-plus figure has
+  been reported by The Times of India, citing an unnamed source; attribute it
+  clearly and do not present it as an official specification. Cover artwork
+  still needs to be uploaded in Pages CMS.
+title: >-
+  DRDO Tests Advanced Pinaka Long Range Guided Rocket: What It Means for the
+  Indian Army
 slug: drdo-pinaka-long-range-guided-rocket-test-2026
-excerpt: "DRDO has flight-tested an advanced Pinaka Long Range Guided Rocket at Chandipur. Here is what the trial confirms—and what it means for India's artillery capabilities."
-seoTitle: "DRDO Tests Advanced Pinaka Long Range Guided Rocket | Defense Sutra"
-seoDescription: "DRDO has flight-tested an advanced Pinaka Long Range Guided Rocket at Chandipur. Learn how guided rockets work and why the trial matters for India's Army."
+excerpt: >-
+  DRDO has flight-tested an advanced Pinaka Long Range Guided Rocket at
+  Chandipur. Here is what the trial confirms—and what it means for India's
+  artillery capabilities.
 category: Indian Defence
 type: Technology explainer
 status: Draft
 published: 2026-12-30
 readTime: 8 min read
 featured: false
-coverAlt: "Illustrative artwork of an Indian multiple-launch rocket system firing a rocket at a coastal test range."
-intro: "India has taken another step towards strengthening its indigenous artillery capabilities. DRDO successfully flight-tested an advanced Pinaka Long Range Guided Rocket at Chandipur on 29 December 2026. The official announcement confirms that the rocket met the Army's provisional requirements and was launched from an in-service Pinaka launcher."
+cover: /uploads/Pinaka LRGR_ Advanced Ventilated Launcher.png
+intro: >-
+  India has taken another step towards strengthening its indigenous artillery
+  capabilities. DRDO successfully flight-tested an advanced Pinaka Long Range
+  Guided Rocket at Chandipur on 29 December 2026. The official announcement
+  confirms that the rocket met the Army's provisional requirements and was
+  launched from an in-service Pinaka launcher.
 sources:
-  - label: "Ministry of Defence / PIB — Advanced Pinaka Long Range Guided Rocket flight test, 29 December 2026"
-    url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356769&lang=2&reg=48"
-  - label: "ThePrint / PTI — DRDO test-fires advanced Pinaka Long Range Guided Rocket, 29 December 2026"
-    url: "https://theprint.in/india/drdo-test-fires-advanced-version-of-pinaka-long-range-guided-rocket/3139586/"
-  - label: "The Times of India — Reporting on the reported 120 km-plus requirement, 29 December 2026"
-    url: "https://timesofindia.indiatimes.com/india/packing-a-punch-drdos-long-range-pinaka-hits-target-at-120km-range-at-chandipur-test-range/amp_articleshow/137146494.cms"
-factChecked: false
-sourcesVerified: false
-rightsReviewed: false
-safetyReviewed: false
-editorApproved: false
-editorialNote: "Editorial verification pending. The Ministry of Defence has not published the exact range achieved in the 29 December 2026 trial. A 120 km-plus figure has been reported by The Times of India, citing an unnamed source; attribute it clearly and do not present it as an official specification. Cover artwork still needs to be uploaded in Pages CMS."
+  - label: >-
+      Ministry of Defence / PIB — Advanced Pinaka Long Range Guided Rocket
+      flight test, 29 December 2026
+    url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356769&lang=2&reg=48
+  - label: >-
+      ThePrint / PTI — DRDO test-fires advanced Pinaka Long Range Guided Rocket,
+      29 December 2026
+    url: https://theprint.in/india/drdo-test-fires-advanced-version-of-pinaka-long-range-guided-rocket/3139586/
+  - label: >-
+      The Times of India — Reporting on the reported 120 km-plus requirement, 29
+      December 2026
+    url: https://timesofindia.indiatimes.com/india/packing-a-punch-drdos-long-range-pinaka-hits-target-at-120km-range-at-chandipur-test-range/amp_articleshow/137146494.cms
 ---
-
 # DRDO Tests Advanced Pinaka Long Range Guided Rocket: What It Means for the Indian Army
 
 India has taken another step towards strengthening its indigenous artillery capabilities. On 29 December 2026, the Defence Research and Development Organisation (DRDO) successfully flight-tested an advanced version of the Pinaka Long Range Guided Rocket (LRGR) at the Integrated Test Range (ITR), Chandipur, Odisha.
