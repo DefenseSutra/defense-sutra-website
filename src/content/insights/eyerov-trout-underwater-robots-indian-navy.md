@@ -27,7 +27,7 @@ excerpt: >-
   vehicles work.
 category: Military Technology
 type: Technology explainer
-status: Published
+status: Draft
 published: 2026-12-30
 readTime: 7 min read
 featured: false
