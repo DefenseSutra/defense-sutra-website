@@ -43,3 +43,15 @@ If an area is unsafe, follow official evacuation or shelter instructions rather 
 ## Review the plan
 
 Discuss the plan with everyone in the household, including children and older family members. Practise how to contact one another and where to meet. Update the plan when phone numbers, addresses or household circumstances change.
+
+## Key takeaways
+
+- A practical household emergency plan starts with reliable contact details, an agreed meeting point and an out-of-area contact.
+- Keep essential supplies such as drinking water, basic food, a torch, spare batteries, a power bank, first-aid items and important documents accessible.
+- Adapt emergency supplies and plans to local hazards, weather, terrain and household needs; review and replace supplies periodically.
+- During an emergency, prioritise instructions from local authorities and recognised emergency-management agencies.
+- Avoid forwarding unverified messages or outdated advisories, and practise the household communication plan so everyone understands what to do.
+
+## Editorial note
+
+This practical guide is based on general preparedness principles and points readers to India's National Disaster Management Authority (NDMA) and National Disaster Response Force (NDRF) as official sources for current guidance. It is not a substitute for local emergency instructions, professional medical advice or incident-specific directions from authorities. Recommended supplies and plans should be adapted to the hazards and needs of each household. Any accompanying cover image is illustrative and does not depict a specific emergency or official response.
