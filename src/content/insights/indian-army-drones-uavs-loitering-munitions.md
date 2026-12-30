@@ -298,3 +298,16 @@ There is no single "best" drone for every task. A long-endurance aircraft, a com
 - [Department of Defence Production — ALS 50 product profile](https://www.ddpmod.gov.in/en/resources/products/loitering-munition-system-als-50-and-als-50-mk-ii)
 - [DRDO — Nagastra-1 background and reporting](https://www.drdo.gov.in/drdo/sites/default/files/drdo-news-documents/NPC01to03Feb2025_0.pdf)
 - [PIB — Indian Army drone manufacturing](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2210154&lang=13&reg=22)
+
+## Key takeaways
+
+- The Indian Army's unmanned-aircraft ecosystem includes long-endurance surveillance UAVs, tactical reconnaissance platforms, loitering munitions and smaller FPV systems; these categories perform different roles.
+- The Ministry of Defence's 2025–26 Annual Report records 819 drones manufactured through Army workshops and selected EME units, across surveillance, armed/weaponised and FPV categories. This is a reported manufacturing total, not the Army's complete drone inventory.
+- Heron Mk II and Searcher Mk II are imported platforms, while SWITCH, ZOLT, Nagastra and ALS-50 illustrate the growing role of Indian manufacturers and domestic programmes.
+- Procurement values cited in the article are contract or package figures and should not be treated as verified standalone aircraft prices.
+- Specifications vary by model, variant, payload and operating conditions; public demonstrations or contract announcements do not automatically establish that every variant is in operational service.
+- Effective drone capability depends on trained operators, maintenance, secure communications, reliable data processing and responsible command integration—not simply the number of platforms acquired.
+
+## Editorial note
+
+This guide uses the Ministry of Defence/Indian Army annual report and PIB announcements as primary references, supplemented by manufacturer material and reporting from Janes. Platform specifications are attributed to the relevant manufacturer or publication and may vary by variant and configuration. Contract and package values are explicitly distinguished from standalone unit prices; where reliable current inventory or unit-cost data is not publicly available, no estimate is presented. The article distinguishes confirmed service, reported contracts, public demonstrations and acquisition approvals rather than treating them as equivalent. Images are illustrative or sourced as individually credited in the article; they should not be interpreted as proof of a specific current deployment or inventory.
