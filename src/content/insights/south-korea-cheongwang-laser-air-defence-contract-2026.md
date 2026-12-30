@@ -157,3 +157,16 @@ The future of air defence will likely involve several technologies working toget
 - [Janes: Hanwha Systems wins follow-on production contract for Cheongwang laser weapon](https://www.janes.com/defence-intelligence-insights/defence-news/industry/hanwha-systems-wins-follow-on-production-contract-for-cheongwang-laser-weapon)
 - [Yonhap: South Korea develops key component for laser-based anti-drone system](https://en.yna.co.kr/view/AEN20260601003000315)
 - [Hanwha Systems](https://www.hanwhasystems.com/en/)
+
+## Key takeaways
+
+- Hanwha Systems disclosed a KRW165.3 billion follow-on production contract for South Korea's Cheongwang Block-I laser air-defence systems on 23 December 2026, with deliveries scheduled through the end of 2029.
+- The company did not disclose the number of systems covered by the contract.
+- Cheongwang uses a high-energy fibre laser intended to counter small unmanned aerial vehicles; Janes reports that the Block-I system entered service with the Republic of Korea Army in December 2024.
+- South Korea announced development of a domestic laser oscillator in 2026, but Hanwha has not confirmed whether the latest production batch will use that component.
+- The reported KRW2,000 per-engagement electricity estimate is not the full cost of operating the system; it excludes acquisition, maintenance, personnel and supporting equipment.
+- Laser weapons have limitations involving weather, line of sight, power, cooling and engagement time, so they are more likely to complement rather than replace conventional air-defence systems.
+
+## Editorial note
+
+This article is based on Hanwha Systems information and reporting by Janes and Yonhap, alongside South Korean government programme information cited by those sources. The KRW165.3 billion contract value is the disclosed figure; the number of systems has not been announced. Currency conversions and the KRW2,000 electricity-cost estimate are reported figures and should be treated as estimates, not complete lifecycle or operating costs. The domestic oscillator's use in the latest production batch has not been confirmed by Hanwha. The article distinguishes reported programme status from technical performance that may vary by configuration and conditions. The cover artwork is illustrative, not an authenticated image of a deployed Cheongwang engagement.
