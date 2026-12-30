@@ -133,3 +133,16 @@ For India's defence ecosystem, the test represents another step towards building
 - [Ministry of Defence / PIB: DRDO successfully flight-tests advanced Pinaka Long Range Guided Rocket](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356769&lang=2&reg=48)
 - [ThePrint / PTI: DRDO test-fires advanced Pinaka Long Range Guided Rocket](https://theprint.in/india/drdo-test-fires-advanced-version-of-pinaka-long-range-guided-rocket/3139586/)
 - [The Times of India: Reporting on the reported 120 km-plus range requirement](https://timesofindia.indiatimes.com/india/packing-a-punch-drdos-long-range-pinaka-hits-target-at-120km-range-at-chandipur-test-range/amp_articleshow/137146494.cms)
+
+## Key takeaways
+
+- DRDO flight-tested an advanced Pinaka Long Range Guided Rocket at the Integrated Test Range, Chandipur, Odisha, on 29 December 2026.
+- The Ministry of Defence said the rocket completed its planned in-flight manoeuvres, followed its predicted trajectory and met the Indian Army's provisional requirements.
+- The rocket was launched from an in-service Pinaka launcher, demonstrating compatibility with an existing launcher platform during the trial.
+- The Ministry's announcement did not disclose the exact distance achieved; media-reported range figures should not be presented as officially confirmed test results.
+- A successful flight test is a development milestone, not confirmation of induction or operational deployment.
+- Further evaluation, user trials and procurement/production decisions will determine the system's path towards service.
+
+## Editorial note
+
+This article is based primarily on the Ministry of Defence/PIB announcement dated 29 December 2026, with additional context from ThePrint/PTI and The Times of India. The reported 120 km-plus figure is attributed to media reporting and is not stated as an officially confirmed result of this particular trial. Exact range, payload, accuracy figures, production quantities and induction dates should not be inferred where the official release does not disclose them. The cover artwork is illustrative and should not be represented as an authenticated photograph of the tested rocket or trial.
