@@ -1,0 +1,126 @@
+name: Pages CMS — Sync saved articles to production
+
+on:
+  push:
+    branches:
+      - feature/editorial-cms
+    paths:
+      - "src/content/insights/**"
+      - "public/uploads/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-cms-production-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync changed article files and cover images to main
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const branch = context.ref.replace('refs/heads/', '');
+            const before = context.payload.before;
+            const after = context.sha;
+
+            if (!before || /^0+$/.test(before)) {
+              core.setFailed('Cannot determine the CMS branch change range. No production files were changed.');
+              return;
+            }
+
+            const comparison = await github.rest.repos.compareCommitsWithBasehead({
+              owner, repo, basehead: before + '...' + after
+            });
+            const allowed = (comparison.data.files || []).filter(file =>
+              (file.filename.startsWith('src/content/insights/') && file.filename.endsWith('.md')) ||
+              file.filename.startsWith('public/uploads/')
+            );
+
+            if (!allowed.length) {
+              core.info('No article or upload files changed. Nothing to sync.');
+              return;
+            }
+
+            const branchRef = await github.rest.git.getRef({
+              owner, repo, ref: 'heads/' + branch
+            });
+            const branchCommit = await github.rest.git.getCommit({
+              owner, repo, commit_sha: branchRef.data.object.sha
+            });
+            const branchTree = await github.rest.git.getTree({
+              owner, repo, tree_sha: branchCommit.data.tree.sha, recursive: '1'
+            });
+
+            // Copy cover assets first so an article never reaches production before its image.
+            allowed.sort((a, b) => {
+              const aUpload = a.filename.startsWith('public/uploads/');
+              const bUpload = b.filename.startsWith('public/uploads/');
+              return Number(bUpload) - Number(aUpload);
+            });
+
+            for (const file of allowed) {
+              const path = file.filename;
+              if (path.split('/').includes('..')) {
+                core.setFailed('Unsafe path rejected: ' + path);
+                return;
+              }
+
+              let existing;
+              try {
+                const response = await github.rest.repos.getContent({
+                  owner, repo, path, ref: 'main'
+                });
+                if (Array.isArray(response.data)) {
+                  core.setFailed('Production path resolved to a directory: ' + path);
+                  return;
+                }
+                existing = response.data;
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+
+              if (file.status === 'removed') {
+                if (existing?.sha) {
+                  await github.rest.repos.deleteFile({
+                    owner, repo, path, sha: existing.sha, branch: 'main',
+                    message: 'Remove deleted CMS asset or article: ' + path
+                  });
+                  core.info('Removed ' + path + ' from main.');
+                }
+                continue;
+              }
+
+              const sourceEntry = branchTree.data.tree.find(
+                entry => entry.path === path && entry.type === 'blob'
+              );
+              if (!sourceEntry) {
+                core.setFailed('Changed file was not found in the CMS branch tree: ' + path);
+                return;
+              }
+
+              const sourceBlob = await github.rest.git.getBlob({
+                owner, repo, file_sha: sourceEntry.sha
+              });
+              if (!sourceBlob.data?.content || sourceBlob.data.encoding !== 'base64') {
+                core.setFailed('Could not read changed file as base64: ' + path);
+                return;
+              }
+
+              const args = {
+                owner, repo, path,
+                message: 'Sync CMS article or cover asset: ' + path,
+                content: sourceBlob.data.content,
+                branch: 'main'
+              };
+              if (existing?.sha) args.sha = existing.sha;
+              await github.rest.repos.createOrUpdateFileContents(args);
+              core.info('Synced ' + path + ' to main.');
+            }
+
+            core.info('CMS save sync completed. The main-branch push will trigger the production site build.');
