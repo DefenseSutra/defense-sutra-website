@@ -44,3 +44,16 @@ A modern defence capability is rarely the work of one organisation. It depends o
 When you see a defence announcement, identify what stage it describes: research, prototype development, testing, user evaluation, production, induction or operational deployment. These stages are not interchangeable.
 
 A prototype or successful test is an important milestone, but it does not automatically mean a system has entered service. Look for clear confirmation from the responsible organisation before drawing that conclusion.
+
+## Key takeaways
+
+- India's defence ecosystem includes the Indian Army, Indian Navy and Indian Air Force, each with distinct responsibilities across land, maritime and air domains.
+- The Ministry of Defence provides the central policy and administrative framework for defence.
+- DRDO conducts defence research and development, while public-sector and private companies contribute to design, manufacturing, integration, maintenance and supply chains.
+- Modern defence capabilities depend on collaboration among military users, researchers, manufacturers, testing agencies and support organisations.
+- Defence announcements describe different stages—including research, prototype development, testing, user evaluation, production, induction and operational deployment—and these stages are not interchangeable.
+- A successful test or prototype demonstration does not, by itself, confirm that a system has entered operational service.
+
+## Editorial note
+
+This foundational explainer is based on institutional information from the Ministry of Defence, DRDO and the Press Information Bureau. It summarises the broad roles of India's defence institutions and industry rather than describing the detailed internal structure or current operational readiness of any specific unit or weapon system. Readers should check the relevant official announcement to establish whether a programme is at the research, testing, procurement, induction or operational stage. Any accompanying cover artwork is illustrative and should not be mistaken for an official organisational chart or operational photograph.
