@@ -11,12 +11,12 @@ content:
     actions:
       - name: toggle-publishing-status
         label: Publish / Make Draft
-        workflow: pages-cms-toggle-publishing-status.yml
+        workflow: pages-cms-change-status.yml
         scope: entry
         confirm:
-          title: Change article status?
-          message: This action switches the saved article status. Draft becomes Published; Published becomes Draft. The live website will update automatically after the change.
-          button: Confirm status change
+          title: Confirm article status change
+          message: "Check the coloured Current status above. 🟠 DRAFT will become 🟢 PUBLISHED and appear on the live website. 🟢 PUBLISHED will become 🟠 DRAFT and be removed from the live website. Cancel leaves the article unchanged."
+          button: Confirm change
       - name: make-featured
         label: Feature this article
         workflow: pages-cms-feature-article.yml
@@ -39,14 +39,16 @@ content:
         type: string
         required: true
       - name: status
-        label: Current status
+        label: "CURRENT STATUS — 🟠 DRAFT / 🟢 PUBLISHED"
         type: select
         required: true
         readonly: true
         default: Draft
-        description: Status is changed using the Publish / Make Draft action.
+        description: "🟠 **DRAFT** = not visible on the live website. 🟢 **PUBLISHED** = visible on the live website. Use the Publish / Make Draft action to switch."
         options:
-          values: [Draft, Published]
+          values:
+            - { value: Draft, label: "🟠 𝗗𝗥𝗔𝗙𝗧" }
+            - { value: Published, label: "🟢 𝗣𝗨𝗕𝗟𝗜𝗦𝗛𝗘𝗗" }
       - name: slug
         label: URL slug
         type: string
