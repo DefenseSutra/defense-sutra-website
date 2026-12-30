@@ -153,3 +153,16 @@ The key lesson is that modern air power is not defined by fighter aircraft alone
 - [Bangladesh Sangbad Sangstha: BAF signs G2G agreement with China for J-10CE fighter jets](https://www.bssnews.net/news-flash/460000)
 - [Janes: Bangladesh signs agreement for J-10CE fighters](https://www.janes.com/defence-intelligence-insights/defence-news/defence/bangladesh-signs-agreement-for-j-10ce-fighters)
 - [The Daily Star: Bangladesh signs deal with China to buy 20 J-10CE fighter jets](https://www.thedailystar.net/news/news/bangladesh-signs-deal-china-buy-20-j-10ce-fighter-jets-4368501)
+
+## Key takeaways
+
+- Bangladesh and China's CATIC signed a government-to-government agreement for J-10CE multirole fighter aircraft on 24 December 2026.
+- Bangladesh's official announcement confirms the agreement; the reported quantity of 20 aircraft comes from Janes and Bangladeshi media, not the official statement.
+- The J-10CE is an export version of China's J-10 family and is generally classified as a fourth-generation/4.5-generation fighter, not a fifth-generation stealth aircraft.
+- The exact contract value, delivery schedule, aircraft configuration, radar and weapons package have not been fully disclosed.
+- The aircraft's eventual contribution will depend on training, weapons integration, maintenance, support and the wider air-defence network.
+- The agreement deepens China's defence-supply relationship with Bangladesh and is relevant to South Asian air-power analysis, but it should not automatically be characterised as an anti-India move.
+
+## Editorial note
+
+This article is based on the Bangladesh Sangbad Sangstha report of the official agreement and corroborating coverage from Janes and The Daily Star. The agreement itself is confirmed; the reported 20-aircraft quantity is attributed to media reporting because it was not stated in the official announcement. Contract value, delivery timetable and the final aircraft/weapons configuration remain undisclosed. The article does not infer an operational threat or a specific change in the regional balance from the agreement alone. The cover image is illustrative and is not an authenticated photograph of a Bangladesh-bound aircraft.
